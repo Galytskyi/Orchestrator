@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 856 1805" width="856" height="1805" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif">
+<style>
+  .bg { fill: #f6f8fa; stroke: #d0d7de; }
+  .band { fill: #ffffff; stroke: #d0d7de; stroke-dasharray: 4 3; }
+  .frame { fill: #f3fbf6; stroke: #1a7f5a; stroke-dasharray: 6 4; }
+  .ft { fill: #1a7f5a; font-size: 12px; font-weight: 600; }
+  .bt { fill: #1f2328; font-size: 13px; font-weight: 600; }
+  .box { fill: #ffffff; stroke: #1a7f5a; stroke-width: 1.5; }
+  .branch { fill: #dafbe9; stroke: #1a7f5a; stroke-width: 1.5; }
+  .check { fill: #ffffff; stroke: #8250df; stroke-width: 1.5; }
+  .stop { fill: #ffffff; stroke: #cf222e; stroke-width: 1.5; }
+  .t { fill: #1f2328; font-size: 13px; font-weight: 600; }
+  .s { fill: #59636e; font-size: 11.5px; }
+  .e { fill: none; stroke: #59636e; stroke-width: 1.5; }
+  .e.back { stroke: #9a6700; stroke-dasharray: 5 3; }
+  .l { fill: #59636e; font-size: 11.5px; }
+  .l.yes { fill: #1a7f5a; font-weight: 600; }
+  .l.back { fill: #9a6700; }
+  .ah { fill: #59636e; } .ah.back { fill: #9a6700; }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah back" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="bg" x="0.5" y="0.5" width="855" height="1804" rx="10"/>
+<g transform="translate(36,0)">
+<rect class="band" x="8" y="140" width="804" height="801.0" rx="10"/>
+<text class="bt" x="22" y="162">the tasks of phase N</text>
+<rect class="band" x="8" y="965.0" width="804" height="662.0" rx="10"/>
+<text class="bt" x="22" y="987.0">the checkpoint of phase N</text>
+<rect class="frame" x="164" y="260" width="610" height="188" rx="10"/>
+<text class="ft" x="764" y="278" text-anchor="end">the branch task N, from main-phase-N</text>
+<rect class="frame" x="164" y="1179.0" width="610" height="280.0" rx="10"/>
+<text class="ft" x="764" y="1197.0" text-anchor="end">the branch of the fixes, from main-phase-N</text>
+<path class="e" d="M330.0,42 L330.0,72" marker-end="url(#ah)"/>
+<text class="l " x="340.0" y="61.0" text-anchor="start">phase N starts</text>
+<path class="e" d="M330.0,242 L330.0,294" marker-end="url(#ah)"/>
+<path class="e" d="M330.0,340 L330.0,370" marker-end="url(#ah)"/>
+<path class="e" d="M455.0,402.0 L524,402.0" marker-end="url(#ah)"/>
+<text class="l " x="465.0" y="395.0" text-anchor="start">no</text>
+<path class="e" d="M330.0,434 L330.0,478" marker-end="url(#ah)"/>
+<text class="l yes" x="340.0" y="460.0" text-anchor="start">yes</text>
+<path class="e" d="M330.0,524 L330.0,554" marker-end="url(#ah)"/>
+<path class="e" d="M455.0,586.0 L524,586.0" marker-end="url(#ah)"/>
+<text class="l " x="465.0" y="579.0" text-anchor="start">no</text>
+<path class="e" d="M330.0,618 L330.0,648" marker-end="url(#ah)"/>
+<text class="l yes" x="340.0" y="637.0" text-anchor="start">yes</text>
+<path class="e" d="M205.0,680.0 L120,680.0 L120,211.0 L160.0,211.0" marker-end="url(#ah)"/>
+<text class="l yes" x="112" y="445.5" text-anchor="end">yes:</text>
+<text class="l yes" x="112" y="459.5" text-anchor="end">the next task</text>
+<path class="e" d="M330.0,118 L330.0,180" marker-end="url(#ah)"/>
+<path class="e" d="M330,712 L330,758" marker-end="url(#ah)"/>
+<text class="l " x="340" y="732" text-anchor="start">no: every task of the phase is merged</text>
+<path class="e" d="M330.0,820 L330.0,850" marker-end="url(#ah)"/>
+<path class="e" d="M455.0,882.0 L524,882.0" marker-end="url(#ah)"/>
+<text class="l " x="465.0" y="875.0" text-anchor="start">no</text>
+<path class="e back" d="M760,402.0 L788,402.0"/>
+<path class="e back" d="M760,586.0 L788,586.0"/>
+<path class="e back" d="M760,882.0 L788,882.0 L788,317.0 L480.0,317.0" marker-end="url(#ahb)"/>
+<text class="l back" x="768" y="637.0" text-anchor="end">the next attempt;</text>
+<text class="l back" x="768" y="651.0" text-anchor="end">2 attempts per task:</text>
+<text class="l back" x="768" y="665.0" text-anchor="end">after the last failure</text>
+<text class="l back" x="768" y="679.0" text-anchor="end">the task is blocked,</text>
+<text class="l back" x="768" y="693.0" text-anchor="end">the reason goes</text>
+<text class="l back" x="768" y="707.0" text-anchor="end">to problems.md</text>
+<path class="e" d="M330.0,914 L330.0,1005.0" marker-end="url(#ah)"/>
+<text class="l yes" x="340.0" y="957.0" text-anchor="start">yes: all the tasks of the phase are done</text>
+<path class="e" d="M330.0,1067.0 L330.0,1097.0" marker-end="url(#ah)"/>
+<path class="e" d="M330.0,1161.0 L330.0,1213.0" marker-end="url(#ah)"/>
+<text class="l yes" x="340.0" y="1191.0" text-anchor="start">yes</text>
+<path class="e" d="M330.0,1259.0 L330.0,1289.0" marker-end="url(#ah)"/>
+<path class="e" d="M330.0,1351.0 L330.0,1381.0" marker-end="url(#ah)"/>
+<path class="e" d="M455.0,1413.0 L562,1413.0" marker-end="url(#ah)"/>
+<text class="l " x="465.0" y="1406.0" text-anchor="start">no</text>
+<path class="e back" d="M722,1413.0 L788,1413.0 L788,1236.0 L480.0,1236.0" marker-end="url(#ahb)"/>
+<text class="l back" x="768" y="1270.0" text-anchor="end">the next attempt;</text>
+<text class="l back" x="768" y="1284.0" text-anchor="end">2 attempts for the fixes:</text>
+<text class="l back" x="768" y="1298.0" text-anchor="end">after the last failure</text>
+<text class="l back" x="768" y="1312.0" text-anchor="end">the checkpoint is blocked,</text>
+<text class="l back" x="768" y="1326.0" text-anchor="end">the reason goes</text>
+<text class="l back" x="768" y="1340.0" text-anchor="end">to problems.md</text>
+<path class="e back" d="M730,1406.0 L730,1406.0"/>
+<text class="l back" x="730" y="1406.0" text-anchor="start">yes</text>
+<path class="e" d="M330.0,1445.0 L330.0,1489.0" marker-end="url(#ah)"/>
+<text class="l yes" x="340.0" y="1471.0" text-anchor="start">yes</text>
+<path class="e" d="M642,1445.0 L642,1489.0" marker-end="url(#ah)"/>
+<text class="l " x="652" y="1475.0" text-anchor="start">no</text>
+<path class="e" d="M330.0,1535.0 L330.0,1565.0" marker-end="url(#ah)"/>
+<path class="e" d="M195.0,1129.0 L120,1129.0 L120,1588.0 L160.0,1588.0" marker-end="url(#ah)"/>
+<text class="l " x="187.0" y="1122.0" text-anchor="end">no</text>
+<path class="e" d="M112,1151.0 L112,1151.0"/>
+<text class="l " x="112" y="1151.0" text-anchor="end">closed by</text>
+<text class="l " x="112" y="1165.0" text-anchor="end">the check</text>
+<text class="l " x="112" y="1179.0" text-anchor="end">of the phase;</text>
+<text class="l " x="112" y="1193.0" text-anchor="end">no second</text>
+<text class="l " x="112" y="1207.0" text-anchor="end">full run</text>
+<path class="e" d="M330.0,1611.0 L330.0,1651.0" marker-end="url(#ah)"/>
+<path class="e" d="M205.0,1683.0 L-18.0,1683.0 L-18.0,95.0 L160.0,95.0" marker-end="url(#ah)"/>
+<text class="l yes" x="197.0" y="1676.0" text-anchor="end">yes: the next phase</text>
+<path class="e" d="M330.0,1715.0 L330.0,1745.0" marker-end="url(#ah)"/>
+<text class="l " x="340.0" y="1734.0" text-anchor="start">no</text>
+<rect class="branch" x="230.0" y="12" width="200" height="30" rx="8"/>
+<text class="t" x="330.0" y="31.0" text-anchor="middle">main</text>
+<rect class="box" x="160.0" y="72" width="340" height="46" rx="8"/>
+<text class="t" x="330.0" y="91.0" text-anchor="middle">orchestrator agent</text>
+<text class="s" x="330.0" y="107.0" text-anchor="middle">makes main-phase-N from main</text>
+<rect class="box" x="160.0" y="180" width="340" height="62" rx="8"/>
+<text class="t" x="330.0" y="199.0" text-anchor="middle">orchestrator agent</text>
+<text class="s" x="330.0" y="215.0" text-anchor="middle">takes task card N</text>
+<text class="s" x="330.0" y="231.0" text-anchor="middle">and hands it to the developer agent</text>
+<rect class="box" x="180.0" y="294" width="300" height="46" rx="8"/>
+<text class="t" x="330.0" y="313.0" text-anchor="middle">developer agent</text>
+<text class="s" x="330.0" y="329.0" text-anchor="middle">writes the code of task N and commits</text>
+<polygon class="check" points="330.0,370 455.0,402.0 330.0,434 205.0,402.0"/>
+<text class="t" x="330.0" y="398.0" text-anchor="middle">is the code</text>
+<text class="s" x="330.0" y="414.0" text-anchor="middle">committed?</text>
+<rect class="stop" x="524" y="379.0" width="236" height="46" rx="8"/>
+<text class="t" x="642.0" y="398.0" text-anchor="middle">no: the task goes back</text>
+<text class="s" x="642.0" y="414.0" text-anchor="middle">to its developer agent</text>
+<rect class="box" x="160.0" y="478" width="340" height="46" rx="8"/>
+<text class="t" x="330.0" y="497.0" text-anchor="middle">orchestrator agent</text>
+<text class="s" x="330.0" y="513.0" text-anchor="middle">merges task N into main-phase-N</text>
+<polygon class="check" points="330.0,554 455.0,586.0 330.0,618 205.0,586.0"/>
+<text class="t" x="330.0" y="590.0" text-anchor="middle">no conflict?</text>
+<rect class="stop" x="524" y="563.0" width="236" height="46" rx="8"/>
+<text class="t" x="642.0" y="582.0" text-anchor="middle">no: the merge is undone,</text>
+<text class="s" x="642.0" y="598.0" text-anchor="middle">the task goes back</text>
+<polygon class="check" points="330.0,648 455.0,680.0 330.0,712 205.0,680.0"/>
+<text class="t" x="330.0" y="676.0" text-anchor="middle">are there more tasks</text>
+<text class="s" x="330.0" y="692.0" text-anchor="middle">in this phase?</text>
+<rect class="check" x="160.0" y="758" width="340" height="62" rx="8"/>
+<text class="t" x="330.0" y="777.0" text-anchor="middle">tester agent</text>
+<text class="s" x="330.0" y="793.0" text-anchor="middle">builds main-phase-N once, runs all the tests,</text>
+<text class="s" x="330.0" y="809.0" text-anchor="middle">checks every card</text>
+<polygon class="check" points="330.0,850 455.0,882.0 330.0,914 205.0,882.0"/>
+<text class="t" x="330.0" y="886.0" text-anchor="middle">tested OK?</text>
+<rect class="stop" x="524" y="835.0" width="236" height="94" rx="8"/>
+<text class="t" x="642.0" y="854.0" text-anchor="middle">no: the failed tasks go back</text>
+<text class="s" x="642.0" y="870.0" text-anchor="middle">if the build fails, find builds</text>
+<text class="s" x="642.0" y="886.0" text-anchor="middle">after each merge and names</text>
+<text class="s" x="642.0" y="902.0" text-anchor="middle">the task that broke it;</text>
+<text class="s" x="642.0" y="918.0" text-anchor="middle">then the next round</text>
+<rect class="check" x="160.0" y="1005.0" width="340" height="62" rx="8"/>
+<text class="t" x="330.0" y="1024.0" text-anchor="middle">reviewer agent</text>
+<text class="s" x="330.0" y="1040.0" text-anchor="middle">reads every commit of the phase;</text>
+<text class="s" x="330.0" y="1056.0" text-anchor="middle">the minor findings go to problems.md</text>
+<polygon class="check" points="330.0,1097.0 465.0,1129.0 330.0,1161.0 195.0,1129.0"/>
+<text class="t" x="330.0" y="1125.0" text-anchor="middle">important findings</text>
+<text class="s" x="330.0" y="1141.0" text-anchor="middle">of the reviewer?</text>
+<rect class="box" x="180.0" y="1213.0" width="300" height="46" rx="8"/>
+<text class="t" x="330.0" y="1232.0" text-anchor="middle">developer agent</text>
+<text class="s" x="330.0" y="1248.0" text-anchor="middle">writes the fixes and commits</text>
+<rect class="check" x="180.0" y="1289.0" width="300" height="62" rx="8"/>
+<text class="t" x="330.0" y="1308.0" text-anchor="middle">tester agent</text>
+<text class="s" x="330.0" y="1324.0" text-anchor="middle">builds the fixes, runs all the tests,</text>
+<text class="s" x="330.0" y="1340.0" text-anchor="middle">checks every card</text>
+<polygon class="check" points="330.0,1381.0 455.0,1413.0 330.0,1445.0 205.0,1413.0"/>
+<text class="t" x="330.0" y="1417.0" text-anchor="middle">tested OK?</text>
+<polygon class="check" points="642.0,1381.0 722,1413.0 642.0,1445.0 562,1413.0"/>
+<text class="t" x="642.0" y="1409.0" text-anchor="middle">attempts</text>
+<text class="s" x="642.0" y="1425.0" text-anchor="middle">left?</text>
+<rect class="box" x="160.0" y="1489.0" width="340" height="46" rx="8"/>
+<text class="t" x="330.0" y="1508.0" text-anchor="middle">orchestrator agent</text>
+<text class="s" x="330.0" y="1524.0" text-anchor="middle">merges the fixes into main-phase-N</text>
+<rect class="stop" x="524" y="1489.0" width="236" height="62" rx="8"/>
+<text class="t" x="642.0" y="1508.0" text-anchor="middle">the checkpoint is blocked</text>
+<text class="s" x="642.0" y="1524.0" text-anchor="middle">main-phase-N does not go into main;</text>
+<text class="s" x="642.0" y="1540.0" text-anchor="middle">a person decides</text>
+<rect class="box" x="160.0" y="1565.0" width="340" height="46" rx="8"/>
+<text class="t" x="330.0" y="1584.0" text-anchor="middle">orchestrator agent</text>
+<text class="s" x="330.0" y="1600.0" text-anchor="middle">merges main-phase-N into main</text>
+<polygon class="check" points="330.0,1651.0 455.0,1683.0 330.0,1715.0 205.0,1683.0"/>
+<text class="t" x="330.0" y="1679.0" text-anchor="middle">are there more</text>
+<text class="s" x="330.0" y="1695.0" text-anchor="middle">phases?</text>
+<rect class="branch" x="160.0" y="1745.0" width="340" height="46" rx="8"/>
+<text class="t" x="330.0" y="1764.0" text-anchor="middle">main</text>
+<text class="s" x="330.0" y="1780.0" text-anchor="middle">every phase is in main; the report is written</text>
+</g></svg>

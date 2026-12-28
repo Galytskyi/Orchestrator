@@ -1,0 +1,4054 @@
+{
+ "source": {
+  "status_file": "docs/work/tasks/status.json",
+  "status_branch": "main",
+  "status_commits": 151,
+  "dev_branch": "main"
+ },
+ "run": {
+  "date": "24.12.2026",
+  "start": "2026-12-24T01:03:00",
+  "end": "2026-12-24T22:32:45",
+  "status_branch": "main",
+  "status_file": "docs/work/tasks/status.json",
+  "dev_branch": "main",
+  "merges_since": "2026-12-24T00:00",
+  "merges_until": "2026-12-25T00:00",
+  "work_seconds": 67785.0,
+  "cuts": [
+   {
+    "start": "2026-12-24T13:20:00",
+    "end": "2026-12-24T14:17:00",
+    "title": "paused",
+    "split": "2026-12-24T13:50:00",
+    "detail": "13:20 - 14:17 · 57 min cut out"
+   },
+   {
+    "start": "2026-12-24T18:36:00",
+    "end": "2026-12-24T20:19:00",
+    "title": "stopped between phases 4 and 5",
+    "split": "2026-12-24T19:00:00",
+    "detail": "18:36 - 20:19 · 1 h 43 min cut out · orchestrator fixes merged"
+   }
+  ]
+ },
+ "test_modes": {
+  "1": "phase",
+  "2": "phase",
+  "3": "phase",
+  "4": "phase",
+  "5": "phase"
+ },
+ "loop_seconds": 57.88,
+ "phases": [
+  {
+   "phase": "1",
+   "name": "Service skeleton",
+   "first_claim": "2026-12-24T01:03:41",
+   "merged_into_main": "2026-12-24T03:30:57",
+   "merge_commit": "670b984"
+  },
+  {
+   "phase": "2",
+   "name": "One station",
+   "first_claim": "2026-12-24T03:31:57",
+   "merged_into_main": "2026-12-24T09:08:41",
+   "merge_commit": "0e0ffa0"
+  },
+  {
+   "phase": "3",
+   "name": "Station control",
+   "first_claim": "2026-12-24T09:09:40",
+   "merged_into_main": "2026-12-24T13:11:09",
+   "merge_commit": "ce0bd64"
+  },
+  {
+   "phase": "4",
+   "name": "Station state",
+   "first_claim": "2026-12-24T13:12:12",
+   "merged_into_main": "2026-12-24T18:36:05",
+   "merge_commit": "3013f17"
+  },
+  {
+   "phase": "5",
+   "name": "MCP server",
+   "first_claim": "2026-12-24T20:19:01",
+   "merged_into_main": "2026-12-24T22:32:43",
+   "merge_commit": "b42a4c9"
+  }
+ ],
+ "tasks": [
+  {
+   "id": "1.2",
+   "key": "EVC-64",
+   "phase": "1",
+   "title": "CMake project and presets",
+   "moves": [
+    {
+     "time": "2026-12-24T01:03:41",
+     "commit": "441bdcd",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 0.629,
+     "shown_at": 0.629
+    },
+    {
+     "time": "2026-12-24T01:21:31",
+     "commit": "103b5fc",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 1.387,
+     "shown_at": 1.387
+    },
+    {
+     "time": "2026-12-24T03:03:31",
+     "commit": "270cffa",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 5.72,
+     "shown_at": 5.72
+    }
+   ]
+  },
+  {
+   "id": "1.3",
+   "key": "EVC-65",
+   "phase": "1",
+   "title": "Skill build",
+   "moves": [
+    {
+     "time": "2026-12-24T01:22:14",
+     "commit": "1b3b33b",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 1.417,
+     "shown_at": 1.417
+    },
+    {
+     "time": "2026-12-24T01:32:38",
+     "commit": "1187179",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 1.859,
+     "shown_at": 1.859
+    },
+    {
+     "time": "2026-12-24T03:03:37",
+     "commit": "0950f1d",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 5.725,
+     "shown_at": 5.725
+    }
+   ]
+  },
+  {
+   "id": "1.4",
+   "key": "EVC-66",
+   "phase": "1",
+   "title": "Mechanical checks and commit hooks",
+   "moves": [
+    {
+     "time": "2026-12-24T01:22:19",
+     "commit": "48fc9f6",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 1.421,
+     "shown_at": 1.421
+    },
+    {
+     "time": "2026-12-24T01:38:23",
+     "commit": "f756c35",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 2.103,
+     "shown_at": 2.103
+    },
+    {
+     "time": "2026-12-24T03:03:42",
+     "commit": "84f7b05",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 5.728,
+     "shown_at": 5.728
+    }
+   ]
+  },
+  {
+   "id": "1.5",
+   "key": "EVC-67",
+   "phase": "1",
+   "title": "UTF-8 text at Windows boundaries",
+   "moves": [
+    {
+     "time": "2026-12-24T01:33:09",
+     "commit": "b69c008",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 1.881,
+     "shown_at": 1.881
+    },
+    {
+     "time": "2026-12-24T01:46:47",
+     "commit": "ff2a3ad",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 2.46,
+     "shown_at": 2.46
+    },
+    {
+     "time": "2026-12-24T03:03:48",
+     "commit": "dd1f8db",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 5.732,
+     "shown_at": 5.732
+    }
+   ]
+  },
+  {
+   "id": "1.6",
+   "key": "EVC-68",
+   "phase": "1",
+   "title": "Settings and --check-config",
+   "moves": [
+    {
+     "time": "2026-12-24T01:47:13",
+     "commit": "0acd01f",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 2.479,
+     "shown_at": 2.479
+    },
+    {
+     "time": "2026-12-24T01:59:05",
+     "commit": "ae1830e",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 2.983,
+     "shown_at": 2.983
+    },
+    {
+     "time": "2026-12-24T03:03:53",
+     "commit": "50e412b",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 5.736,
+     "shown_at": 5.736
+    }
+   ]
+  },
+  {
+   "id": "1.7",
+   "key": "EVC-69",
+   "phase": "1",
+   "title": "HTTP server and GET /health",
+   "moves": [
+    {
+     "time": "2026-12-24T01:59:31",
+     "commit": "30b3b58",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 3.001,
+     "shown_at": 3.001
+    },
+    {
+     "time": "2026-12-24T02:22:40",
+     "commit": "505a3ed",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 3.985,
+     "shown_at": 3.985
+    },
+    {
+     "time": "2026-12-24T03:03:58",
+     "commit": "e661e3c",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 5.74,
+     "shown_at": 5.74
+    }
+   ]
+  },
+  {
+   "id": "1.8",
+   "key": "EVC-70",
+   "phase": "1",
+   "title": "Empty page at /ui/",
+   "moves": [
+    {
+     "time": "2026-12-24T02:23:07",
+     "commit": "95e876b",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 4.004,
+     "shown_at": 4.004
+    },
+    {
+     "time": "2026-12-24T02:37:38",
+     "commit": "a88ea72",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 4.621,
+     "shown_at": 4.621
+    },
+    {
+     "time": "2026-12-24T03:04:04",
+     "commit": "d34e661",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 5.744,
+     "shown_at": 5.744
+    }
+   ]
+  },
+  {
+   "id": "1.9",
+   "key": "EVC-71",
+   "phase": "1",
+   "title": "Skill run",
+   "moves": [
+    {
+     "time": "2026-12-24T02:38:06",
+     "commit": "61c4564",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 4.641,
+     "shown_at": 4.641
+    },
+    {
+     "time": "2026-12-24T02:56:02",
+     "commit": "ab05589",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 5.402,
+     "shown_at": 5.402
+    },
+    {
+     "time": "2026-12-24T03:04:09",
+     "commit": "082f632",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 5.747,
+     "shown_at": 5.747
+    }
+   ]
+  },
+  {
+   "id": "K1",
+   "key": "EVC-72",
+   "phase": "1",
+   "title": "Checkpoint: review and fixes",
+   "moves": [
+    {
+     "time": "2026-12-24T03:05:06",
+     "commit": "53b8545",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 5.788,
+     "shown_at": 5.788
+    },
+    {
+     "time": "2026-12-24T03:21:05",
+     "commit": "f3fb6fb",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 6.467,
+     "shown_at": 6.467
+    },
+    {
+     "time": "2026-12-24T03:25:59",
+     "commit": "a357339",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 6.675,
+     "shown_at": 6.807
+    }
+   ]
+  },
+  {
+   "id": "2.2",
+   "key": "EVC-74",
+   "phase": "2",
+   "title": "OCPP expert agent",
+   "moves": [
+    {
+     "time": "2026-12-24T03:31:57",
+     "commit": "d4a6ee1",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 6.928,
+     "shown_at": 7.576
+    },
+    {
+     "time": "2026-12-24T03:41:42",
+     "commit": "3188917",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 7.343,
+     "shown_at": 7.916
+    },
+    {
+     "time": "2026-12-24T07:33:46",
+     "commit": "4775eea",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 17.203,
+     "shown_at": 17.203
+    }
+   ]
+  },
+  {
+   "id": "2.3",
+   "key": "EVC-75",
+   "phase": "2",
+   "title": "Station profiles",
+   "moves": [
+    {
+     "time": "2026-12-24T03:32:03",
+     "commit": "3d7a286",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 6.933,
+     "shown_at": 7.576
+    },
+    {
+     "time": "2026-12-24T04:10:30",
+     "commit": "86b8bb0",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 8.566,
+     "shown_at": 8.566
+    },
+    {
+     "time": "2026-12-24T07:33:51",
+     "commit": "18278a9",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 17.206,
+     "shown_at": 17.206
+    }
+   ]
+  },
+  {
+   "id": "2.4",
+   "key": "EVC-76",
+   "phase": "2",
+   "title": "OCPP 1.6J messages",
+   "moves": [
+    {
+     "time": "2026-12-24T04:11:07",
+     "commit": "5e5deb8",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 8.593,
+     "shown_at": 8.593
+    },
+    {
+     "time": "2026-12-24T04:38:41",
+     "commit": "7f8ae92",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 9.764,
+     "shown_at": 9.764
+    },
+    {
+     "time": "2026-12-24T07:33:56",
+     "commit": "41ffb91",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 17.21,
+     "shown_at": 17.21
+    }
+   ]
+  },
+  {
+   "id": "2.5",
+   "key": "EVC-77",
+   "phase": "2",
+   "title": "Station connection and states",
+   "moves": [
+    {
+     "time": "2026-12-24T04:39:12",
+     "commit": "d4c0bb9",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 9.786,
+     "shown_at": 9.786
+    },
+    {
+     "time": "2026-12-24T05:21:46",
+     "commit": "9dfbb70",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 11.594,
+     "shown_at": 11.594
+    },
+    {
+     "time": "2026-12-24T07:34:01",
+     "commit": "fccbdac",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 17.213,
+     "shown_at": 17.213
+    }
+   ]
+  },
+  {
+   "id": "2.6",
+   "key": "EVC-78",
+   "phase": "2",
+   "title": "Station program ev-station-sim",
+   "moves": [
+    {
+     "time": "2026-12-24T05:22:19",
+     "commit": "858d944",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 11.618,
+     "shown_at": 11.618
+    },
+    {
+     "time": "2026-12-24T06:01:59",
+     "commit": "a50bba4",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 13.303,
+     "shown_at": 13.303
+    },
+    {
+     "time": "2026-12-24T07:34:05",
+     "commit": "c4941bd",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 17.216,
+     "shown_at": 17.216
+    }
+   ]
+  },
+  {
+   "id": "2.7",
+   "key": "EVC-79",
+   "phase": "2",
+   "title": "Process runtime and starting a station",
+   "moves": [
+    {
+     "time": "2026-12-24T06:02:31",
+     "commit": "b828e81",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 13.326,
+     "shown_at": 13.326
+    },
+    {
+     "time": "2026-12-24T06:50:45",
+     "commit": "17531a4",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 15.375,
+     "shown_at": 15.375
+    },
+    {
+     "time": "2026-12-24T07:34:10",
+     "commit": "07fc4be",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 17.22,
+     "shown_at": 17.22
+    }
+   ]
+  },
+  {
+   "id": "2.8",
+   "key": "EVC-80",
+   "phase": "2",
+   "title": "Container runtime and station image",
+   "moves": [
+    {
+     "time": "2026-12-24T06:51:16",
+     "commit": "38ecd05",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 15.397,
+     "shown_at": 15.397
+    },
+    {
+     "time": "2026-12-24T07:26:40",
+     "commit": "ce4492b",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 16.901,
+     "shown_at": 16.901
+    },
+    {
+     "time": "2026-12-24T07:34:14",
+     "commit": "f4b7450",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 17.222,
+     "shown_at": 17.241
+    }
+   ]
+  },
+  {
+   "id": "K2",
+   "key": "EVC-81",
+   "phase": "2",
+   "title": "Checkpoint: review and fixes",
+   "moves": [
+    {
+     "time": "2026-12-24T07:35:27",
+     "commit": "7206211",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 17.274,
+     "shown_at": 17.274
+    },
+    {
+     "time": "2026-12-24T08:17:43",
+     "commit": "02da43f",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 19.07,
+     "shown_at": 19.07
+    },
+    {
+     "time": "2026-12-24T08:34:19",
+     "commit": "3415f7f",
+     "from": "test",
+     "to": "todo",
+     "attempts": 1,
+     "note": "rejected",
+     "loop_second": 19.775,
+     "shown_at": 19.775
+    },
+    {
+     "time": "2026-12-24T08:34:34",
+     "commit": "f7b84c9",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 1,
+     "note": "claimed",
+     "loop_second": 19.786,
+     "shown_at": 20.115
+    },
+    {
+     "time": "2026-12-24T08:43:08",
+     "commit": "eba2e03",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 1,
+     "note": "handed in for the test",
+     "loop_second": 20.15,
+     "shown_at": 20.455
+    },
+    {
+     "time": "2026-12-24T08:51:51",
+     "commit": "c758606",
+     "from": "test",
+     "to": "done",
+     "attempts": 1,
+     "note": "done",
+     "loop_second": 20.52,
+     "shown_at": 20.795
+    }
+   ]
+  },
+  {
+   "id": "3.2",
+   "key": "EVC-83",
+   "phase": "3",
+   "title": "Start a station with location and limits",
+   "moves": [
+    {
+     "time": "2026-12-24T09:09:40",
+     "commit": "2fdb1f0",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 21.277,
+     "shown_at": 21.925
+    },
+    {
+     "time": "2026-12-24T09:52:52",
+     "commit": "6e2219a",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 23.113,
+     "shown_at": 23.113
+    },
+    {
+     "time": "2026-12-24T11:37:04",
+     "commit": "888b899",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 27.54,
+     "shown_at": 27.54
+    }
+   ]
+  },
+  {
+   "id": "3.3",
+   "key": "EVC-84",
+   "phase": "3",
+   "title": "Stop a station",
+   "moves": [
+    {
+     "time": "2026-12-24T09:53:26",
+     "commit": "5d40999",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 23.137,
+     "shown_at": 23.137
+    },
+    {
+     "time": "2026-12-24T10:35:45",
+     "commit": "1f00e46",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 24.935,
+     "shown_at": 24.935
+    },
+    {
+     "time": "2026-12-24T11:37:10",
+     "commit": "525168d",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 27.544,
+     "shown_at": 27.544
+    }
+   ]
+  },
+  {
+   "id": "3.4",
+   "key": "EVC-85",
+   "phase": "3",
+   "title": "Page frame and developer console",
+   "moves": [
+    {
+     "time": "2026-12-24T10:36:18",
+     "commit": "e36b887",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 24.958,
+     "shown_at": 24.958
+    },
+    {
+     "time": "2026-12-24T10:53:53",
+     "commit": "e411cf4",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 25.705,
+     "shown_at": 25.705
+    },
+    {
+     "time": "2026-12-24T11:37:15",
+     "commit": "31ac52f",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 27.548,
+     "shown_at": 27.548
+    }
+   ]
+  },
+  {
+   "id": "3.5",
+   "key": "EVC-86",
+   "phase": "3",
+   "title": "Administrator screen: table, start, stop",
+   "moves": [
+    {
+     "time": "2026-12-24T10:56:29",
+     "commit": "6eb31a1",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 25.815,
+     "shown_at": 25.815
+    },
+    {
+     "time": "2026-12-24T11:13:08",
+     "commit": "5b8358b",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 26.523,
+     "shown_at": 26.523
+    },
+    {
+     "time": "2026-12-24T11:37:20",
+     "commit": "4f1fcc4",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 27.551,
+     "shown_at": 27.551
+    }
+   ]
+  },
+  {
+   "id": "3.6",
+   "key": "EVC-87",
+   "phase": "3",
+   "title": "Point on the map",
+   "moves": [
+    {
+     "time": "2026-12-24T11:13:42",
+     "commit": "3314df5",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 26.547,
+     "shown_at": 26.547
+    },
+    {
+     "time": "2026-12-24T11:29:20",
+     "commit": "9918b1f",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 27.211,
+     "shown_at": 27.211
+    },
+    {
+     "time": "2026-12-24T11:37:25",
+     "commit": "09ad5f7",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 27.555,
+     "shown_at": 27.555
+    }
+   ]
+  },
+  {
+   "id": "3.7",
+   "key": "EVC-88",
+   "phase": "3",
+   "title": "Skills station-up and station-down",
+   "moves": [
+    {
+     "time": "2026-12-24T10:36:22",
+     "commit": "f204aac",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 24.961,
+     "shown_at": 24.961
+    },
+    {
+     "time": "2026-12-24T10:56:02",
+     "commit": "482349d",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 25.796,
+     "shown_at": 25.796
+    },
+    {
+     "time": "2026-12-24T11:37:31",
+     "commit": "d79f795",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 27.559,
+     "shown_at": 27.559
+    }
+   ]
+  },
+  {
+   "id": "K3",
+   "key": "EVC-89",
+   "phase": "3",
+   "title": "Checkpoint: review and fixes",
+   "moves": [
+    {
+     "time": "2026-12-24T11:38:30",
+     "commit": "78cd783",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 27.601,
+     "shown_at": 27.601
+    },
+    {
+     "time": "2026-12-24T12:29:11",
+     "commit": "56e84e8",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 29.754,
+     "shown_at": 29.754
+    },
+    {
+     "time": "2026-12-24T12:56:02",
+     "commit": "b080f92",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 30.895,
+     "shown_at": 30.895
+    }
+   ]
+  },
+  {
+   "id": "4.2",
+   "key": "EVC-91",
+   "phase": "4",
+   "title": "Frontend reviewer agent",
+   "moves": [
+    {
+     "time": "2026-12-24T13:12:12",
+     "commit": "9a23a22",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 31.582,
+     "shown_at": 32.227
+    },
+    {
+     "time": "2026-12-24T13:20:02",
+     "commit": "44063ea",
+     "from": "in_progress",
+     "to": "todo",
+     "attempts": 0,
+     "note": "released",
+     "loop_second": 31.913,
+     "shown_at": 32.567
+    },
+    {
+     "time": "2026-12-24T14:17:50",
+     "commit": "2f65aef",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 34.282,
+     "shown_at": 34.282
+    },
+    {
+     "time": "2026-12-24T14:43:08",
+     "commit": "510f79e",
+     "from": "in_progress",
+     "to": "in_progress",
+     "attempts": 1,
+     "note": "lease expired, taken again in the same commit",
+     "loop_second": 35.357,
+     "shown_at": 35.357
+    },
+    {
+     "time": "2026-12-24T14:43:14",
+     "commit": "00719ab",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 1,
+     "note": "handed in for the test",
+     "loop_second": 35.362,
+     "shown_at": 35.362
+    },
+    {
+     "time": "2026-12-24T17:31:30",
+     "commit": "6d01c4d",
+     "from": "test",
+     "to": "done",
+     "attempts": 1,
+     "note": "done",
+     "loop_second": 42.511,
+     "shown_at": 42.511
+    }
+   ]
+  },
+  {
+   "id": "4.3",
+   "key": "EVC-92",
+   "phase": "4",
+   "title": "Station event log",
+   "moves": [
+    {
+     "time": "2026-12-24T13:12:20",
+     "commit": "15cc4c9",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 31.587,
+     "shown_at": 32.227
+    },
+    {
+     "time": "2026-12-24T13:20:07",
+     "commit": "677baeb",
+     "from": "in_progress",
+     "to": "todo",
+     "attempts": 0,
+     "note": "released",
+     "loop_second": 31.913,
+     "shown_at": 32.567
+    },
+    {
+     "time": "2026-12-24T14:17:55",
+     "commit": "8cbd390",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 34.286,
+     "shown_at": 34.286
+    },
+    {
+     "time": "2026-12-24T14:58:02",
+     "commit": "bc42f70",
+     "from": "in_progress",
+     "to": "in_progress",
+     "attempts": 1,
+     "note": "lease expired, taken again in the same commit",
+     "loop_second": 35.99,
+     "shown_at": 35.99
+    },
+    {
+     "time": "2026-12-24T15:07:22",
+     "commit": "7132dbf",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 1,
+     "note": "handed in for the test",
+     "loop_second": 36.387,
+     "shown_at": 36.387
+    },
+    {
+     "time": "2026-12-24T17:31:36",
+     "commit": "0bcf58f",
+     "from": "test",
+     "to": "done",
+     "attempts": 1,
+     "note": "done",
+     "loop_second": 42.515,
+     "shown_at": 42.515
+    }
+   ]
+  },
+  {
+   "id": "4.4",
+   "key": "EVC-93",
+   "phase": "4",
+   "title": "Live refresh on the page",
+   "moves": [
+    {
+     "time": "2026-12-24T14:45:02",
+     "commit": "b3e8424",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 35.438,
+     "shown_at": 35.438
+    },
+    {
+     "time": "2026-12-24T15:17:29",
+     "commit": "c2a8c3c",
+     "from": "in_progress",
+     "to": "todo",
+     "attempts": 1,
+     "note": "released",
+     "loop_second": 36.817,
+     "shown_at": 36.817
+    },
+    {
+     "time": "2026-12-24T15:17:48",
+     "commit": "ba65f38",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 1,
+     "note": "claimed",
+     "loop_second": 36.83,
+     "shown_at": 37.157
+    },
+    {
+     "time": "2026-12-24T15:49:33",
+     "commit": "9d7f5ae",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 1,
+     "note": "handed in for the test",
+     "loop_second": 38.179,
+     "shown_at": 38.179
+    },
+    {
+     "time": "2026-12-24T17:31:41",
+     "commit": "c7c364c",
+     "from": "test",
+     "to": "done",
+     "attempts": 1,
+     "note": "done",
+     "loop_second": 42.519,
+     "shown_at": 42.519
+    }
+   ]
+  },
+  {
+   "id": "4.5",
+   "key": "EVC-94",
+   "phase": "4",
+   "title": "Operator screen",
+   "moves": [
+    {
+     "time": "2026-12-24T16:00:35",
+     "commit": "5d66d1a",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 38.648,
+     "shown_at": 38.648
+    },
+    {
+     "time": "2026-12-24T16:32:40",
+     "commit": "94c8bb4",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 40.011,
+     "shown_at": 40.011
+    },
+    {
+     "time": "2026-12-24T17:31:47",
+     "commit": "4c5e60d",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 42.523,
+     "shown_at": 42.523
+    }
+   ]
+  },
+  {
+   "id": "4.6",
+   "key": "EVC-95",
+   "phase": "4",
+   "title": "Driver map",
+   "moves": [
+    {
+     "time": "2026-12-24T16:33:16",
+     "commit": "214293d",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 40.037,
+     "shown_at": 40.037
+    },
+    {
+     "time": "2026-12-24T16:54:59",
+     "commit": "9071f1b",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 40.959,
+     "shown_at": 40.959
+    },
+    {
+     "time": "2026-12-24T17:31:52",
+     "commit": "f52863b",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 42.526,
+     "shown_at": 42.526
+    }
+   ]
+  },
+  {
+   "id": "4.7",
+   "key": "EVC-96",
+   "phase": "4",
+   "title": "Languages API",
+   "moves": [
+    {
+     "time": "2026-12-24T15:08:08",
+     "commit": "575b75a",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 36.42,
+     "shown_at": 36.42
+    },
+    {
+     "time": "2026-12-24T16:00:02",
+     "commit": "4343b66",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 38.625,
+     "shown_at": 38.625
+    },
+    {
+     "time": "2026-12-24T17:31:58",
+     "commit": "b07023e",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 42.531,
+     "shown_at": 42.531
+    }
+   ]
+  },
+  {
+   "id": "4.8",
+   "key": "EVC-97",
+   "phase": "4",
+   "title": "Languages on the page",
+   "moves": [
+    {
+     "time": "2026-12-24T16:55:28",
+     "commit": "3c95dce",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 40.98,
+     "shown_at": 40.98
+    },
+    {
+     "time": "2026-12-24T17:15:55",
+     "commit": "3bf3ef7",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 41.849,
+     "shown_at": 41.849
+    },
+    {
+     "time": "2026-12-24T17:32:03",
+     "commit": "599b518",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 42.534,
+     "shown_at": 42.534
+    }
+   ]
+  },
+  {
+   "id": "K4",
+   "key": "EVC-98",
+   "phase": "4",
+   "title": "Checkpoint: review and fixes",
+   "moves": [
+    {
+     "time": "2026-12-24T17:33:07",
+     "commit": "74f4be4",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 42.579,
+     "shown_at": 42.579
+    },
+    {
+     "time": "2026-12-24T18:10:15",
+     "commit": "cb96b56",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 44.157,
+     "shown_at": 44.157
+    },
+    {
+     "time": "2026-12-24T18:30:45",
+     "commit": "8df3248",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 45.028,
+     "shown_at": 45.028
+    }
+   ]
+  },
+  {
+   "id": "5.2",
+   "key": "EVC-100",
+   "phase": "5",
+   "title": "MCP transport at POST /mcp",
+   "moves": [
+    {
+     "time": "2026-12-24T20:19:01",
+     "commit": "ff3c370",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 47.002,
+     "shown_at": 47.002
+    },
+    {
+     "time": "2026-12-24T20:43:48",
+     "commit": "7f7bbfc",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 48.055,
+     "shown_at": 48.055
+    },
+    {
+     "time": "2026-12-24T22:09:58",
+     "commit": "a2b40f7",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 51.716,
+     "shown_at": 51.716
+    }
+   ]
+  },
+  {
+   "id": "5.3",
+   "key": "EVC-101",
+   "phase": "5",
+   "title": "Read tools",
+   "moves": [
+    {
+     "time": "2026-12-24T20:45:15",
+     "commit": "21746a5",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 48.116,
+     "shown_at": 48.116
+    },
+    {
+     "time": "2026-12-24T21:20:35",
+     "commit": "1a81bb2",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 49.618,
+     "shown_at": 49.618
+    },
+    {
+     "time": "2026-12-24T22:10:06",
+     "commit": "5c15deb",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 51.722,
+     "shown_at": 51.722
+    }
+   ]
+  },
+  {
+   "id": "5.4",
+   "key": "EVC-102",
+   "phase": "5",
+   "title": "Start and stop tools",
+   "moves": [
+    {
+     "time": "2026-12-24T21:21:47",
+     "commit": "4b092fa",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 49.669,
+     "shown_at": 49.669
+    },
+    {
+     "time": "2026-12-24T21:38:21",
+     "commit": "9f3806e",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 50.373,
+     "shown_at": 50.373
+    },
+    {
+     "time": "2026-12-24T22:10:16",
+     "commit": "0563299",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 51.729,
+     "shown_at": 51.729
+    }
+   ]
+  },
+  {
+   "id": "5.5",
+   "key": "EVC-103",
+   "phase": "5",
+   "title": "MCP client connected to the service",
+   "moves": [
+    {
+     "time": "2026-12-24T21:38:52",
+     "commit": "ba8de4d",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 50.395,
+     "shown_at": 50.395
+    },
+    {
+     "time": "2026-12-24T21:50:17",
+     "commit": "4e2aaf0",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 50.88,
+     "shown_at": 50.88
+    },
+    {
+     "time": "2026-12-24T22:10:28",
+     "commit": "9bc2e53",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 51.737,
+     "shown_at": 51.737
+    }
+   ]
+  },
+  {
+   "id": "K5",
+   "key": "EVC-104",
+   "phase": "5",
+   "title": "Checkpoint: review and fixes",
+   "moves": [
+    {
+     "time": "2026-12-24T22:11:25",
+     "commit": "9d7fa76",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0,
+     "note": "claimed",
+     "loop_second": 51.777,
+     "shown_at": 51.777
+    },
+    {
+     "time": "2026-12-24T22:25:18",
+     "commit": "6e7bfd2",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0,
+     "note": "handed in for the test",
+     "loop_second": 52.367,
+     "shown_at": 52.367
+    },
+    {
+     "time": "2026-12-24T22:31:44",
+     "commit": "7687120",
+     "from": "test",
+     "to": "done",
+     "attempts": 0,
+     "note": "done",
+     "loop_second": 52.641,
+     "shown_at": 52.707
+    }
+   ]
+  }
+ ],
+ "task_merges": [
+  {
+   "task": "1.2",
+   "phase": "1",
+   "time": "2026-12-24T01:21:39",
+   "commit": "d077034"
+  },
+  {
+   "task": "1.3",
+   "phase": "1",
+   "time": "2026-12-24T01:32:47",
+   "commit": "bad736d"
+  },
+  {
+   "task": "1.4",
+   "phase": "1",
+   "time": "2026-12-24T01:38:31",
+   "commit": "82be8a6"
+  },
+  {
+   "task": "1.5",
+   "phase": "1",
+   "time": "2026-12-24T01:46:56",
+   "commit": "7395170"
+  },
+  {
+   "task": "1.6",
+   "phase": "1",
+   "time": "2026-12-24T01:59:14",
+   "commit": "049bf1e"
+  },
+  {
+   "task": "1.7",
+   "phase": "1",
+   "time": "2026-12-24T02:22:49",
+   "commit": "3bcd4e2"
+  },
+  {
+   "task": "1.8",
+   "phase": "1",
+   "time": "2026-12-24T02:37:47",
+   "commit": "e76b9e1"
+  },
+  {
+   "task": "1.9",
+   "phase": "1",
+   "time": "2026-12-24T02:56:11",
+   "commit": "33cf1ef"
+  },
+  {
+   "task": "K1",
+   "phase": "1",
+   "time": "2026-12-24T03:27:14",
+   "commit": "6223fc8"
+  },
+  {
+   "task": "2.2",
+   "phase": "2",
+   "time": "2026-12-24T03:41:50",
+   "commit": "92efc88"
+  },
+  {
+   "task": "2.3",
+   "phase": "2",
+   "time": "2026-12-24T04:10:40",
+   "commit": "66a614a"
+  },
+  {
+   "task": "2.4",
+   "phase": "2",
+   "time": "2026-12-24T04:38:49",
+   "commit": "8608b64"
+  },
+  {
+   "task": "2.5",
+   "phase": "2",
+   "time": "2026-12-24T05:21:55",
+   "commit": "6af1abf"
+  },
+  {
+   "task": "2.6",
+   "phase": "2",
+   "time": "2026-12-24T06:02:07",
+   "commit": "05c17a2"
+  },
+  {
+   "task": "2.7",
+   "phase": "2",
+   "time": "2026-12-24T06:50:54",
+   "commit": "d5bfc24"
+  },
+  {
+   "task": "2.8",
+   "phase": "2",
+   "time": "2026-12-24T07:26:50",
+   "commit": "00e6809"
+  },
+  {
+   "task": "K2",
+   "phase": "2",
+   "time": "2026-12-24T09:00:23",
+   "commit": "4cf374d"
+  },
+  {
+   "task": "3.2",
+   "phase": "3",
+   "time": "2026-12-24T09:53:01",
+   "commit": "2eb93bb"
+  },
+  {
+   "task": "3.3",
+   "phase": "3",
+   "time": "2026-12-24T10:35:53",
+   "commit": "1ac40b5"
+  },
+  {
+   "task": "3.4",
+   "phase": "3",
+   "time": "2026-12-24T10:54:02",
+   "commit": "20b3fcf"
+  },
+  {
+   "task": "3.7",
+   "phase": "3",
+   "time": "2026-12-24T10:56:10",
+   "commit": "f95570b"
+  },
+  {
+   "task": "3.5",
+   "phase": "3",
+   "time": "2026-12-24T11:13:17",
+   "commit": "643df04"
+  },
+  {
+   "task": "3.6",
+   "phase": "3",
+   "time": "2026-12-24T11:29:29",
+   "commit": "6be77c6"
+  },
+  {
+   "task": "K3",
+   "phase": "3",
+   "time": "2026-12-24T13:02:52",
+   "commit": "dc974b6"
+  },
+  {
+   "task": "4.2",
+   "phase": "4",
+   "time": "2026-12-24T14:43:26",
+   "commit": "df06bd2"
+  },
+  {
+   "task": "4.3",
+   "phase": "4",
+   "time": "2026-12-24T15:07:34",
+   "commit": "0df2f92"
+  },
+  {
+   "task": "4.4",
+   "phase": "4",
+   "time": "2026-12-24T15:49:43",
+   "commit": "8820221"
+  },
+  {
+   "task": "4.7",
+   "phase": "4",
+   "time": "2026-12-24T16:00:12",
+   "commit": "e9e564f"
+  },
+  {
+   "task": "4.5",
+   "phase": "4",
+   "time": "2026-12-24T16:32:51",
+   "commit": "d1fe776"
+  },
+  {
+   "task": "4.6",
+   "phase": "4",
+   "time": "2026-12-24T16:55:09",
+   "commit": "67c6ec7"
+  },
+  {
+   "task": "4.8",
+   "phase": "4",
+   "time": "2026-12-24T17:16:05",
+   "commit": "9733c2d"
+  },
+  {
+   "task": "K4",
+   "phase": "4",
+   "time": "2026-12-24T18:33:36",
+   "commit": "bff2f47"
+  },
+  {
+   "task": "5.2",
+   "phase": "5",
+   "time": "2026-12-24T20:43:53",
+   "commit": "19ba0ea"
+  },
+  {
+   "task": "5.3",
+   "phase": "5",
+   "time": "2026-12-24T21:20:38",
+   "commit": "5e3c3e4"
+  },
+  {
+   "task": "5.4",
+   "phase": "5",
+   "time": "2026-12-24T21:38:24",
+   "commit": "5e36a40"
+  },
+  {
+   "task": "5.5",
+   "phase": "5",
+   "time": "2026-12-24T21:50:21",
+   "commit": "c4326a2"
+  },
+  {
+   "task": "K5",
+   "phase": "5",
+   "time": "2026-12-24T22:32:09",
+   "commit": "575c388"
+  }
+ ],
+ "other_merges": [
+  {
+   "time": "2026-12-24T13:43:11",
+   "commit": "59924cb"
+  },
+  {
+   "time": "2026-12-24T14:07:20",
+   "commit": "09479d5"
+  },
+  {
+   "time": "2026-12-24T19:36:37",
+   "commit": "e949ab7"
+  },
+  {
+   "time": "2026-12-24T19:45:51",
+   "commit": "99bd4f2"
+  },
+  {
+   "time": "2026-12-24T20:12:46",
+   "commit": "899431c"
+  }
+ ],
+ "status_commits": [
+  {
+   "commit": "1ac073a",
+   "time": "2026-12-22T14:36:53",
+   "subject": "EVC-14: Phase Orchestrator - Status file and task claiming",
+   "changes": [
+    {
+     "id": "K0",
+     "from": null,
+     "to": "done",
+     "attempts": 0
+    },
+    {
+     "id": "O.1",
+     "from": null,
+     "to": "done",
+     "attempts": 0
+    },
+    {
+     "id": "O.2",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "O.3",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "O.4",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "O.5",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "KO",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "018ce2c",
+   "time": "2026-12-22T14:37:18",
+   "subject": "EVC-14: Status - O.2 claimed",
+   "changes": [
+    {
+     "id": "O.2",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "098b4a5",
+   "time": "2026-12-22T14:37:22",
+   "subject": "EVC-14: Status - O.2 handed in for the test",
+   "changes": [
+    {
+     "id": "O.2",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "ad74996",
+   "time": "2026-12-22T14:37:26",
+   "subject": "EVC-14: Status - O.2 done",
+   "changes": [
+    {
+     "id": "O.2",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "e64d677",
+   "time": "2026-12-22T14:37:30",
+   "subject": "EVC-16: Status - O.3 claimed",
+   "changes": [
+    {
+     "id": "O.3",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "72e29cd",
+   "time": "2026-12-22T14:37:33",
+   "subject": "EVC-16: Status - O.3 handed in for the test",
+   "changes": [
+    {
+     "id": "O.3",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "b5a17b3",
+   "time": "2026-12-22T14:37:37",
+   "subject": "EVC-16: Status - O.3 done",
+   "changes": [
+    {
+     "id": "O.3",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "8585d0a",
+   "time": "2026-12-22T14:37:40",
+   "subject": "EVC-15: Status - O.4 claimed",
+   "changes": [
+    {
+     "id": "O.4",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "473beae",
+   "time": "2026-12-22T14:37:44",
+   "subject": "EVC-15: Status - O.4 handed in for the test",
+   "changes": [
+    {
+     "id": "O.4",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "17228bc",
+   "time": "2026-12-22T14:37:48",
+   "subject": "EVC-15: Status - O.4 done",
+   "changes": [
+    {
+     "id": "O.4",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "880127e",
+   "time": "2026-12-22T14:37:52",
+   "subject": "EVC-19: Status - O.5 claimed",
+   "changes": [
+    {
+     "id": "O.5",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "a3223ca",
+   "time": "2026-12-22T14:37:55",
+   "subject": "EVC-19: Status - O.5 handed in for the test",
+   "changes": [
+    {
+     "id": "O.5",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "1a69f5d",
+   "time": "2026-12-22T14:37:59",
+   "subject": "EVC-19: Status - O.5 rejected",
+   "changes": [
+    {
+     "id": "O.5",
+     "from": "test",
+     "to": "todo",
+     "attempts": 1
+    }
+   ]
+  },
+  {
+   "commit": "b21a7c0",
+   "time": "2026-12-22T14:38:10",
+   "subject": "EVC-19: Status - O.5 claimed",
+   "changes": [
+    {
+     "id": "O.5",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 1
+    }
+   ]
+  },
+  {
+   "commit": "a993b3b",
+   "time": "2026-12-22T14:38:14",
+   "subject": "EVC-19: Status - O.5 handed in for the test",
+   "changes": [
+    {
+     "id": "O.5",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 1
+    }
+   ]
+  },
+  {
+   "commit": "f57bd85",
+   "time": "2026-12-22T14:38:57",
+   "subject": "EVC-19: Status - O.5 done",
+   "changes": [
+    {
+     "id": "O.5",
+     "from": "test",
+     "to": "done",
+     "attempts": 1
+    }
+   ]
+  },
+  {
+   "commit": "082ba3f",
+   "time": "2026-12-22T17:14:39",
+   "subject": "EVC-22: Status - KO claimed",
+   "changes": [
+    {
+     "id": "KO",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "29d02ae",
+   "time": "2026-12-22T17:14:43",
+   "subject": "EVC-22: Status - KO handed in for the test",
+   "changes": [
+    {
+     "id": "KO",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "130bf74",
+   "time": "2026-12-22T17:16:58",
+   "subject": "EVC-22: Status - KO done",
+   "changes": [
+    {
+     "id": "KO",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "beb21dd",
+   "time": "2026-12-23T14:22:30",
+   "subject": "EVC-55: Phase Orchestrator - Phase branches and the phase mode",
+   "changes": [
+    {
+     "id": "O.6",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "f1738a6",
+   "time": "2026-12-23T16:25:05",
+   "subject": "EVC-56: Phase Orchestrator - Check after merge and the task that broke it",
+   "changes": [
+    {
+     "id": "O.7",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "0bb1ee7",
+   "time": "2026-12-23T23:09:21",
+   "subject": "EVC-55: Status - O.6 claimed",
+   "changes": [
+    {
+     "id": "O.6",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "8d65cff",
+   "time": "2026-12-23T23:09:43",
+   "subject": "EVC-55: Status - O.6 handed in for the test",
+   "changes": [
+    {
+     "id": "O.6",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "b716d31",
+   "time": "2026-12-23T23:10:08",
+   "subject": "EVC-55: Status - O.6 done",
+   "changes": [
+    {
+     "id": "O.6",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "b6c4104",
+   "time": "2026-12-23T23:10:30",
+   "subject": "EVC-56: Status - O.7 claimed",
+   "changes": [
+    {
+     "id": "O.7",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "41d3505",
+   "time": "2026-12-23T23:10:56",
+   "subject": "EVC-56: Status - O.7 handed in for the test",
+   "changes": [
+    {
+     "id": "O.7",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "2182eae",
+   "time": "2026-12-23T23:11:20",
+   "subject": "EVC-56: Status - O.7 done",
+   "changes": [
+    {
+     "id": "O.7",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "72868fd",
+   "time": "2026-12-24T00:59:59",
+   "subject": "EVC-63: Phase 1 - Number the tasks of phase 1 in the order of work",
+   "changes": []
+  },
+  {
+   "commit": "5dd9253",
+   "time": "2026-12-24T01:02:30",
+   "subject": "EVC-64: Status - tasks of phases 1, 2, 3, 4, 5 added",
+   "changes": [
+    {
+     "id": "1.2",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "1.3",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "1.4",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "1.5",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "1.6",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "1.7",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "1.8",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "1.9",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "K1",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "2.2",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "2.3",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "2.4",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "2.5",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "2.6",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "2.7",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "2.8",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "K2",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "3.2",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "3.3",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "3.4",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "3.5",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "3.6",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "3.7",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "K3",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "4.2",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "4.3",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "4.4",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "4.5",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "4.6",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "4.7",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "4.8",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "K4",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "5.2",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "5.3",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "5.4",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "5.5",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    },
+    {
+     "id": "K5",
+     "from": null,
+     "to": "todo",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "441bdcd",
+   "time": "2026-12-24T01:03:41",
+   "subject": "EVC-64: Status - 1.2 claimed",
+   "changes": [
+    {
+     "id": "1.2",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "103b5fc",
+   "time": "2026-12-24T01:21:31",
+   "subject": "EVC-64: Status - 1.2 handed in for the test",
+   "changes": [
+    {
+     "id": "1.2",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "1b3b33b",
+   "time": "2026-12-24T01:22:14",
+   "subject": "EVC-65: Status - 1.3 claimed",
+   "changes": [
+    {
+     "id": "1.3",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "48fc9f6",
+   "time": "2026-12-24T01:22:19",
+   "subject": "EVC-66: Status - 1.4 claimed",
+   "changes": [
+    {
+     "id": "1.4",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "1187179",
+   "time": "2026-12-24T01:32:38",
+   "subject": "EVC-65: Status - 1.3 handed in for the test",
+   "changes": [
+    {
+     "id": "1.3",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "b69c008",
+   "time": "2026-12-24T01:33:09",
+   "subject": "EVC-67: Status - 1.5 claimed",
+   "changes": [
+    {
+     "id": "1.5",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "f756c35",
+   "time": "2026-12-24T01:38:23",
+   "subject": "EVC-66: Status - 1.4 handed in for the test",
+   "changes": [
+    {
+     "id": "1.4",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "ff2a3ad",
+   "time": "2026-12-24T01:46:47",
+   "subject": "EVC-67: Status - 1.5 handed in for the test",
+   "changes": [
+    {
+     "id": "1.5",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "0acd01f",
+   "time": "2026-12-24T01:47:13",
+   "subject": "EVC-68: Status - 1.6 claimed",
+   "changes": [
+    {
+     "id": "1.6",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "ae1830e",
+   "time": "2026-12-24T01:59:05",
+   "subject": "EVC-68: Status - 1.6 handed in for the test",
+   "changes": [
+    {
+     "id": "1.6",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "30b3b58",
+   "time": "2026-12-24T01:59:31",
+   "subject": "EVC-69: Status - 1.7 claimed",
+   "changes": [
+    {
+     "id": "1.7",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "505a3ed",
+   "time": "2026-12-24T02:22:40",
+   "subject": "EVC-69: Status - 1.7 handed in for the test",
+   "changes": [
+    {
+     "id": "1.7",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "95e876b",
+   "time": "2026-12-24T02:23:07",
+   "subject": "EVC-70: Status - 1.8 claimed",
+   "changes": [
+    {
+     "id": "1.8",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "a88ea72",
+   "time": "2026-12-24T02:37:38",
+   "subject": "EVC-70: Status - 1.8 handed in for the test",
+   "changes": [
+    {
+     "id": "1.8",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "61c4564",
+   "time": "2026-12-24T02:38:06",
+   "subject": "EVC-71: Status - 1.9 claimed",
+   "changes": [
+    {
+     "id": "1.9",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "ab05589",
+   "time": "2026-12-24T02:56:02",
+   "subject": "EVC-71: Status - 1.9 handed in for the test",
+   "changes": [
+    {
+     "id": "1.9",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "270cffa",
+   "time": "2026-12-24T03:03:31",
+   "subject": "EVC-64: Status - 1.2 done",
+   "changes": [
+    {
+     "id": "1.2",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "0950f1d",
+   "time": "2026-12-24T03:03:37",
+   "subject": "EVC-65: Status - 1.3 done",
+   "changes": [
+    {
+     "id": "1.3",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "84f7b05",
+   "time": "2026-12-24T03:03:42",
+   "subject": "EVC-66: Status - 1.4 done",
+   "changes": [
+    {
+     "id": "1.4",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "dd1f8db",
+   "time": "2026-12-24T03:03:48",
+   "subject": "EVC-67: Status - 1.5 done",
+   "changes": [
+    {
+     "id": "1.5",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "50e412b",
+   "time": "2026-12-24T03:03:53",
+   "subject": "EVC-68: Status - 1.6 done",
+   "changes": [
+    {
+     "id": "1.6",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "e661e3c",
+   "time": "2026-12-24T03:03:58",
+   "subject": "EVC-69: Status - 1.7 done",
+   "changes": [
+    {
+     "id": "1.7",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "d34e661",
+   "time": "2026-12-24T03:04:04",
+   "subject": "EVC-70: Status - 1.8 done",
+   "changes": [
+    {
+     "id": "1.8",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "082f632",
+   "time": "2026-12-24T03:04:09",
+   "subject": "EVC-71: Status - 1.9 done",
+   "changes": [
+    {
+     "id": "1.9",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "53b8545",
+   "time": "2026-12-24T03:05:06",
+   "subject": "EVC-72: Status - K1 claimed",
+   "changes": [
+    {
+     "id": "K1",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "f3fb6fb",
+   "time": "2026-12-24T03:21:05",
+   "subject": "EVC-72: Status - K1 handed in for the test",
+   "changes": [
+    {
+     "id": "K1",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "a357339",
+   "time": "2026-12-24T03:25:59",
+   "subject": "EVC-72: Status - K1 done",
+   "changes": [
+    {
+     "id": "K1",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "d4a6ee1",
+   "time": "2026-12-24T03:31:57",
+   "subject": "EVC-74: Status - 2.2 claimed",
+   "changes": [
+    {
+     "id": "2.2",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "3d7a286",
+   "time": "2026-12-24T03:32:03",
+   "subject": "EVC-75: Status - 2.3 claimed",
+   "changes": [
+    {
+     "id": "2.3",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "3188917",
+   "time": "2026-12-24T03:41:42",
+   "subject": "EVC-74: Status - 2.2 handed in for the test",
+   "changes": [
+    {
+     "id": "2.2",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "86b8bb0",
+   "time": "2026-12-24T04:10:30",
+   "subject": "EVC-75: Status - 2.3 handed in for the test",
+   "changes": [
+    {
+     "id": "2.3",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "5e5deb8",
+   "time": "2026-12-24T04:11:07",
+   "subject": "EVC-76: Status - 2.4 claimed",
+   "changes": [
+    {
+     "id": "2.4",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "7f8ae92",
+   "time": "2026-12-24T04:38:41",
+   "subject": "EVC-76: Status - 2.4 handed in for the test",
+   "changes": [
+    {
+     "id": "2.4",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "d4c0bb9",
+   "time": "2026-12-24T04:39:12",
+   "subject": "EVC-77: Status - 2.5 claimed",
+   "changes": [
+    {
+     "id": "2.5",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "9dfbb70",
+   "time": "2026-12-24T05:21:46",
+   "subject": "EVC-77: Status - 2.5 handed in for the test",
+   "changes": [
+    {
+     "id": "2.5",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "858d944",
+   "time": "2026-12-24T05:22:19",
+   "subject": "EVC-78: Status - 2.6 claimed",
+   "changes": [
+    {
+     "id": "2.6",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "a50bba4",
+   "time": "2026-12-24T06:01:59",
+   "subject": "EVC-78: Status - 2.6 handed in for the test",
+   "changes": [
+    {
+     "id": "2.6",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "b828e81",
+   "time": "2026-12-24T06:02:31",
+   "subject": "EVC-79: Status - 2.7 claimed",
+   "changes": [
+    {
+     "id": "2.7",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "17531a4",
+   "time": "2026-12-24T06:50:45",
+   "subject": "EVC-79: Status - 2.7 handed in for the test",
+   "changes": [
+    {
+     "id": "2.7",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "38ecd05",
+   "time": "2026-12-24T06:51:16",
+   "subject": "EVC-80: Status - 2.8 claimed",
+   "changes": [
+    {
+     "id": "2.8",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "ce4492b",
+   "time": "2026-12-24T07:26:40",
+   "subject": "EVC-80: Status - 2.8 handed in for the test",
+   "changes": [
+    {
+     "id": "2.8",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "4775eea",
+   "time": "2026-12-24T07:33:46",
+   "subject": "EVC-74: Status - 2.2 done",
+   "changes": [
+    {
+     "id": "2.2",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "18278a9",
+   "time": "2026-12-24T07:33:51",
+   "subject": "EVC-75: Status - 2.3 done",
+   "changes": [
+    {
+     "id": "2.3",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "41ffb91",
+   "time": "2026-12-24T07:33:56",
+   "subject": "EVC-76: Status - 2.4 done",
+   "changes": [
+    {
+     "id": "2.4",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "fccbdac",
+   "time": "2026-12-24T07:34:01",
+   "subject": "EVC-77: Status - 2.5 done",
+   "changes": [
+    {
+     "id": "2.5",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "c4941bd",
+   "time": "2026-12-24T07:34:05",
+   "subject": "EVC-78: Status - 2.6 done",
+   "changes": [
+    {
+     "id": "2.6",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "07fc4be",
+   "time": "2026-12-24T07:34:10",
+   "subject": "EVC-79: Status - 2.7 done",
+   "changes": [
+    {
+     "id": "2.7",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "f4b7450",
+   "time": "2026-12-24T07:34:14",
+   "subject": "EVC-80: Status - 2.8 done",
+   "changes": [
+    {
+     "id": "2.8",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "7206211",
+   "time": "2026-12-24T07:35:27",
+   "subject": "EVC-81: Status - K2 claimed",
+   "changes": [
+    {
+     "id": "K2",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "02da43f",
+   "time": "2026-12-24T08:17:43",
+   "subject": "EVC-81: Status - K2 handed in for the test",
+   "changes": [
+    {
+     "id": "K2",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "3415f7f",
+   "time": "2026-12-24T08:34:19",
+   "subject": "EVC-81: Status - K2 rejected",
+   "changes": [
+    {
+     "id": "K2",
+     "from": "test",
+     "to": "todo",
+     "attempts": 1
+    }
+   ]
+  },
+  {
+   "commit": "f7b84c9",
+   "time": "2026-12-24T08:34:34",
+   "subject": "EVC-81: Status - K2 claimed",
+   "changes": [
+    {
+     "id": "K2",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 1
+    }
+   ]
+  },
+  {
+   "commit": "eba2e03",
+   "time": "2026-12-24T08:43:08",
+   "subject": "EVC-81: Status - K2 handed in for the test",
+   "changes": [
+    {
+     "id": "K2",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 1
+    }
+   ]
+  },
+  {
+   "commit": "c758606",
+   "time": "2026-12-24T08:51:51",
+   "subject": "EVC-81: Status - K2 done",
+   "changes": [
+    {
+     "id": "K2",
+     "from": "test",
+     "to": "done",
+     "attempts": 1
+    }
+   ]
+  },
+  {
+   "commit": "2fdb1f0",
+   "time": "2026-12-24T09:09:40",
+   "subject": "EVC-83: Status - 3.2 claimed",
+   "changes": [
+    {
+     "id": "3.2",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "6e2219a",
+   "time": "2026-12-24T09:52:52",
+   "subject": "EVC-83: Status - 3.2 handed in for the test",
+   "changes": [
+    {
+     "id": "3.2",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "5d40999",
+   "time": "2026-12-24T09:53:26",
+   "subject": "EVC-84: Status - 3.3 claimed",
+   "changes": [
+    {
+     "id": "3.3",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "1f00e46",
+   "time": "2026-12-24T10:35:45",
+   "subject": "EVC-84: Status - 3.3 handed in for the test",
+   "changes": [
+    {
+     "id": "3.3",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "e36b887",
+   "time": "2026-12-24T10:36:18",
+   "subject": "EVC-85: Status - 3.4 claimed",
+   "changes": [
+    {
+     "id": "3.4",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "f204aac",
+   "time": "2026-12-24T10:36:22",
+   "subject": "EVC-88: Status - 3.7 claimed",
+   "changes": [
+    {
+     "id": "3.7",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "e411cf4",
+   "time": "2026-12-24T10:53:53",
+   "subject": "EVC-85: Status - 3.4 handed in for the test",
+   "changes": [
+    {
+     "id": "3.4",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "482349d",
+   "time": "2026-12-24T10:56:02",
+   "subject": "EVC-88: Status - 3.7 handed in for the test",
+   "changes": [
+    {
+     "id": "3.7",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "6eb31a1",
+   "time": "2026-12-24T10:56:29",
+   "subject": "EVC-86: Status - 3.5 claimed",
+   "changes": [
+    {
+     "id": "3.5",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "5b8358b",
+   "time": "2026-12-24T11:13:08",
+   "subject": "EVC-86: Status - 3.5 handed in for the test",
+   "changes": [
+    {
+     "id": "3.5",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "3314df5",
+   "time": "2026-12-24T11:13:42",
+   "subject": "EVC-87: Status - 3.6 claimed",
+   "changes": [
+    {
+     "id": "3.6",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "9918b1f",
+   "time": "2026-12-24T11:29:20",
+   "subject": "EVC-87: Status - 3.6 handed in for the test",
+   "changes": [
+    {
+     "id": "3.6",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "888b899",
+   "time": "2026-12-24T11:37:04",
+   "subject": "EVC-83: Status - 3.2 done",
+   "changes": [
+    {
+     "id": "3.2",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "525168d",
+   "time": "2026-12-24T11:37:10",
+   "subject": "EVC-84: Status - 3.3 done",
+   "changes": [
+    {
+     "id": "3.3",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "31ac52f",
+   "time": "2026-12-24T11:37:15",
+   "subject": "EVC-85: Status - 3.4 done",
+   "changes": [
+    {
+     "id": "3.4",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "4f1fcc4",
+   "time": "2026-12-24T11:37:20",
+   "subject": "EVC-86: Status - 3.5 done",
+   "changes": [
+    {
+     "id": "3.5",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "09ad5f7",
+   "time": "2026-12-24T11:37:25",
+   "subject": "EVC-87: Status - 3.6 done",
+   "changes": [
+    {
+     "id": "3.6",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "d79f795",
+   "time": "2026-12-24T11:37:31",
+   "subject": "EVC-88: Status - 3.7 done",
+   "changes": [
+    {
+     "id": "3.7",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "78cd783",
+   "time": "2026-12-24T11:38:30",
+   "subject": "EVC-89: Status - K3 claimed",
+   "changes": [
+    {
+     "id": "K3",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "56e84e8",
+   "time": "2026-12-24T12:29:11",
+   "subject": "EVC-89: Status - K3 handed in for the test",
+   "changes": [
+    {
+     "id": "K3",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "b080f92",
+   "time": "2026-12-24T12:56:02",
+   "subject": "EVC-89: Status - K3 done",
+   "changes": [
+    {
+     "id": "K3",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "9a23a22",
+   "time": "2026-12-24T13:12:12",
+   "subject": "EVC-91: Status - 4.2 claimed",
+   "changes": [
+    {
+     "id": "4.2",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "15cc4c9",
+   "time": "2026-12-24T13:12:20",
+   "subject": "EVC-92: Status - 4.3 claimed",
+   "changes": [
+    {
+     "id": "4.3",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "44063ea",
+   "time": "2026-12-24T13:20:02",
+   "subject": "EVC-91: Status - 4.2 released",
+   "changes": [
+    {
+     "id": "4.2",
+     "from": "in_progress",
+     "to": "todo",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "677baeb",
+   "time": "2026-12-24T13:20:07",
+   "subject": "EVC-92: Status - 4.3 released",
+   "changes": [
+    {
+     "id": "4.3",
+     "from": "in_progress",
+     "to": "todo",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "2f65aef",
+   "time": "2026-12-24T14:17:50",
+   "subject": "EVC-91: Status - 4.2 claimed",
+   "changes": [
+    {
+     "id": "4.2",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "8cbd390",
+   "time": "2026-12-24T14:17:55",
+   "subject": "EVC-92: Status - 4.3 claimed",
+   "changes": [
+    {
+     "id": "4.3",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "510f79e",
+   "time": "2026-12-24T14:43:08",
+   "subject": "EVC-91: Status - 4.2 claimed",
+   "changes": [
+    {
+     "id": "4.2",
+     "from": "in_progress",
+     "to": "in_progress",
+     "attempts": 1
+    }
+   ]
+  },
+  {
+   "commit": "00719ab",
+   "time": "2026-12-24T14:43:14",
+   "subject": "EVC-91: Status - 4.2 handed in for the test",
+   "changes": [
+    {
+     "id": "4.2",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 1
+    }
+   ]
+  },
+  {
+   "commit": "b3e8424",
+   "time": "2026-12-24T14:45:02",
+   "subject": "EVC-93: Status - 4.4 claimed",
+   "changes": [
+    {
+     "id": "4.4",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "bc42f70",
+   "time": "2026-12-24T14:58:02",
+   "subject": "EVC-92: Status - 4.3 claimed",
+   "changes": [
+    {
+     "id": "4.3",
+     "from": "in_progress",
+     "to": "in_progress",
+     "attempts": 1
+    }
+   ]
+  },
+  {
+   "commit": "7132dbf",
+   "time": "2026-12-24T15:07:22",
+   "subject": "EVC-92: Status - 4.3 handed in for the test",
+   "changes": [
+    {
+     "id": "4.3",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 1
+    }
+   ]
+  },
+  {
+   "commit": "575b75a",
+   "time": "2026-12-24T15:08:08",
+   "subject": "EVC-96: Status - 4.7 claimed",
+   "changes": [
+    {
+     "id": "4.7",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "c2a8c3c",
+   "time": "2026-12-24T15:17:29",
+   "subject": "EVC-93: Status - 4.4 released",
+   "changes": [
+    {
+     "id": "4.4",
+     "from": "in_progress",
+     "to": "todo",
+     "attempts": 1
+    }
+   ]
+  },
+  {
+   "commit": "ba65f38",
+   "time": "2026-12-24T15:17:48",
+   "subject": "EVC-93: Status - 4.4 claimed",
+   "changes": [
+    {
+     "id": "4.4",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 1
+    }
+   ]
+  },
+  {
+   "commit": "9d7f5ae",
+   "time": "2026-12-24T15:49:33",
+   "subject": "EVC-93: Status - 4.4 handed in for the test",
+   "changes": [
+    {
+     "id": "4.4",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 1
+    }
+   ]
+  },
+  {
+   "commit": "4343b66",
+   "time": "2026-12-24T16:00:02",
+   "subject": "EVC-96: Status - 4.7 handed in for the test",
+   "changes": [
+    {
+     "id": "4.7",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "5d66d1a",
+   "time": "2026-12-24T16:00:35",
+   "subject": "EVC-94: Status - 4.5 claimed",
+   "changes": [
+    {
+     "id": "4.5",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "94c8bb4",
+   "time": "2026-12-24T16:32:40",
+   "subject": "EVC-94: Status - 4.5 handed in for the test",
+   "changes": [
+    {
+     "id": "4.5",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "214293d",
+   "time": "2026-12-24T16:33:16",
+   "subject": "EVC-95: Status - 4.6 claimed",
+   "changes": [
+    {
+     "id": "4.6",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "9071f1b",
+   "time": "2026-12-24T16:54:59",
+   "subject": "EVC-95: Status - 4.6 handed in for the test",
+   "changes": [
+    {
+     "id": "4.6",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "3c95dce",
+   "time": "2026-12-24T16:55:28",
+   "subject": "EVC-97: Status - 4.8 claimed",
+   "changes": [
+    {
+     "id": "4.8",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "3bf3ef7",
+   "time": "2026-12-24T17:15:55",
+   "subject": "EVC-97: Status - 4.8 handed in for the test",
+   "changes": [
+    {
+     "id": "4.8",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "6d01c4d",
+   "time": "2026-12-24T17:31:30",
+   "subject": "EVC-91: Status - 4.2 done",
+   "changes": [
+    {
+     "id": "4.2",
+     "from": "test",
+     "to": "done",
+     "attempts": 1
+    }
+   ]
+  },
+  {
+   "commit": "0bcf58f",
+   "time": "2026-12-24T17:31:36",
+   "subject": "EVC-92: Status - 4.3 done",
+   "changes": [
+    {
+     "id": "4.3",
+     "from": "test",
+     "to": "done",
+     "attempts": 1
+    }
+   ]
+  },
+  {
+   "commit": "c7c364c",
+   "time": "2026-12-24T17:31:41",
+   "subject": "EVC-93: Status - 4.4 done",
+   "changes": [
+    {
+     "id": "4.4",
+     "from": "test",
+     "to": "done",
+     "attempts": 1
+    }
+   ]
+  },
+  {
+   "commit": "4c5e60d",
+   "time": "2026-12-24T17:31:47",
+   "subject": "EVC-94: Status - 4.5 done",
+   "changes": [
+    {
+     "id": "4.5",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "f52863b",
+   "time": "2026-12-24T17:31:52",
+   "subject": "EVC-95: Status - 4.6 done",
+   "changes": [
+    {
+     "id": "4.6",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "b07023e",
+   "time": "2026-12-24T17:31:58",
+   "subject": "EVC-96: Status - 4.7 done",
+   "changes": [
+    {
+     "id": "4.7",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "599b518",
+   "time": "2026-12-24T17:32:03",
+   "subject": "EVC-97: Status - 4.8 done",
+   "changes": [
+    {
+     "id": "4.8",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "74f4be4",
+   "time": "2026-12-24T17:33:07",
+   "subject": "EVC-98: Status - K4 claimed",
+   "changes": [
+    {
+     "id": "K4",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "cb96b56",
+   "time": "2026-12-24T18:10:15",
+   "subject": "EVC-98: Status - K4 handed in for the test",
+   "changes": [
+    {
+     "id": "K4",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "8df3248",
+   "time": "2026-12-24T18:30:45",
+   "subject": "EVC-98: Status - K4 done",
+   "changes": [
+    {
+     "id": "K4",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "ff3c370",
+   "time": "2026-12-24T20:19:01",
+   "subject": "EVC-100: Status - 5.2 claimed",
+   "changes": [
+    {
+     "id": "5.2",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "7f7bbfc",
+   "time": "2026-12-24T20:43:48",
+   "subject": "EVC-100: Status - 5.2 handed in for the test",
+   "changes": [
+    {
+     "id": "5.2",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "21746a5",
+   "time": "2026-12-24T20:45:15",
+   "subject": "EVC-101: Status - 5.3 claimed",
+   "changes": [
+    {
+     "id": "5.3",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "1a81bb2",
+   "time": "2026-12-24T21:20:35",
+   "subject": "EVC-101: Status - 5.3 handed in for the test",
+   "changes": [
+    {
+     "id": "5.3",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "4b092fa",
+   "time": "2026-12-24T21:21:47",
+   "subject": "EVC-102: Status - 5.4 claimed",
+   "changes": [
+    {
+     "id": "5.4",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "9f3806e",
+   "time": "2026-12-24T21:38:21",
+   "subject": "EVC-102: Status - 5.4 handed in for the test",
+   "changes": [
+    {
+     "id": "5.4",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "ba8de4d",
+   "time": "2026-12-24T21:38:52",
+   "subject": "EVC-103: Status - 5.5 claimed",
+   "changes": [
+    {
+     "id": "5.5",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "4e2aaf0",
+   "time": "2026-12-24T21:50:17",
+   "subject": "EVC-103: Status - 5.5 handed in for the test",
+   "changes": [
+    {
+     "id": "5.5",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "a2b40f7",
+   "time": "2026-12-24T22:09:58",
+   "subject": "EVC-100: Status - 5.2 done",
+   "changes": [
+    {
+     "id": "5.2",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "5c15deb",
+   "time": "2026-12-24T22:10:06",
+   "subject": "EVC-101: Status - 5.3 done",
+   "changes": [
+    {
+     "id": "5.3",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "0563299",
+   "time": "2026-12-24T22:10:16",
+   "subject": "EVC-102: Status - 5.4 done",
+   "changes": [
+    {
+     "id": "5.4",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "9bc2e53",
+   "time": "2026-12-24T22:10:28",
+   "subject": "EVC-103: Status - 5.5 done",
+   "changes": [
+    {
+     "id": "5.5",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "9d7fa76",
+   "time": "2026-12-24T22:11:25",
+   "subject": "EVC-104: Status - K5 claimed",
+   "changes": [
+    {
+     "id": "K5",
+     "from": "todo",
+     "to": "in_progress",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "6e7bfd2",
+   "time": "2026-12-24T22:25:18",
+   "subject": "EVC-104: Status - K5 handed in for the test",
+   "changes": [
+    {
+     "id": "K5",
+     "from": "in_progress",
+     "to": "test",
+     "attempts": 0
+    }
+   ]
+  },
+  {
+   "commit": "7687120",
+   "time": "2026-12-24T22:31:44",
+   "subject": "EVC-104: Status - K5 done",
+   "changes": [
+    {
+     "id": "K5",
+     "from": "test",
+     "to": "done",
+     "attempts": 0
+    }
+   ]
+  }
+ ]
+}

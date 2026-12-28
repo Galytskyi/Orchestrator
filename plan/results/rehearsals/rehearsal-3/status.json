@@ -1,0 +1,127 @@
+{
+  "version": 2,
+  "tasks": [
+    {
+      "id": "1.1",
+      "key": "EVC-19",
+      "phase": "1",
+      "deps": [],
+      "files": [
+        "sample/src/add.h",
+        "sample/tests/add_test.cpp"
+      ],
+      "status": "todo",
+      "owner": null,
+      "workspace": null,
+      "taken": null,
+      "lease_until": null,
+      "attempts": 0,
+      "started": null,
+      "finished": null,
+      "tester_log": null,
+      "reason": null
+    },
+    {
+      "id": "1.2",
+      "key": "EVC-19",
+      "phase": "1",
+      "deps": [],
+      "files": [
+        "sample/src/subtract.h",
+        "sample/tests/subtract_test.cpp"
+      ],
+      "status": "todo",
+      "owner": null,
+      "workspace": null,
+      "taken": null,
+      "lease_until": null,
+      "attempts": 0,
+      "started": null,
+      "finished": null,
+      "tester_log": null,
+      "reason": null
+    },
+    {
+      "id": "K1",
+      "key": "EVC-19",
+      "phase": "1",
+      "deps": [
+        "1.1",
+        "1.2"
+      ],
+      "files": [],
+      "status": "todo",
+      "owner": null,
+      "workspace": null,
+      "taken": null,
+      "lease_until": null,
+      "attempts": 0,
+      "started": null,
+      "finished": null,
+      "tester_log": null,
+      "reason": null
+    },
+    {
+      "id": "2.1",
+      "key": "EVC-19",
+      "phase": "2",
+      "deps": [
+        "K1"
+      ],
+      "files": [
+        "sample/src/multiply.h",
+        "sample/tests/multiply_test.cpp"
+      ],
+      "status": "todo",
+      "owner": null,
+      "workspace": null,
+      "taken": null,
+      "lease_until": null,
+      "attempts": 0,
+      "started": null,
+      "finished": null,
+      "tester_log": null,
+      "reason": null
+    },
+    {
+      "id": "3.1",
+      "key": "EVC-19",
+      "phase": "3",
+      "deps": [
+        "2.1"
+      ],
+      "files": [
+        "sample/src/main.cpp"
+      ],
+      "status": "todo",
+      "owner": null,
+      "workspace": null,
+      "taken": null,
+      "lease_until": null,
+      "attempts": 0,
+      "started": null,
+      "finished": null,
+      "tester_log": null,
+      "reason": null
+    },
+    {
+      "id": "K3",
+      "key": "EVC-19",
+      "phase": "3",
+      "deps": [
+        "3.1"
+      ],
+      "files": [],
+      "status": "todo",
+      "owner": null,
+      "workspace": null,
+      "taken": null,
+      "lease_until": null,
+      "attempts": 0,
+      "started": null,
+      "finished": null,
+      "tester_log": null,
+      "reason": null
+    }
+  ]
+}

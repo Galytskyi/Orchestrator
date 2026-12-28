@@ -1,0 +1,242 @@
+{
+  "version": 2,
+  "tasks": [
+    {
+      "id": "1.1",
+      "key": "EVC-19",
+      "phase": "1",
+      "deps": [],
+      "files": [
+        "sample/src/add.h",
+        "sample/tests/add_test.cpp"
+      ],
+      "status": "todo",
+      "owner": null,
+      "workspace": null,
+      "taken": null,
+      "lease_until": null,
+      "attempts": 0,
+      "started": null,
+      "finished": null,
+      "tester_log": null,
+      "reason": null
+    },
+    {
+      "id": "1.2",
+      "key": "EVC-19",
+      "phase": "1",
+      "deps": [],
+      "files": [
+        "sample/src/subtract.h",
+        "sample/tests/subtract_test.cpp"
+      ],
+      "status": "todo",
+      "owner": null,
+      "workspace": null,
+      "taken": null,
+      "lease_until": null,
+      "attempts": 0,
+      "started": null,
+      "finished": null,
+      "tester_log": null,
+      "reason": null
+    },
+    {
+      "id": "1.3",
+      "key": "EVC-19",
+      "phase": "1",
+      "deps": [],
+      "files": [
+        "sample/src/multiply.h",
+        "sample/tests/multiply_test.cpp"
+      ],
+      "status": "todo",
+      "owner": null,
+      "workspace": null,
+      "taken": null,
+      "lease_until": null,
+      "attempts": 0,
+      "started": null,
+      "finished": null,
+      "tester_log": null,
+      "reason": null
+    },
+    {
+      "id": "1.4",
+      "key": "EVC-19",
+      "phase": "1",
+      "deps": [],
+      "files": [
+        "sample/src/divide.h",
+        "sample/tests/divide_test.cpp"
+      ],
+      "status": "todo",
+      "owner": null,
+      "workspace": null,
+      "taken": null,
+      "lease_until": null,
+      "attempts": 0,
+      "started": null,
+      "finished": null,
+      "tester_log": null,
+      "reason": null
+    },
+    {
+      "id": "1.5",
+      "key": "EVC-19",
+      "phase": "1",
+      "deps": [],
+      "files": [
+        "sample/src/negate.h",
+        "sample/tests/negate_test.cpp"
+      ],
+      "status": "todo",
+      "owner": null,
+      "workspace": null,
+      "taken": null,
+      "lease_until": null,
+      "attempts": 0,
+      "started": null,
+      "finished": null,
+      "tester_log": null,
+      "reason": null
+    },
+    {
+      "id": "1.6",
+      "key": "EVC-19",
+      "phase": "1",
+      "deps": [],
+      "files": [
+        "sample/src/square.h",
+        "sample/tests/square_test.cpp"
+      ],
+      "status": "todo",
+      "owner": null,
+      "workspace": null,
+      "taken": null,
+      "lease_until": null,
+      "attempts": 0,
+      "started": null,
+      "finished": null,
+      "tester_log": null,
+      "reason": null
+    },
+    {
+      "id": "1.7",
+      "key": "EVC-19",
+      "phase": "1",
+      "deps": [
+        "1.1",
+        "1.2",
+        "1.3"
+      ],
+      "files": [
+        "sample/src/report.h",
+        "sample/src/main.cpp"
+      ],
+      "status": "todo",
+      "owner": null,
+      "workspace": null,
+      "taken": null,
+      "lease_until": null,
+      "attempts": 0,
+      "started": null,
+      "finished": null,
+      "tester_log": null,
+      "reason": null
+    },
+    {
+      "id": "1.8",
+      "key": "EVC-19",
+      "phase": "1",
+      "deps": [
+        "1.7"
+      ],
+      "files": [
+        "sample/tests/report_test.cpp"
+      ],
+      "status": "todo",
+      "owner": null,
+      "workspace": null,
+      "taken": null,
+      "lease_until": null,
+      "attempts": 0,
+      "started": null,
+      "finished": null,
+      "tester_log": null,
+      "reason": null
+    },
+    {
+      "id": "1.9",
+      "key": "EVC-19",
+      "phase": "1",
+      "deps": [
+        "1.7",
+        "1.4"
+      ],
+      "files": [
+        "sample/src/report.h"
+      ],
+      "status": "todo",
+      "owner": null,
+      "workspace": null,
+      "taken": null,
+      "lease_until": null,
+      "attempts": 0,
+      "started": null,
+      "finished": null,
+      "tester_log": null,
+      "reason": null
+    },
+    {
+      "id": "1.10",
+      "key": "EVC-19",
+      "phase": "1",
+      "deps": [
+        "1.6"
+      ],
+      "files": [
+        "sample/src/cube.h",
+        "sample/tests/cube_test.cpp"
+      ],
+      "status": "todo",
+      "owner": null,
+      "workspace": null,
+      "taken": null,
+      "lease_until": null,
+      "attempts": 0,
+      "started": null,
+      "finished": null,
+      "tester_log": null,
+      "reason": null
+    },
+    {
+      "id": "K1",
+      "key": "EVC-19",
+      "phase": "1",
+      "deps": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6",
+        "1.7",
+        "1.8",
+        "1.9",
+        "1.10"
+      ],
+      "files": [],
+      "status": "todo",
+      "owner": null,
+      "workspace": null,
+      "taken": null,
+      "lease_until": null,
+      "attempts": 0,
+      "started": null,
+      "finished": null,
+      "tester_log": null,
+      "reason": null
+    }
+  ]
+}

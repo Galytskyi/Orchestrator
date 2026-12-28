@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "tasks": [
+    {
+      "id": "1.1",
+      "key": "EVC-19",
+      "phase": "1",
+      "deps": [],
+      "files": [
+        "third_party/",
+        "sample/src/health_main.cpp",
+        "sample/gtest/health_gtest.cpp",
+        "sample/CMakeLists.txt"
+      ],
+      "status": "todo",
+      "owner": null,
+      "workspace": null,
+      "taken": null,
+      "lease_until": null,
+      "attempts": 0,
+      "started": null,
+      "finished": null,
+      "tester_log": null,
+      "reason": null
+    }
+  ]
+}

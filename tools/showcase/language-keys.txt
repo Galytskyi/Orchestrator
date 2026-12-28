@@ -1,0 +1,230 @@
+Orchestrator for Claude Code
+Describe the software you want, and a team of AI agents builds it.
+Sections
+How it goes
+Proof
+Watch a run
+Inside
+Get started
+For Claude Code
+Describe the software you want — a team of AI agents builds it.
+You only write the plan and the task cards.
+The agents write the code, test it, review it and merge it. Any software: a service, a web app, a tool.
+Your idea is written as task cards, which can be grouped into phases; the cards go into the orchestrator and its team of agents; working software, passed tests, reviewed code and a report of the run come out; developer, tester, reviewer and guard rails work below it
+Claude Code: skills, subagents, hooks, MCP; run: 5 phases, 32 tasks; tests: 459 passed; time: 9 h 33 min
+From a plan to working software
+You write the plan
+Think about what exactly your software should be able to do. Write it down step by step: each step is a separate task card that can be done and checked
+how to write tasks and phases
+The agents build it
+The orchestrator takes the tasks one by one and hands them to the agents. A developer agent writes the code of each task in a branch of its own. A tester agent runs the tests and checks the work of the developer agent.
+At the end a reviewer agent reads all the code and points out the mistakes to fix.
+The real run shown below, phases 1 to 5, used the check of the whole phase.
+One command starts the run, and it goes to the end without a person in the loop.
+You get working software
+And a report of the run: where the time and the tokens went.
+Two steps to a run
+Write the plan
+Describe your plan as task cards
+Or ask an AI assistant to write the task cards for you, following these rules
+← your plan as task cards
+Run
+In the folder of your project:
+The same command goes on after a break; at the end, read the report of the run.
+Needs Claude Code, Git and Python. The agents and the rules are written for the example product: to build another one, adapt them and the check commands.
+Full guide
+How it works inside
+A real project built with it
+<strong>EV Charging Lab</strong> simulates a network of electric-vehicle charging stations: a central C++ service, a program for each station, a web page with a live table, event log and map, where stations are started and stopped, and an MCP endpoint, through which an AI manages the same stations from a conversation. The orchestrator built it phase by phase, from the cards, without a person in the loop.
+phases
+tasks
+h
+min
+of work
+tests in the product
+M
+tokens
+Name
+What it gave
+Tasks
+Time
+Tokens ≈
+Phase {n}. {name}
+Service skeleton
+the service starts and answers `GET /health`
+Task {id}
+CMake project and presets
+Skill build
+Mechanical checks and commit hooks
+UTF-8 text at Windows boundaries
+Settings and --check-config
+HTTP server and GET /health
+Empty page at /ui/
+Skill run
+Check of the whole phase
+Checkpoint: review, fixes, check
+One station
+a station connects over OCPP 1.6 and reports that it is alive
+OCPP expert agent
+Station profiles
+OCPP 1.6J messages
+Station connection and states
+Station program ev-station-sim
+Process runtime and starting a station
+Container runtime and station image
+Station control
+stations are started and stopped from the page
+Start a station with location and limits
+Stop a station
+Page frame and developer console
+Administrator screen: table, start, stop
+Point on the map
+Skills station-up and station-down
+State
+table, event log and map update by themselves
+Frontend reviewer agent
+Station event log
+Live refresh on the page
+Operator screen
+Driver map
+Languages API
+Languages on the page
+MCP server
+Claude manages the stations through MCP
+MCP transport at POST /mcp
+Read tools
+Start and stop tools
+MCP client connected to the service
+Tasks that came back from the check of their phase: {list}.
+No checkpoint came back from its final check.
+How the tokens are counted, the time of each agent and the full reports:
+Replay of a real run: task cards move across the columns, branches grow and merge
+The run that built EV Charging Lab, rebuilt from the history of its task statuses and sped up.
+For developers, in short
+The details are in <a href="https://github.com/Galytskyi/Orchestrator/blob/main/docs/inside.md">How it works inside</a>.
+skill
+orchestrator
+Does no task itself: hands out tasks, has them checked, merges them.
+developer
+One task in its own branch and working folder: code, commits, tests of what changed, a report.
+tester
+Builds, runs, checks "Done when"; only its verdict can mark a task done.
+reviewer
+Reads all the code and points out the mistakes to fix.
+card checker
+Reads the task cards against the code and earlier runs before the work starts.
+Branches
+Every task gets a branch of its own. With phases, every phase gets a branch of its own too, and reaches the run branch only after its checkpoint: a review, the fixes and a full test. Every merge is built and tested before it is committed.
+Branches of a run: the run branch, a branch per phase, a branch per task, a checkpoint before each phase is merged
+Guard rails
+The rules are code, not memory.
+hook
+The agents cannot change a status by hand.
+During a run, the agents cannot edit the plan or the run's own files.
+The agents cannot skip the secret check of git.
+The orchestrator cannot end its session while a task can still be taken.
+The tester cannot stop before its verdict is complete.
+rule
+Two failed attempts block a task, and the run goes on with the tasks that do not depend on it.
+Claude Code tools used: <span>skills</span> <span>subagents</span> <span>hooks</span> <span>CLAUDE.md</span> <span>MCP</span> <span>headless sessions</span>
+Orchestrator for Claude Code: a plan of tasks in, a working product out
+How it works
+Proof: a real project
+Watch a real run
+Built with Claude Code: <span class="accent">skills · subagents · hooks · MCP</span>
+for Claude Code
+A plan of tasks in — a working product out
+Example: EV Charging Lab, a simulated network of EV charging stations
+plan
+run
+product
+skills
+subagents
+hooks
+tests
+{n} passed
+time
+One phrase starts the run; the orchestrator works through every phase to the end
+INPUT
+OUTPUT
+phases and their results
+what each phase brings
+task cards
+tasks.md: one card per task
+the status of every task
+merged branch
+phase by phase into the run
+tests passed
+build, tests, acceptance
+run reports
+time, tokens, agents
+Jira statuses
+a mirror of status.json
+AGENTS AND TOOLS
+writes the code of one task
+checks a task, marks it done
+reviews a phase at its K
+guard the rules of a run
+Claude drives the product
+skill run-tasks
+hands out tasks · merges branches
+You write the plan; a team of Claude Code agents builds, tests, reviews and merges it
+YOU GIVE
+YOU GET
+Your idea
+what the software should do
+Task cards
+what to do, when it is done
+Phases (optional)
+groups of tasks
+Working software
+built task by task
+Tests passed
+Reviewed code
+a review of all the code
+Report of the run
+written as
+grouped into
+THE TEAM OF AGENTS
+checks that a task is done
+reviews all the code
+guard rails
+keep every agent to the rules
+Orchestrator
++ a team of agents
+hands out tasks · merges the work
+Branches of a run
+names as the orchestrator makes them, phase branches on
+default branch
+run branch
+phase branch
+task branches
+checkpoint
+phase {n} merged
+Each task gets its own branch task/<id>-<name> from the phase branch and its own working folder; tasks that do not wait for each other run side by side.
+Every merge is --no-ff, built and tested before the commit. A phase reaches the run branch only after its checkpoint K: review and full test.
+orchestrator run, replayed
+5 phases on one task board
+the tasks of a phase are merged first, then one tester checks the whole phase
+Phase {n}
+Station state
+local time
+{n} tasks done
+To do
+In progress
+Testing
+Done
+Checkpoint: review and fixes
+paused
+{time} cut out
+stopped between phases 4 and 5
+orchestrator fixes merged
+phase {n}
+task merged into the phase branch
+checkpoint fixes
+phase merged into {branch}
+cut out
+orchestrator run of {date}, {start} - {end} local time
+pauses cut out
+replayed from the history of the status file
+Replay of an orchestrator run: {phases} phases, {tasks} tasks, {time} of work

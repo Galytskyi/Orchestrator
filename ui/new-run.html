@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>Orchestrator · build your product (mockup)</title>
+<style>
+  /* Light colours by default; the dark ones replace them on the whole page
+     (dark) or only inside the panels (hybrid: dark cards on a light page). */
+  :root {
+    --bg: #f6f8fa; --panel: #ffffff; --line: #d0d7de; --text: #1f2328; --muted: #59636e;
+    --accent: #1a7f5a; --accent-soft: #dafbe9; --warn: #9a6700; --err: #cf222e; --violet: #8250df;
+    --code: #f0f3f6; --input: #ffffff; --knob-off: #c8d1da;
+    --io-bg: #f7faf9; --io-dot: #dde4ea; --io-card: #ffffff; --io-sq: #f0f7f4; --io-accent: #1a7f5a;
+    --io-title: #1f2328; --io-sub: #59636e; --io-center: #eafaf3; --io-glow: .18;
+  }
+  html[data-theme=dark], html[data-theme=hybrid] section, html[data-theme=hybrid] dialog {
+    --bg: #0d1117; --panel: #131a22; --line: #2a3644; --text: #e6edf3; --muted: #9aa7b4;
+    --accent: #2fd29a; --accent-soft: #1d4d3d; --warn: #e3b341; --err: #f47067; --violet: #b49cfc;
+    --code: #0d1117; --input: #0d1117; --knob-off: #3a4654;
+    --io-bg: #0d1117; --io-dot: #253040; --io-card: #111820; --io-sq: #0d1117; --io-accent: #10d39e;
+    --io-title: #e6edf3; --io-sub: #8b949e; --io-center: #0f1a1a; --io-glow: .3;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header { padding: 20px 28px 8px; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+  header h1 { margin: 0; font-size: 22px; }
+  header p { margin: 4px 0 0; color: var(--muted); }
+  .mock { display: inline-block; margin-left: 8px; padding: 1px 8px; border: 1px solid var(--warn); border-radius: 10px;
+          color: var(--warn); font-size: 12px; vertical-align: middle; }
+  .top-right { display: flex; gap: 10px; align-items: center; flex: none; }
+  .lang-pick { display: flex; align-items: center; gap: 4px; padding: 0 4px 0 9px; border: 1px solid var(--line);
+               border-radius: 8px; background: var(--panel); color: var(--muted); cursor: pointer; }
+  .lang-pick:hover { border-color: var(--accent); }
+  #lang { padding: 6px 4px; border: 0; background: transparent; color: var(--text); font: inherit; cursor: pointer; outline: none; }
+  .themes { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; flex: none; }
+  .themes button { border: 0; border-radius: 0; padding: 6px 12px; }
+  .themes button.on { background: var(--accent); color: #fff; }
+  main { display: grid; grid-template-columns: minmax(640px, 1fr) 380px; gap: 20px; padding: 16px 28px 28px; }
+  section { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
+            padding: 14px 18px 8px; margin-bottom: 16px; }
+  section h2 { margin: 0 0 10px; font-size: 13px; letter-spacing: .06em; color: var(--accent); text-transform: uppercase; }
+  .row { display: grid; grid-template-columns: 190px 1fr; gap: 10px; align-items: start; margin-bottom: 14px; }
+  .row > label { padding-top: 6px; font-weight: 600; }
+  .row > div { min-width: 0; }   /* a wide diagram scrolls inside its frame */
+  .var { display: block; font: 11px Consolas, monospace; color: var(--muted); font-weight: normal; }
+  .new { color: var(--violet); }
+  .hint { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+  .hint p { margin: 0 0 6px; }
+  .question { font-weight: 600; margin: 2px 0 6px; }
+  .tag { display: inline-block; font: 600 10px Consolas, monospace; padding: 1px 5px; border-radius: 4px; margin-right: 4px;
+         vertical-align: 1px; color: #fff; }
+  .tag.in { background: var(--violet); } .tag.out { background: var(--accent); } .tag.tmp { background: var(--warn); }
+  code { font: 12.5px Consolas, monospace; }
+  input[type=text] {
+    width: 100%; padding: 6px 9px; background: var(--input); color: var(--text); border: 1px solid var(--line);
+    border-radius: 6px; font: 13px Consolas, monospace; }
+  input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .folder-line { padding: 5px 0; } .folder-line code { font: 12.5px Consolas, monospace; }
+  .folder-line .none { color: var(--muted); font-style: italic; }
+  button.change { background: none; border: 0; padding: 0 0 0 6px; color: var(--accent); text-decoration: underline;
+                  cursor: pointer; font-size: 12px; }
+  .folder-edit { margin: 2px 0 10px 0; padding-left: 14px; border-left: 3px solid var(--accent-soft); }
+  .folder-edit .var { margin-top: 3px; }
+  .computed { font: 12.5px Consolas, monospace; color: var(--accent); margin-top: 4px; }
+  .radios label { margin-right: 16px; cursor: pointer; }
+  .radios input { accent-color: var(--accent); }
+  button { padding: 7px 14px; background: var(--panel); color: var(--text); border: 1px solid var(--line);
+           border-radius: 6px; cursor: pointer; font: inherit; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .inline { display: flex; gap: 8px; align-items: center; }
+  .switch { position: relative; width: 40px; height: 22px; flex: none; }
+  .switch input { display: none; }
+  .switch span { position: absolute; inset: 0; background: var(--knob-off); border-radius: 11px; cursor: pointer; transition: .15s; }
+  .switch span::after { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: #fff;
+                        border-radius: 50%; transition: .15s; }
+  .switch input:checked + span { background: var(--accent); }
+  .switch input:checked + span::after { left: 21px; }
+  .switch input:disabled + span { cursor: not-allowed; }
+  .sub { margin: 4px 0 6px 20px; padding-left: 14px; border-left: 3px solid var(--accent-soft); }
+  .statuses { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .statuses span { font-size: 11px; color: var(--muted); }
+  pre.scheme { margin: 8px 0 4px; padding: 10px 12px; background: var(--code); border: 1px solid var(--line); border-radius: 6px;
+               font: 12px/1.45 Consolas, monospace; white-space: pre; overflow-x: auto; }
+
+  /* The reports of a run */
+  .reports { display: grid; gap: 10px; margin-top: 10px; }
+  .report { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--code); }
+  .report h3 { margin: 0; font-size: 13.5px; }
+  .report h3 code { color: var(--accent); }
+  .report .was { font-size: 11.5px; color: var(--muted); font-weight: normal; }
+  .report p { margin: 3px 0 8px; font-size: 12.5px; color: var(--muted); }
+  .report table { border-collapse: collapse; width: 100%; font-size: 12px; }
+  .report th, .report td { border-bottom: 1px solid var(--line); padding: 3px 6px; text-align: right; white-space: nowrap; }
+  .report th { color: var(--muted); font-weight: 600; }
+  .report th:first-child, .report td:first-child { text-align: left; }
+  .report .agents th:nth-child(2), .report .agents td:nth-child(2) { text-align: left; }
+  .report td b { color: var(--accent); }
+
+  /* Flowcharts */
+  .diagram { margin: 8px 0 4px; padding: 8px; background: var(--code); border: 1px solid var(--line); border-radius: 8px; }
+  .diagram svg { display: block; max-width: 100%; height: auto; font-family: "Segoe UI", system-ui, sans-serif; }
+  #ioScheme svg { margin: 0 auto; }
+  .diagram .band { fill: var(--panel); stroke: var(--line); stroke-dasharray: 4 3; }
+  .diagram .l.band-title { fill: var(--text); font-size: 13px; font-weight: 600; }
+
+  /* The plan editor */
+  .phase-card { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 8px 0; background: var(--code); }
+  .ph-head, .task-row { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
+  .ph-head b { min-width: 62px; }
+  .task-row { padding-left: 14px; }
+  .tid { font: 600 12px Consolas, monospace; min-width: 34px; color: var(--accent); }
+  .ph-head input, .task-row input { width: auto; flex: 1 1 160px; padding: 4px 7px; font: 12.5px "Segoe UI", system-ui, sans-serif; }
+  .deps { font-size: 12px; color: var(--muted); display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+  .chip { padding: 1px 7px; font: 11.5px Consolas, monospace; border-radius: 10px; }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .small { padding: 3px 10px; font-size: 12.5px; }
+  .del { padding: 1px 8px; color: var(--err); }
+  .diagram .box { fill: var(--panel); stroke: var(--accent); stroke-width: 1.5; }
+  .diagram .branch { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
+  .diagram .check { fill: var(--panel); stroke: var(--violet); stroke-width: 1.5; }
+  .diagram .stop { fill: var(--panel); stroke: var(--err); stroke-width: 1.5; }
+  .diagram .done { fill: var(--accent); stroke: var(--accent); }
+  .diagram .t { fill: var(--text); font-size: 13px; }
+  .diagram .t.b { font-weight: 600; }
+  .diagram .t.big { font-size: 15px; }
+  .io .bg { fill: var(--io-bg); } .io .dot { fill: var(--io-dot); }
+  .io .card { fill: var(--io-card); stroke: var(--io-accent); stroke-opacity: .5; }
+  .io .sq { fill: var(--io-sq); stroke: var(--io-accent); stroke-opacity: .55; }
+  .io .ic { fill: none; stroke: var(--io-accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .io .tt { fill: var(--io-title); } .io .st { fill: var(--io-sub); } .io .lb { fill: var(--io-accent); }
+  .io .cv { fill: none; stroke: var(--io-accent); stroke-opacity: .55; stroke-width: 1.6; } .io .cd { fill: var(--io-accent); }
+  .io .lk { fill: var(--io-accent); font-style: italic; }
+  .io .grp { fill: none; stroke: var(--io-accent); stroke-opacity: .55; stroke-width: 1.3; stroke-dasharray: 6 4; }
+  .io .ctr { fill: var(--io-center); stroke: var(--io-accent); stroke-width: 1.6; }
+  .io .g0 { stop-color: var(--io-accent); stop-opacity: var(--io-glow); }
+  .io .g1 { stop-color: var(--io-accent); stop-opacity: .06; } .io .g2 { stop-color: var(--io-accent); stop-opacity: 0; }
+  .diagram .t.s { fill: var(--muted); font-size: 11.5px; }
+  .diagram .t.on-done { fill: #fff; font-weight: 600; }
+  .diagram .e { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+  .diagram .e.back { stroke: var(--warn); stroke-dasharray: 5 3; }
+  .diagram .l { fill: var(--muted); font-size: 11.5px; }
+  .diagram .l.back { fill: var(--warn); }
+  .diagram .l.yes { fill: var(--accent); font-weight: 600; }
+  .diagram .ah { fill: var(--muted); } .diagram .ah.back { fill: var(--warn); }
+  .diagram.wide { overflow-x: auto; } .diagram.wide svg { max-width: none; }
+  .diagram .st-in_progress { fill: rgba(212,167,44,.22); stroke: var(--warn); }
+  .diagram .st-test { fill: rgba(130,80,223,.18); stroke: var(--violet); }
+  .diagram .st-done { fill: rgba(26,127,90,.20); stroke: var(--accent); }
+  .diagram .st-blocked { fill: rgba(207,34,46,.18); stroke: var(--err); }
+  .legend { font-size: 12.5px; color: var(--muted); margin: 6px 0; }
+  .legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid;
+                margin: 0 4px 0 12px; vertical-align: -2px; }
+  .legend .sw:first-child { margin-left: 0; }
+  .run-count { font-size: 15px; } .run-count b { color: var(--accent); font-size: 20px; }
+  dialog.fm { width: min(980px, 94vw); max-width: none; padding: 12px 14px; }
+  .fm-bar { display: flex; gap: 6px; align-items: center; }
+  .fm-bar > button { padding: 4px 10px; font-size: 15px; }
+  .fm-bar > button.primary { font-size: 13.5px; }
+  .fm-address { flex: 1; display: flex; align-items: center; gap: 2px; min-height: 32px; padding: 2px 6px; overflow: hidden;
+                border: 1px solid var(--line); border-radius: 6px; background: var(--input); }
+  .fm-address button { border: 0; padding: 2px 6px; font-size: 13px; white-space: nowrap; }
+  .fm-address .sep { color: var(--muted); }
+  input.fm-address { font: 13px Consolas, monospace; }
+  .fm-body { display: grid; grid-template-columns: 200px 1fr; gap: 10px; margin-top: 8px; height: 420px; }
+  .fm-side { overflow: auto; border-right: 1px solid var(--line); padding-right: 6px; }
+  .fm-side .group { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin: 6px 0 2px; }
+  .fm-side button { display: block; width: 100%; text-align: left; border: 0; padding: 4px 8px; font-size: 13px;
+                    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fm-side button:hover, .fm-list tr.dir:hover { background: var(--accent-soft); }
+  .fm-list { overflow: auto; }
+  .fm-list table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .fm-list th { position: sticky; top: 0; background: var(--panel); text-align: left; font-weight: 600; color: var(--muted);
+                border-bottom: 1px solid var(--line); padding: 4px 8px; }
+  .fm-list td { padding: 4px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .fm-list td:last-child, .fm-list th:last-child { text-align: right; }
+  .fm-list tr.dir { cursor: pointer; }
+  .fm-list tr.file td { color: var(--muted); }
+  .fm-list tr.file.plan-file td:first-child { color: var(--violet); font-weight: 600; }
+  .browse-list { max-height: 380px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; margin: 8px 0; }
+  .browse-item { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line);
+                 border-radius: 0; padding: 6px 10px; font-family: Consolas, monospace; font-size: 13px; }
+  .browse-item:hover { background: var(--accent-soft); }
+  .plan-mark { margin-left: 8px; padding: 0 6px; border-radius: 4px; background: var(--violet); color: #fff;
+               font: 600 10px "Segoe UI", system-ui, sans-serif; }
+  .found-list { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; }
+  .found-list li { margin-bottom: 2px; }
+
+  .later { opacity: .6; }
+  details summary { cursor: pointer; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+  .actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }
+  aside { position: sticky; top: 16px; align-self: start; }
+  pre.preview { margin: 0; font: 12px/1.5 Consolas, monospace; white-space: pre-wrap; word-break: break-all; }
+  #checks div { margin-bottom: 5px; }
+  .ok { color: var(--accent); } .warning { color: var(--warn); } .error { color: var(--err); }
+  dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 10px; max-width: 540px; }
+  dialog::backdrop { background: rgba(0,0,0,.35); }
+  /* The film at the top: a short played example of making a product */
+  .io-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .io-row > #ioScheme { flex: 1 1 480px; min-width: 0; }
+  .io-row > .intro { flex: 0 0 440px; }
+  .film { cursor: pointer; }
+  .film.paused::after { content: "▶"; position: absolute; inset: 0; z-index: 6; display: flex; align-items: center;
+                        justify-content: center; font-size: 48px; color: #fff; background: rgba(0,0,0,.28); }
+  .film-title { font-size: 12px; font-weight: 600; color: var(--accent); text-transform: uppercase;
+                letter-spacing: .05em; margin-bottom: 6px; }
+  .film { position: relative; border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+          background: var(--code); font-size: 12.5px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .film-bar { display: flex; align-items: center; gap: 5px; padding: 5px 10px; border-bottom: 1px solid var(--line);
+              background: var(--panel); font-size: 11.5px; color: var(--muted); }
+  .film-bar b { font-weight: 600; margin-right: auto; }
+  .film-bar .win { width: 22px; text-align: center; font-size: 11px; color: var(--muted); }
+  .film-body { position: relative; height: 352px; padding: 10px 12px; }
+  .film-cursor { position: absolute; left: 70%; top: 80%; width: 16px; height: 22px; pointer-events: none; z-index: 5;
+                 transition: left .35s ease, top .35s ease; }
+  .film-cursor.click::before { content: ""; position: absolute; left: -9px; top: -9px; width: 20px; height: 20px;
+                               border-radius: 50%; background: var(--accent); opacity: .35; }
+  .f-title { font-weight: 700; margin-bottom: 8px; }
+  .f-card { border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; background: var(--panel);
+            margin-bottom: 6px; }
+  .f-task { line-height: 1.45; }
+  .f-task { padding: 2px 0 2px 12px; }
+  .f-task b, .f-ph b { color: var(--accent); font-family: Consolas, monospace; margin-right: 4px; }
+  .film button { padding: 3px 10px; font-size: 12px; }
+  .film .pressed { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .f-field { display: grid; grid-template-columns: 82px 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .f-input { display: block; min-height: 26px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px;
+             background: var(--input); font: 12px Consolas, monospace; }
+  .f-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
+  .f-shade { position: absolute; inset: 0; background: rgba(0,0,0,.25); }
+  .f-dialog { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 340px;
+              background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px;
+              box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+  .f-dialog div { color: var(--muted); font-size: 12px; } .f-dialog code { color: var(--text); }
+  .f-band { border: 1px dashed var(--line); border-radius: 8px; padding: 4px 10px 8px; margin-bottom: 8px;
+            background: var(--panel); }
+  .f-band > i { display: block; font-size: 11px; color: var(--muted); font-style: normal; margin-bottom: 4px; }
+  .f-flow { display: flex; align-items: center; gap: 6px; }
+  .f-col { display: flex; flex-direction: column; gap: 10px; }
+  .f-arrow { color: var(--muted); font-size: 15px; }
+  .f-node { width: 84px; font-size: 11px; line-height: 1.3; border: 1.5px solid var(--accent); border-radius: 6px; padding: 5px 6px; text-align: center;
+            background: var(--panel); transition: background .3s, border-color .3s; }
+  .f-node.check { border-color: var(--violet); }
+  .f-node small { display: block; color: var(--muted); font-size: 10.5px; min-height: 15px; }
+  .f-node.st-in_progress { background: rgba(212,167,44,.22); border-color: var(--warn); }
+  .f-node.st-test { background: rgba(130,80,223,.18); border-color: var(--violet); }
+  .f-node.st-done { background: rgba(26,127,90,.20); border-color: var(--accent); }
+  .f-count { margin-top: 4px; color: var(--muted); } .f-count b { color: var(--accent); font-size: 16px; }
+  .f-fast { margin-left: 8px; padding: 0 6px; border: 1px solid var(--warn); border-radius: 8px;
+            color: var(--warn); font-size: 11px; font-weight: normal; }
+  .f-report table { border-collapse: collapse; width: 100%; margin-bottom: 12px; }
+  .f-report th, .f-report td { border-bottom: 1px solid var(--line); padding: 3px 6px; text-align: right; font-size: 11.5px; }
+  .f-report th:first-child, .f-report td:first-child { text-align: left; }
+  .f-report th { color: var(--muted); font-weight: 600; }
+  .f-ok { color: var(--accent); }
+  .film-caption { min-height: 58px; padding: 6px 10px; border-left: 3px solid var(--accent); background: var(--panel); margin-top: 8px;
+                  border-radius: 4px; font-size: 13px; }
+  .film-controls { display: flex; gap: 8px; margin: 10px 0 4px; }
+</style>
+<script>
+  // Translations. English is written in the page itself; each file in languages/ adds one language:
+  // a map from the English text to its translation. A text with no translation stays English.
+  const I18N = { names: { en: "English" }, texts: { en: {} } };
+  function i18nAdd(code, name, texts) { I18N.names[code] = name; I18N.texts[code] = texts; }
+</script>
+<script src="languages/es.js"></script>
+<script src="languages/pt.js"></script>
+<script src="languages/fr.js"></script>
+<script src="languages/de.js"></script>
+<script src="languages/tr.js"></script>
+<script src="languages/it.js"></script>
+<script src="languages/pl.js"></script>
+<script src="languages/uk.js"></script>
+<script src="run-schemes.js"></script>
+<script>
+  // The language: from the address (?lang=uk), else the last one chosen, else English.
+  const askedLang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lang");
+  let lang = I18N.texts[askedLang] ? askedLang : "en";
+  function t(english) { return I18N.texts[lang][english] || english; }
+</script>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1><span data-i18n>Orchestrator · build your product</span> <span class="mock" data-i18n>mockup: nothing runs from this page</span></h1>
+    <p data-i18n>You have an idea. Write it as a plan, and a team of agents builds the product. You get the product and a report on where the time and the tokens went.</p>
+  </div>
+  <div class="top-right">
+  <label class="lang-pick" title="Language">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7.5h14M5 16.5h14"/></svg>
+    <select id="lang" aria-label="Language"></select>
+  </label>
+  <div class="themes" id="themes">
+    <button type="button" data-theme="light" data-i18n>Light</button>
+    <button type="button" data-theme="dark" data-i18n>Dark</button>
+    <button type="button" data-theme="hybrid" data-i18n>Hybrid</button>
+  </div>
+  </div>
+</header>
+
+
+<main>
+<div id="formCol">
+
+  <!-- The work: shown after "Start" instead of the form -->
+  <section id="runView" hidden>
+    <h2 data-i18n>The work</h2>
+    <div id="runHead"></div>
+    <div class="legend">
+      <span class="sw" style="background:var(--panel);border-color:var(--accent)"></span>to do
+      <span class="sw" style="background:rgba(212,167,44,.22);border-color:var(--warn)"></span>in progress
+      <span class="sw" style="background:rgba(130,80,223,.18);border-color:var(--violet)"></span>in test
+      <span class="sw" style="background:rgba(26,127,90,.20);border-color:var(--accent)"></span>done
+      <span class="sw" style="background:rgba(207,34,46,.18);border-color:var(--err)"></span>blocked
+    </div>
+    <div class="diagram wide" id="runScheme"></div>
+    <div class="actions">
+      <button type="button" class="primary" onclick="playDemo()" data-i18n>▶ Show how it goes</button>
+      <button type="button" onclick="backToSettings()" data-i18n>Back to the settings</button>
+    </div>
+  </section>
+
+  <!-- 1. Input and output -->
+  <section>
+    <h2 data-i18n>1. Plan, code, results</h2>
+    <details open><summary class="hint" style="margin-bottom:6px" data-i18n>You write the plan; the orchestrator reads it, its agents write the code
+      into your code folder and the report into your results folder. Three folders tell it where each one is.</summary>
+    <div class="diagram io-row" style="margin-bottom:14px">
+      <div id="ioScheme"></div>
+      <!-- The film: shows in half a minute what a person does to get a product -->
+      <!-- Hidden for now: the film shows the plan typed in by hand, a mode the page hides too. -->
+      <div class="intro" style="display:none">
+        <div class="film-title" data-i18n>How it works, in half a minute</div>
+        <div class="film" id="film" onclick="filmPauseOrPlay()" title="Click to pause or go on">
+          <div class="film-bar"><b>Orchestrator</b><span class="win">─</span><span class="win">☐</span><span class="win">✕</span></div>
+          <div class="film-body" id="filmBody"></div>
+          <div class="film-cursor" id="filmCursor"><svg width="16" height="22" viewBox="0 0 16 22">
+            <path d="M1 1 L1 17 L5 13 L8 20 L11 19 L8 12 L14 12 Z" fill="#fff" stroke="#1f2328" stroke-width="1.3"
+                  stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="film-caption" id="filmCaption"></div>
+        <div class="film-controls">
+          <button type="button" id="filmPause" onclick="filmPauseOrPlay()">Pause</button>
+          <button type="button" onclick="filmPlay()" data-i18n>From the start</button>
+        </div>
+      </div>
+    </div></details>
+    <div class="row">
+      <label><span class="tag in">IN</span> <span data-i18n>Plan folder</span><span class="var new">TASKS_PLAN_DIR</span></label>
+      <div>
+        <div class="question" data-i18n>Where is your plan?</div>
+        <!-- For now the plan is only taken from a folder; "write it here" and "describe it in words"
+             stay in the code for later, hidden together with the switch. See WRITE_HERE below. -->
+        <div class="radios" style="margin-bottom:6px" hidden>
+          <label><input type="radio" name="planSource" value="folder" checked> <span data-i18n>take it from a folder</span></label>
+          <label><input type="radio" name="planSource" value="here"> <span data-i18n>write it here</span></label>
+          <label style="opacity:.5"><input type="radio" name="planSource" value="words" disabled> describe it in words <i>(later)</i></label>
+        </div>
+        <div class="inline">
+          <input type="text" id="planDir" value="D:\Projects\your-project\plan">
+          <span id="pickRow"><button type="button" onclick="choosePlanFolder()" style="white-space:nowrap" data-i18n>Choose folder…</button></span>
+        </div>
+        <input type="file" id="planPick" webkitdirectory multiple hidden>
+        <div class="hint" id="planHint"></div>
+        <div id="found"></div>
+        <div id="planEditorBox" hidden>
+          <div id="planEditor"></div>
+          <div class="hint" style="margin-top:8px">The plan as the agents will follow it: an arrow goes from a task to the tasks
+            that wait for it.</div>
+          <div class="diagram wide" id="planScheme"></div>
+        </div>
+      </div>
+    </div>
+    <!-- The folders follow from the plan folder; each line opens its field with "change". -->
+    <div class="row">
+      <label><span data-i18n>Folders</span></label>
+      <div class="folders">
+        <div class="folder-line"><span class="tag out">OUT</span> <b data-i18n>Code folder</b>: <code id="codeDirLine"></code>
+          <button type="button" class="change" data-act="folder-change" data-field="codeDir" data-i18n>change</button></div>
+        <div class="folder-edit" id="codeDirEdit" hidden>
+          <div class="question" data-i18n>Where should the source code of your software go?</div>
+          <div class="inline"><input type="text" id="codeDir" value="D:\Projects\your-project\code"><span class="server-only"><button type="button" data-act="folder-browse" data-field="codeDir" style="white-space:nowrap" data-i18n>Choose folder…</button></span></div>
+          <span class="var new">TASKS_CODE_DIR</span>
+          <div class="hint">The folder of your product. The developer agents write the source code here, task by task, as the cards say,
+            and commit it. A new product starts from an empty folder. To go on with a product you already have, give its folder:
+            the agents add to the code that is there.</div>
+        </div>
+        <div class="folder-line"><span class="tag out">OUT</span> <b data-i18n>Results folder</b>: <code id="resultsDirLine"></code>
+          <button type="button" class="change" data-act="folder-change" data-field="resultsDir" data-i18n>change</button></div>
+        <div class="folder-edit" id="resultsDirEdit" hidden>
+          <div class="question" data-i18n>Where should the work report go?</div>
+          <div class="inline"><input type="text" id="resultsDir" value="D:\Projects\your-project\results"><span class="server-only"><button type="button" data-act="folder-browse" data-field="resultsDir" style="white-space:nowrap" data-i18n>Choose folder…</button></span></div>
+          <span class="var new">TASKS_RESULTS_DIR</span>
+          <div class="hint">The orchestrator writes the work report here when the tasks are done, into a folder named after the branch:</div>
+          <div class="computed" id="resultsRun"></div>
+        </div>
+        <div class="folder-report"><details><summary class="hint" id="reportsNote">Three files. Here is what they show for two phases of your project (example numbers).</summary>
+        <div class="reports">
+          <div class="report">
+            <h3><code>tokens.md</code> · tokens in detail</h3>
+            <p>For each phase, agent and task: one number "Tokens ≈" that counts everything as plain input, the number to look at
+              for the cost; then what the model wrote, the new input, what went into the cache and what was read from it.</p>
+            <table id="repTokens">
+              <tr><th>Phase</th><th>Tokens ≈</th><th>All</th><th>Written</th><th>New input</th><th>Cache write</th><th>Cache read</th></tr>
+              <tr><td>Phase 1</td><td><b>6.6 M</b></td><td>40.6 M</td><td>432 K</td><td>1 K</td><td>2.0 M</td><td>38.1 M</td></tr>
+              <tr><td>Phase 2</td><td><b>19.1 M</b></td><td>132.1 M</td><td>868 K</td><td>2 K</td><td>6.8 M</td><td>124.4 M</td></tr>
+            </table>
+          </div>
+          <div class="report">
+            <h3><code>agents.md</code> · time of each agent</h3>
+            <p>The tokens and the time of every agent, and where the time went: the model thinking, the build and the tests,
+              the checks, other commands.</p>
+            <table class="agents" id="repAgents">
+              <tr><th>Phase</th><th>Agent</th><th>Total</th><th>Model</th><th>Build, tests</th><th>Checks</th><th>Other</th><th>Tokens ≈</th></tr>
+              <tr><td>Phase 1</td><td>developer agents</td><td>1:59</td><td>0:54</td><td>0:29</td><td>0:05</td><td>0:30</td><td><b>4.0 M</b></td></tr>
+              <tr><td></td><td>tester agent</td><td>0:11</td><td>0:02</td><td>0:06</td><td>0:01</td><td>0:03</td><td><b>248 K</b></td></tr>
+              <tr><td></td><td>reviewer agent</td><td>0:08</td><td>0:05</td><td>&lt;0:01</td><td>0:00</td><td>0:03</td><td><b>570 K</b></td></tr>
+              <tr><td>Phase 2</td><td>developer agents</td><td>4:13</td><td>1:55</td><td>1:28</td><td>0:03</td><td>0:46</td><td><b>11.0 M</b></td></tr>
+              <tr><td></td><td>tester agent</td><td>0:31</td><td>0:03</td><td>0:19</td><td>0:01</td><td>0:09</td><td><b>420 K</b></td></tr>
+              <tr><td></td><td>reviewer agent</td><td>0:10</td><td>0:07</td><td>0:00</td><td>0:00</td><td>0:03</td><td><b>786 K</b></td></tr>
+            </table>
+          </div>
+          <div class="report">
+            <h3><code>summary.md</code> · what each step cost <span class="was">(now <code>phases.md</code>)</span></h3>
+            <p>A line per phase, or per task when the plan has no phases: how many tokens, how many tasks, how long it took.</p>
+            <table id="repSummary">
+              <tr><th>Phase</th><th>Number of tasks</th><th>Time</th><th>Finished</th><th>Tokens ≈</th></tr>
+              <tr><td>Phase 1</td><td>4</td><td>2 h 27 min</td><td>yes</td><td><b>6.6 M</b></td></tr>
+              <tr><td>Phase 2</td><td>5</td><td>5 h 37 min</td><td>yes</td><td><b>19.1 M</b></td></tr>
+            </table>
+          </div>
+        </div></details></div>
+        <div class="folder-line"><span class="tag tmp">TMP</span> <b data-i18n>Temporary folder</b>: <code id="tempDirLine"></code>
+          <button type="button" class="change" data-act="folder-change" data-field="tempDir" data-i18n>change</button></div>
+        <div class="folder-edit" id="tempDirEdit" hidden>
+          <div class="inline"><input type="text" id="tempDir" value="D:\Temp\your-project"><span class="server-only"><button type="button" data-act="folder-browse" data-field="tempDir" style="white-space:nowrap" data-i18n>Choose folder…</button></span></div>
+          <span class="var">TASKS_TEMP_DIR</span>
+          <div class="hint">Working copies of the tasks, the logs of the agents, and the list of task statuses that keeps two agents
+            from taking the same task; the orchestrator makes it here by itself. It may all be deleted once the report is written.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. How the work goes: the branch and two separate switches -->
+  <section>
+    <h2 data-i18n>2. How the work goes</h2>
+    <div class="row">
+      <label><span data-i18n>Default branch</span><span class="var new">TASKS_DEFAULT_BRANCH</span></label>
+      <div>
+        <input type="text" id="branch" value="main">
+        <div class="hint">The branch of the code folder that the finished work goes into.</div>
+      </div>
+    </div>
+    <div class="row">
+      <label><span data-i18n>Work by phases</span><span class="var">TASKS_RUN_BY_PHASES</span></label>
+      <div>
+        <div class="question" data-i18n>Is the plan split into phases, or is it one list of tasks?</div>
+        <div class="radios">
+          <label><input type="radio" name="phases" value="on" checked> <span data-i18n>on: phase by phase</span></label>
+          <label><input type="radio" name="phases" value="off"> <span data-i18n>off: task after task</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="row" id="modeRow">
+      <label><span data-i18n>When a task is tested</span><span class="var">TASKS_TEST_EACH_TASK</span></label>
+      <div>
+        <div class="question" id="modeQuestion" data-i18n>Should the tester agent check each task right after the developer agent makes it,
+          or check all the tasks of the phase together at its end?</div>
+        <div class="question" id="modeNoPhases" hidden data-i18n>Without phases the tester agent checks each task right after the developer agent makes it.</div>
+        <div class="radios" id="modeRadios">
+          <label><input type="radio" name="testMode" value="task" checked> <span data-i18n>each task right after it is made</span></label>
+          <label><input type="radio" name="testMode" value="phase"> <span data-i18n>all the tasks of the phase at its end</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <label data-i18n>How it goes</label>
+      <div>
+        <details open><summary class="hint" id="workText"></summary>
+        <div class="diagram" id="workScheme"></div></details>
+      </div>
+    </div>
+    <div class="row">
+      <label><span data-i18n>Attempts per task</span><span class="var">TASKS_ATTEMPTS_PER_TASK</span></label>
+      <div>
+        <div class="question" data-i18n>How many times may a task fail before it is blocked?</div>
+        <input type="number" id="attempts" value="2" min="1" max="9"
+               style="width:70px;padding:6px 9px;background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:6px">
+        <div class="hint">A failure is a "not done" of the tester agent, or a task whose merge breaks the build. After each failure
+          but the last the task goes back to the developer agent; after the last it is blocked, its reason goes to
+          <code>problems.md</code>, and the tasks that do not depend on it go on.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Build -->
+  <section>
+    <h2 data-i18n>3. Build and tests</h2>
+    <div class="row">
+      <label><span data-i18n>Build here</span><span class="var">TASKS_BUILD_LOCAL</span></label>
+      <div class="inline"><label class="switch"><input type="checkbox" id="buildLocal" checked><span></span></label>
+        <span class="hint" data-i18n>the tester agent builds the code and runs the tests on this machine</span></div>
+    </div>
+  </section>
+
+  <!-- 4. Jira -->
+  <section>
+    <h2 data-i18n>4. Jira</h2>
+    <div class="row">
+      <label><span data-i18n>Use Jira</span><span class="var">TASKS_USE_JIRA</span></label>
+      <div>
+        <div class="inline"><label class="switch"><input type="checkbox" id="jira"><span></span></label>
+          <span class="hint" data-i18n>show every status change of a task in a Jira project as well</span></div>
+      </div>
+    </div>
+    <div class="sub" id="jiraFields" hidden>
+      <div class="row"><label><span data-i18n>Jira address</span><span class="var">TASKS_JIRA_URL</span></label>
+        <div><input type="text" id="jiraUrl" placeholder="https://your-site.atlassian.net"></div></div>
+      <div class="row"><label><span data-i18n>Project key</span><span class="var new">TASKS_JIRA_KEY</span></label>
+        <div><input type="text" id="jiraKey" placeholder="PRJ" style="width:120px">
+          <div class="hint">Create the project in Jira first. The orchestrator opens the issues of the cards in this project itself.</div></div></div>
+      <div class="row"><label><span data-i18n>Login file</span><span class="var">TASKS_JIRA_AUTH_FILE</span></label>
+        <div><input type="text" id="jiraAuth" placeholder="private\jira-auth.txt">
+          <div class="hint">Two lines: e-mail and API token. Keep the file out of git.</div></div></div>
+      <div class="row"><label><span data-i18n>Statuses</span><span class="var">TASKS_JIRA_STATUSES</span></label>
+        <div>
+          <div class="statuses">
+            <div><span>to do</span><input type="text" class="jst" value="To Do"></div>
+            <div><span>in progress</span><input type="text" class="jst" value="In Progress"></div>
+            <div><span>test</span><input type="text" class="jst" value="Test"></div>
+            <div><span>done</span><input type="text" class="jst" value="Done"></div>
+            <div><span>blocked</span><input type="text" class="jst" value="Blocked"></div>
+          </div>
+          <div class="hint">Create these five statuses in the workflow of the project, or type the names it already has.</div>
+        </div></div>
+    </div>
+  </section>
+
+  <!-- Not working yet -->
+  <section class="later">
+    <details>
+      <summary>Not working yet</summary>
+      <div class="row">
+        <label>Build on GitHub<span class="var">TASKS_BUILD_GITHUB</span></label>
+        <div class="inline"><label class="switch"><input type="checkbox" disabled><span></span></label>
+          <span class="hint">build the code and run the tests in GitHub Actions</span></div>
+      </div>
+      <div class="row">
+        <label>Test results from<span class="var">TASKS_TEST_RESULTS_FROM</span></label>
+        <div>
+          <div class="radios">
+            <label><input type="radio" name="resultsFrom" checked disabled> <span data-i18n>this machine</span></label>
+            <label><input type="radio" name="resultsFrom" disabled> <span data-i18n>GitHub</span></label>
+            <label><input type="radio" name="resultsFrom" disabled> <span data-i18n>both</span></label>
+          </div>
+          <div class="hint">Whose build and tests say that a task passed: this machine, GitHub Actions, or both must pass.</div>
+          <pre class="scheme">Build here      ──► this machine ──result──┐
+                                           ▼
+Build on GitHub ──► Actions ──────result──► Test results from ──► task done</pre>
+        </div>
+      </div>
+      <div class="row">
+        <label>GitHub<span class="var">TASKS_USE_GITHUB</span></label>
+        <div class="inline"><label class="switch"><input type="checkbox" disabled><span></span></label>
+          <span class="hint">push the branches to GitHub</span></div>
+      </div>
+      <div class="row">
+        <label>Azure DevOps<span class="var">TASKS_USE_ADO</span></label>
+        <div class="inline"><label class="switch"><input type="checkbox" disabled><span></span></label></div>
+      </div>
+    </details>
+  </section>
+
+  <div class="actions">
+    <button type="button" onclick="runChecks()" data-i18n>Check settings</button>
+    <button type="button" class="primary" onclick="startRun()" data-i18n>Start</button>
+  </div>
+</div>
+
+<aside>
+  <section>
+    <h2 data-i18n>Checks</h2>
+    <div id="checks"><div class="hint" data-i18n>Press "Check settings".</div></div>
+  </section>
+  <section>
+    <h2 data-i18n>Settings file</h2>
+    <div class="hint" style="margin-bottom:8px" data-i18n>What the page writes. The same file can be written by hand; violet names are new.</div>
+    <pre class="preview" id="preview"></pre>
+  </section>
+</aside>
+</main>
+
+<dialog id="confirmDlg"><p id="confirmText"></p><div class="actions">
+  <button type="button" class="primary" onclick="confirmDlg.close(); showRun()" data-i18n>Build</button>
+  <button type="button" onclick="confirmDlg.close()" data-i18n>Cancel</button></div></dialog>
+<dialog id="browseDlg" class="fm">
+  <div class="fm-bar">
+    <button type="button" data-act="folder-back" id="fmBack" title="back">←</button>
+    <button type="button" data-act="folder-forward" id="fmForward" title="forward">→</button>
+    <button type="button" data-act="folder-up" id="fmUp" title="one folder up">↑</button>
+    <div class="fm-address" id="fmCrumbs"></div>
+    <input type="text" id="browsePath" class="fm-address" placeholder="type a path and press Enter" hidden>
+    <button type="button" data-act="folder-type" title="type a path">✎</button>
+    <button type="button" class="primary" data-act="folder-choose" id="browseChoose" style="white-space:nowrap" data-i18n>Choose this folder</button>
+  </div>
+  <div class="hint" id="browseNote"></div>
+  <div class="fm-body">
+    <div class="fm-side" id="fmSide"></div>
+    <div class="fm-list"><table><thead><tr><th>Name</th><th>Date modified</th><th>Type</th><th>Size</th></tr></thead>
+      <tbody id="browseList"></tbody></table></div>
+  </div>
+  <div class="actions"><button type="button" onclick="browseDlg.close()" data-i18n>Cancel</button></div>
+</dialog>
+<dialog id="dlg"><p id="dlgText"></p><div class="actions"><button onclick="dlg.close()">Close</button></div></dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const radio = name => document.querySelector(`input[name=${name}]:checked`).value;
+const onOff = b => b ? "on" : "off";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ---- Flowcharts drawn as SVG ----------------------------------------------
+
+// A node: {x, y, w, h, kind, lines}. Kinds: box (a step), branch (a git branch),
+// check (a checkpoint), stop (the work stops), decision (a yes/no diamond), done (the end).
+function drawNode(n) {
+  const cx = n.x + n.w / 2, cy = n.y + n.h / 2;
+  const shape = n.kind === "decision"
+    ? `<polygon class="check" points="${cx},${n.y} ${n.x + n.w},${cy} ${cx},${n.y + n.h} ${n.x},${cy}"/>`
+    : `<rect class="${n.kind}${n.cls ? " " + n.cls : ""}" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${n.kind === "done" ? n.h / 2 : 8}"/>`;
+  const first = cy - (n.lines.length - 1) * 8 + 4;
+  const text = n.lines.map((line, i) => {
+    const cls = n.kind === "done" ? "t on-done" : i === 0 ? (n.big ? "t b big" : "t b") : i <= (n.lead || 0) ? "t" : "t s";
+    return `<text class="${cls}" x="${cx}" y="${first + i * 16}" text-anchor="middle">${esc(line)}</text>`;
+  }).join("");
+  return shape + text;
+}
+
+// An edge: {p: [[x, y], ...], kind: "back" | "yes", label: [lines], at: [x, y], anchor, join}.
+// Without p it is a label alone; with join the line ends on another line, without an arrowhead.
+function drawEdge(e) {
+  const back = e.kind === "back";
+  let out = "";
+  if (e.p) {
+    const d = e.p.map(([x, y], i) => `${i ? "L" : "M"}${x},${y}`).join(" ");
+    const marker = e.join ? "" : ` marker-end="url(#${back ? "ahb" : "ah"})"`;
+    out += `<path class="e${back ? " back" : ""}" d="${d}"${marker}/>`;
+  }
+  if (e.label) {
+    out += [].concat(e.label).map((line, i) =>
+      `<text class="l ${e.kind || ""}" x="${e.at[0]}" y="${e.at[1] + i * 14}" text-anchor="${e.anchor || "start"}">${esc(line)}</text>`
+    ).join("");
+  }
+  return out;
+}
+
+function draw(w, h, nodes, edges) {
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+      <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah back" d="M0,0 L10,5 L0,10 z"/></marker>
+    </defs>
+    ${nodes.filter(n => n.kind === "band").map(drawNode).join("")}${edges.map(drawEdge).join("")}${nodes.filter(n => n.kind !== "band").map(drawNode).join("")}
+  </svg>`;
+}
+
+// ---- In and out: which folder gives what, which gets what ----------------
+
+function folderName(path) {
+  return path.replace(/[\\/]+$/, "").split(/[\\/]/).slice(-2).join("\\") || "…";
+}
+
+// The files of the plan, one per line: what was read from the folder, or the usual names.
+function planFiles() {
+  if (radio("planSource") === "folder" && loadedPlan) {
+    if (!loadedPlan.hasPhases) return ["tasks.md"];
+    const ids = loadedPlan.phases.map(ph => ph.id);
+    const names = ids.map(id => `phase-${id}.md`);
+    return ["tasks.md"].concat(names.length > 3 ? [names[0], names[1], "…", names[names.length - 1]] : names);
+  }
+  return ["tasks.md", "phase-0.md", "phase-1.md", "…", "phase-N.md"];
+}
+
+// The picture at the top, drawn like the one of the showcase: what you give on the left,
+// the team of agents in the middle, what you get on the right.
+const IO_ICONS = {
+  idea: "M-4,7 h8 M-2.5,10 h5 M0,-10 a7,7 0 0 1 4.5,12.4 c-1,0.8 -1.5,1.6 -1.5,2.6 h-6 c0,-1 -0.5,-1.8 -1.5,-2.6 A7,7 0 0 1 0,-10 z",
+  cards: "M-9,-5 h12 v14 h-12 z M-5,-9 h12 v14",
+  file: "M-6,-9 h8 l5,5 v14 h-13 z M2,-9 v5 h5 M-3,1 h6 M-3,5 h6",
+  team: "M2,-11 L-6,2 h6 l-2,9 l8,-13 h-6 z",
+  code: "M-4,-7 L-10,0 L-4,7 M4,-7 L10,0 L4,7",
+  chart: "M-9,9 h18 M-6,6 v-5 M0,6 v-12 M6,6 v-8",
+};
+
+// A text longer than the room it has is squeezed to that room, so that it never runs out of its card.
+const ioMeasure = document.createElement("canvas").getContext("2d");
+function ioFit(text, size, bold, room) {
+  ioMeasure.font = `${bold ? "700 " : ""}${size}px "Segoe UI", system-ui, sans-serif`;
+  return ioMeasure.measureText(text).width > room ? ` textLength="${room}" lengthAdjust="spacingAndGlyphs"` : "";
+}
+
+// A card: a title of one line or more (an array), then the small grey lines under it.
+function ioCard(x, y, w, h, icon, title, subs) {
+  const room = w - 48 - 10;
+  const titles = [].concat(title), mid = y + h / 2;
+  const top = mid - ((titles.length - 1) * 16 + subs.length * 14) / 2 + 3, under = top + (titles.length - 1) * 16;
+  return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" class="card" stroke-dasharray="4 4"/>` +
+    `<rect x="${x + 10}" y="${mid - 14}" width="28" height="28" rx="7" class="sq"/>` +
+    `<path transform="translate(${x + 24},${mid}) scale(.8)" d="${IO_ICONS[icon]}" class="ic"/>` +
+    titles.map((line, i) => `<text x="${x + 48}" y="${top + i * 16}" font-size="13.5" font-weight="700" class="tt"${ioFit(line, 13.5, true, room)}>${esc(line)}</text>`).join("") +
+    subs.map((line, i) => `<text x="${x + 48}" y="${under + 15 + i * 14}" font-size="10.5" class="st"${ioFit(line, 10.5, false, room)}>${esc(line)}</text>`).join("");
+}
+
+function ioScheme() {
+  const files = planFiles(), phaseFiles = files.slice(1).filter(f => f !== "…");
+  const idea = { icon: "idea", title: t("Your idea"), subs: [t("what the software should do"), folderName($("planDir").value)], h: 62 };
+  const parts = [{ icon: "cards", title: t("Task cards"), subs: [t("what to do, when it is done"), "tasks.md"], h: 62,
+                   link: t("written as") }];
+  if (phaseFiles.length)
+    parts.push({ icon: "file", title: t("Plan of phases"), subs: [t("steps, each with its result"),
+                 phaseFiles.length > 1 ? `${phaseFiles[0]} … ${phaseFiles[phaseFiles.length - 1]}` : phaseFiles[0]], h: 62,
+                 link: t("grouped into") });
+  const right = [{ icon: "code", title: t("Your product"), subs: [t("the source code"), folderName($("codeDir").value)], h: 62 },
+                 { icon: "chart", title: t("What it cost"), subs: [t("time and tokens"), folderName(resultsRun())], h: 62 }];
+  const W = 724, LX = 14, LW = 240, CX = 304, CW = 142, RX = 500, RW = 210, gap = 12, Y0 = 44;
+  const place = cards => { let y = Y0; return cards.map(c => { const at = { ...c, y }; y += c.h + gap; return at; }); };
+  // The chain: each card under the one before, joined by an arrow down with its words: "written as", "grouped into".
+  const LINK = 34;
+  let y = Y0 + idea.h + LINK;
+  const P = parts.map(c => { const at = { ...c, y }; y += c.h + LINK; return at; });
+  const R = place(right);
+  const bottom = Math.max(P[P.length - 1].y + P[P.length - 1].h, ...R.map(c => c.y + c.h));
+  const stemX = LX + 24;
+  const PAD = 8;   // the box of the plan around the task cards and the phases
+  const tree = P.map((c, i) => {
+    const from = c.y - LINK, to = i === 0 ? c.y - PAD : c.y;
+    return `<path d="M${stemX},${from + 2} V${to - 2}" class="cv"/>` +
+      `<path d="M${stemX - 4},${to - 7} L${stemX},${to - 2} L${stemX + 4},${to - 7}" class="ic"/>` +
+      `<text x="${stemX + 12}" y="${from + LINK / 2 + 4}" font-size="11" class="lk">${esc(c.link)}</text>`;
+  }).join("");
+  const last = P[P.length - 1];
+  const frame = { x: LX - PAD, y: P[0].y - PAD, w: LW + 2 * PAD, h: last.y + last.h - P[0].y + 2 * PAD };
+  // The middle line of the picture goes through the box of the plan: the plan enters the team straight,
+  // and what you get leaves it on both sides of the same line; the idea stands above.
+  const mid = frame.y + frame.h / 2, CH = 118;
+  const R2 = R.map(c => ({ ...c, y: c.y + (mid - (R[0].y + R[R.length - 1].y + R[R.length - 1].h) / 2) }));
+  const H = Math.max(frame.y + frame.h, mid + CH / 2, ...R2.map(c => c.y + c.h)) + 18;
+  const curve = (x1, y1, x2, y2) =>
+    `<path d="M${x1},${y1} C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2} ${x2},${y2}" class="cv"/>` +
+    `<circle cx="${x1}" cy="${y1}" r="3" class="cd"/><circle cx="${x2}" cy="${y2}" r="3" class="cd"/>`;
+  const roles = [t("developer"), t("tester"), t("reviewer")];
+  return `<svg class="io" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="'Segoe UI', system-ui, sans-serif">
+    <defs><pattern id="ioDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1" class="dot"/></pattern>
+      <radialGradient id="ioGlow"><stop offset="0" class="g0"/><stop offset=".6" class="g1"/><stop offset="1" class="g2"/></radialGradient></defs>
+    <rect width="${W}" height="${H}" rx="14" class="bg"/><rect width="${W}" height="${H}" rx="14" fill="url(#ioDots)"/>
+    <text x="${LX}" y="28" font-size="11" font-weight="700" class="lb" letter-spacing="2">${esc(t("You give").toUpperCase())}</text>
+    <text x="${RX + RW}" y="28" font-size="11" font-weight="700" class="lb" letter-spacing="2" text-anchor="end">${esc(t("You get").toUpperCase())}</text>
+    <circle cx="${CX + CW / 2}" cy="${mid}" r="120" fill="url(#ioGlow)"/>
+    <rect x="${frame.x}" y="${frame.y}" width="${frame.w}" height="${frame.h}" rx="14" class="grp"/>
+    ${curve(frame.x + frame.w, frame.y + frame.h / 2, CX, mid)}
+    ${R2.map(c => curve(CX + CW, mid, RX, c.y + c.h / 2)).join("")}
+    ${ioCard(LX, Y0, LW, idea.h, idea.icon, idea.title, idea.subs)}
+    ${tree}
+    ${P.map(c => ioCard(LX, c.y, LW, c.h, c.icon, c.title, c.subs)).join("")}
+    ${R2.map(c => ioCard(RX, c.y, RW, c.h, c.icon, c.title, c.subs)).join("")}
+    <rect x="${CX}" y="${mid - CH / 2}" width="${CW}" height="${CH}" rx="14" class="ctr"/>
+    <path transform="translate(${CX + CW / 2},${mid - CH / 2 + 24}) scale(.95)" d="${IO_ICONS.team}" class="ic"/>
+    <text x="${CX + CW / 2}" y="${mid - CH / 2 + 56}" font-size="14" font-weight="700" class="tt" text-anchor="middle">${esc(t("A team of agents"))}</text>
+    ${roles.map((r, i) => `<text x="${CX + CW / 2}" y="${mid - CH / 2 + 76 + i * 14}" font-size="10.5" class="st" text-anchor="middle">${esc(r)}</text>`).join("")}
+  </svg>`;
+}
+
+// ---- How the work goes: one text and one scheme for the two switches ------
+//
+// The schemes are drawn by tools/showcase/make_run_schemes.py from section 2-4
+// of skills/run-tasks/SKILL.md.
+
+const WORK = {
+  off: ["run-by-phases-off.svg",
+    "The plan runs as one list of tasks, straight into main. Each task is checked as soon as it is made, " +
+    "and only a task that passed goes into main. When all the tasks are done, the reviewer agent reads all the code once, " +
+    "and its important findings are fixed and checked."],
+  task: ["run-each-task.svg",
+    "Each phase gets its own branch from main. Each task is checked as soon as it is made and goes into the phase branch. " +
+    "At the end of the phase the reviewer agent reads its code, the important findings are fixed, " +
+    "the whole phase is checked, and only then it goes into main."],
+  phase: ["run-phase-end.svg",
+    "Each phase gets its own branch from main. The tasks go into the phase branch one after another, with no build and no tests. " +
+    "Then the tester agent builds and checks the whole phase once, and after it the reviewer agent reads its code. " +
+    "After the fixes the phase goes into main."],
+};
+
+// ---- The plan written on the page -----------------------------------------
+//
+// The plan is a list of phases, each with its tasks. A task waits for the tasks
+// in its "after" list; they are kept by uid, so the ids N.M may change when a
+// task above is removed. Without phases (work by phases off) the same tasks are
+// shown as one list.
+
+let nextUid = 1;
+const newTask = (title = "", done = "", after = []) => ({ uid: nextUid++, title, done, after });
+const plan = { phases: [] };
+(function sample() {
+  const t11 = newTask("Project and build", "the build passes");
+  const t12 = newTask("Settings file", "a wrong setting is reported", [t11.uid]);
+  const t13 = newTask("Health page", "GET /health answers 200", [t11.uid]);
+  const t21 = newTask("Data model", "the tests of the model pass", [t13.uid]);
+  const t22 = newTask("List page", "the page shows the list", [t21.uid]);
+  plan.phases.push({ title: "Skeleton", result: "the service starts", tasks: [t11, t12, t13] });
+  plan.phases.push({ title: "First feature", result: "the list is on the page", tasks: [t21, t22] });
+})();
+
+const phasesOn = () => radio("phases") === "on";
+
+// The tasks in plan order, each with its id: N.M with phases, a plain number without.
+function allTasks(pl = plan) {
+  const out = [];
+  pl.phases.forEach((ph, p) => ph.tasks.forEach((t, i) =>
+    out.push({ t, p, id: t.id ?? (phasesOn() ? `${p + 1}.${i + 1}` : `${out.length + 1}`) })));
+  return out;
+}
+
+function taskRow(item, before) {
+  const { t, id } = item;
+  const chips = before.length
+    ? before.map(b => `<button type="button" class="chip${t.after.includes(b.t.uid) ? " on" : ""}" data-act="dep" data-t="${t.uid}" data-d="${b.t.uid}">${b.id}</button>`).join("")
+    : "<i>first task</i>";
+  return `<div class="task-row">
+    <span class="tid">${id}</span>
+    <input type="text" data-k="title" data-t="${t.uid}" value="${esc(t.title)}" placeholder="what the task makes">
+    <input type="text" data-k="done" data-t="${t.uid}" value="${esc(t.done)}" placeholder="done when …">
+    <span class="deps">after: ${chips}</span>
+    <button type="button" class="del" data-act="deltask" data-t="${t.uid}" title="remove the task">×</button>
+  </div>`;
+}
+
+function renderEditor() {
+  const tasks = allTasks();
+  const before = item => tasks.slice(0, tasks.indexOf(item));
+  let html = "";
+  if (phasesOn()) {
+    plan.phases.forEach((ph, p) => {
+      html += `<div class="phase-card">
+        <div class="ph-head"><b>Phase ${p + 1}</b>
+          <input type="text" data-k="ptitle" data-p="${p}" value="${esc(ph.title)}" placeholder="name of the phase">
+          <input type="text" data-k="presult" data-p="${p}" value="${esc(ph.result)}" placeholder="what it gives">
+          <button type="button" class="del" data-act="delphase" data-p="${p}" title="remove the phase">×</button></div>
+        ${tasks.filter(x => x.p === p).map(x => taskRow(x, before(x))).join("")}
+        <button type="button" class="small" data-act="addtask" data-p="${p}">${t("+ Add task")}</button>
+      </div>`;
+    });
+    html += `<button type="button" class="small" data-act="addphase">${t("+ Add phase")}</button>`;
+  } else {
+    html += `<div class="phase-card">${tasks.map(x => taskRow(x, before(x))).join("")}
+      <button type="button" class="small" data-act="addtask" data-p="${plan.phases.length - 1}">${t("+ Add task")}</button></div>`;
+  }
+  $("planEditor").innerHTML = html;
+}
+
+const findTask = uid => plan.phases.flatMap(ph => ph.tasks).find(t => t.uid === +uid);
+
+function editPlan(e) {
+  const el = e.target, k = el.dataset.k;
+  if (!k) return false;
+  if (k === "ptitle") plan.phases[el.dataset.p].title = el.value;
+  else if (k === "presult") plan.phases[el.dataset.p].result = el.value;
+  else findTask(el.dataset.t)[k] = el.value;
+  return true;
+}
+
+function planAction(act, d) {
+  if (act === "addphase") plan.phases.push({ title: "", result: "", tasks: [newTask()] });
+  if (act === "delphase" && plan.phases.length > 1) {
+    const gone = plan.phases.splice(d.p, 1)[0].tasks.map(t => t.uid);
+    plan.phases.forEach(ph => ph.tasks.forEach(t => { t.after = t.after.filter(u => !gone.includes(u)); }));
+  }
+  if (act === "addtask") {
+    if (!plan.phases.length) plan.phases.push({ title: "", result: "", tasks: [] });
+    plan.phases[Math.max(0, d.p)].tasks.push(newTask());
+  }
+  if (act === "deltask") {
+    plan.phases.forEach(ph => { ph.tasks = ph.tasks.filter(t => t.uid !== +d.t); });
+    plan.phases.forEach(ph => ph.tasks.forEach(t => { t.after = t.after.filter(u => u !== +d.t); }));
+  }
+  if (act === "dep") {
+    const t = findTask(d.t), u = +d.d;
+    t.after = t.after.includes(u) ? t.after.filter(x => x !== u) : t.after.concat(u);
+  }
+  renderEditor();
+  refresh();
+}
+
+// The picture of the plan: a band for each phase, tasks placed left to right by
+// how many tasks of the same phase they wait for, an arrow for every "after".
+function planScheme(pl = plan, withStatus = false) {
+  // A plan read from a folder is drawn as it is: by phases when it has them, else as one list.
+  const tasks = allTasks(pl), on = pl.loaded ? pl.hasPhases : phasesOn();
+  const groups = on ? pl.phases.map((ph, p) => ({ ph, p, items: tasks.filter(x => x.p === p) }))
+                    : [{ ph: { title: "Tasks", result: pl.loaded ? "" : "one after another" }, p: 0, items: tasks }];
+  const BW = 140, BH = 46, COL = 170, ROW = 66, LEFT = 170, GAP = 30;
+
+  // An arrow never crosses a box: it runs up and down only in the gaps between
+  // the columns, and left and right only in the gaps between the rows or the bands.
+  const route = (from, to) => {
+    const x1 = from.x + from.w, y1 = from.y + from.h / 2, x2 = to.x, y2 = to.y + to.h / 2;
+    const out = x1 + 10, inX = x2 - 14;
+    if (from.bandTop !== to.bandTop) {             // into another band: along the gap above it, then in from the left
+      const gap = to.bandTop - GAP / 2;
+      return [[x1, y1], [out, y1], [out, gap], [inX, gap], [inX, y2], [x2, y2]];
+    }
+    if (x2 - x1 <= COL - BW + 1) return [[x1, y1], [inX, y1], [inX, y2], [x2, y2]];   // the next column
+    const lane = to.y - (ROW - BH) / 2;            // the gap just above the row of the target
+    return [[x1, y1], [out, y1], [out, lane], [inX, lane], [inX, y2], [x2, y2]];
+  };
+  const pos = new Map(), nodes = [], edges = [];
+  let y = 10, width = 760;
+
+  for (const g of groups) {
+    if (!g.items.length) continue;
+    const byUid = new Map(g.items.map(x => [x.t.uid, x]));
+    const level = new Map();
+    // The level of a task: how many tasks of its own group it waits for, one after another.
+    const lvl = (u, seen = new Set()) => {
+      if (level.has(u)) return level.get(u);
+      if (seen.has(u)) return 0;
+      seen.add(u);
+      const own = byUid.get(u).t.after.filter(d => byUid.has(d) && d !== u);
+      const v = own.length ? 1 + Math.max(...own.map(d => lvl(d, seen))) : 0;
+      level.set(u, v);
+      return v;
+    };
+    g.items.forEach(x => lvl(x.t.uid));
+    const rows = [];
+    for (const x of g.items) { const l = level.get(x.t.uid); rows[l] = (rows[l] || 0) + 1; }
+    const levels = rows.length, height = Math.max(1, ...rows.filter(Boolean)) * ROW + 24;
+    const used = [];
+    const band = { x: 4, y, w: 0, h: height, kind: "band", lines: [] };
+    nodes.push(band);
+    edges.push({ label: [on ? `Phase ${g.ph.id ?? g.p + 1}` : g.ph.title], at: [16, y + 22], kind: "band-title" });
+    edges.push({ label: wrap(on ? g.ph.title : "", 22).concat(wrap(g.ph.result, 22)), at: [16, y + 40] });
+    for (const x of g.items) {
+      const l = level.get(x.t.uid); used[l] = (used[l] || 0) + 1;
+      const n = { x: LEFT + l * COL, y: y + 14 + (used[l] - 1) * ROW, w: BW, h: BH, bandTop: y,
+                  kind: x.t.checkpoint ? "check" : "box",
+                  cls: withStatus ? `st-${x.t.status || "todo"}` : "",
+                  lines: x.t.review ? [on ? short(`Review of phase ${g.ph.id}`, 22) : "Review at the end", "fixes · full check"]
+                       : x.t.checkpoint ? [`Checkpoint ${x.id}`, "review · fixes · check"] : [`Task ${x.id}`, short(x.t.title || "…", 22)] };
+      nodes.push(n); pos.set(x.t.uid, n);
+    }
+    let right = LEFT + Math.max(levels, 1) * COL;
+    // A plan written on the page gets a checkpoint at the end of each phase; a plan
+    // read from a folder shows its own checkpoint cards, where it has them.
+    if (on && !pl.loaded && !g.items.some(x => x.t.checkpoint)) {
+      const k = { x: right, y: y + 14, w: 130, h: 52, kind: "check", bandTop: y,
+                  cls: withStatus ? (g.items.every(x => x.t.status === "done") ? "st-done" : "st-todo") : "",
+                  lines: [`Checkpoint K${g.p + 1}`, "review · fixes · check"] };
+      nodes.push(k);
+      const waited = new Set(g.items.flatMap(x => x.t.after));
+      for (const x of g.items.filter(x => !waited.has(x.t.uid))) {
+        edges.push({ p: route(pos.get(x.t.uid), k) });
+      }
+      right += 150;
+    }
+    width = Math.max(width, right + 10);
+    y += height + GAP;
+  }
+  nodes.filter(n => n.kind === "band").forEach(n => { n.w = width - 8; });
+
+  const itemOf = new Map(tasks.map(x => [x.t.uid, x]));
+  for (const x of tasks) {         // an arrow from each task waited for to the task that waits
+    const to = pos.get(x.t.uid);
+    if (!to) continue;
+    // A checkpoint waits for every task of its phase; the arrows come only from the last ones.
+    const through = new Set(x.t.checkpoint ? x.t.after.flatMap(u => (itemOf.get(u) || { t: { after: [] } }).t.after) : []);
+    for (const u of x.t.after.filter(u => !through.has(u))) {
+      const from = pos.get(u);
+      if (!from) continue;
+      edges.push({ p: route(from, to) });
+    }
+  }
+  return draw(width, Math.max(y - GAP + 10, 60), nodes, edges);
+}
+
+// ---- A plan read from a folder ----------------------------------------------
+//
+// serve.py reads the tasks of the chosen folder with the scripts of the orchestrator,
+// the same code the orchestrator reads them with: their ids, titles, phases (or none)
+// and dependencies, and the review the orchestrator adds to each phase. status.json
+// gives the status of each task when the folder has it. Opened as a file, without
+// the server, the page only sees whether tasks.md is there.
+
+let loadedPlan = null;
+// "write it here" is hidden for now: no button leads to it.
+const WRITE_HERE = false;
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const SERVE_HINT = "To see the tasks and the plan here, open this page through <code>serve.py</code>: " +
+  "<code>python serve.py</code>, then <code>http://127.0.0.1:8765/</code>.";
+
+function noTasksFile(folder) {
+  loadedPlan = null;
+  $("found").innerHTML = `<ul class="found-list"><li class="error">✗ No <code>tasks.md</code> in the folder ${esc(folder)}: ` +
+    `this is not a plan folder.` +
+    (server && WRITE_HERE ? ` <button type="button" class="small" data-act="folder-write-here">Write the plan here</button>` : "") +
+    `</li></ul>`;
+  refresh();
+}
+
+// A folder chosen with "Choose folder…" while the page is opened as a file.
+async function loadFolder(fileList) {
+  const all = [...fileList];
+  const direct = all.filter(f => f.webkitRelativePath.split("/").length === 2);   // files right in the folder
+  const folder = all.length ? all[0].webkitRelativePath.split("/")[0] : "";
+  if (!direct.some(f => f.name === "tasks.md")) return noTasksFile(folder);
+  loadedPlan = null;
+  $("found").innerHTML = `<div class="hint" style="margin-top:6px">Read from the folder <b>${esc(folder)}</b>:</div>` +
+    `<ul class="found-list"><li class="ok">✓ <code>tasks.md</code> is here.</li><li class="hint">– ${SERVE_HINT}</li></ul>`;
+  refresh();
+}
+
+// The plan as serve.py read it, and what the folder holds, in plain words.
+function showPlan(info, path) {
+  const where = info.planFolder || path;
+  const folder = where.replace(/[\\/]+$/, "").split(/[\\/]/).pop() || where;   // a drive such as D:\ has no last part
+  const files = info.files || [];
+  if (!files.includes("tasks.md")) return noTasksFile(folder);
+  const texts = info.texts || {};
+  const read = info.plan || { problem: "the server did not read the tasks" };
+  const found = [];
+
+  let statuses = null;
+  if (texts["status.json"]) {
+    try {
+      const data = JSON.parse(texts["status.json"]);
+      // tasks: a map from the hash of the text of a task to the task (a list in files of version 2)
+      const tasks = Array.isArray(data.tasks) ? data.tasks : Object.values(data.tasks || {});
+      statuses = new Map(tasks.map(t => [t.id, t]));
+    } catch (e) { found.push(`<li class="error">✗ <code>status.json</code> could not be read: ${esc(e.message)}</li>`); }
+  }
+
+  const phaseFiles = files.filter(n => /^phase-.+\.md$/.test(n));
+  if (read.problem) {
+    loadedPlan = null;
+    found.unshift(`<li class="warning">! <code>tasks.md</code> is here, but its tasks could not be read on this page: ` +
+      `${esc(read.problem)}. The orchestrator reads them itself when it starts.</li>`);
+  } else {
+    const phases = new Map();
+    for (const c of read.tasks) {
+      const st = statuses && statuses.get(c.id);
+      if (!phases.has(c.phase)) phases.set(c.phase, { id: c.phase, title: (read.phaseTitles || {})[c.phase] || "", result: "", tasks: [] });
+      phases.get(c.phase).tasks.push({ uid: c.id, id: c.id, title: c.title, checkpoint: c.checkpoint, review: c.review,
+                                       after: st && st.deps ? st.deps : c.deps, status: st ? st.status : "todo" });
+    }
+    loadedPlan = { loaded: true, hasStatus: !!statuses, hasPhases: !!read.hasPhases, phases: [...phases.values()] };
+    const list = loadedPlan.phases;
+    const work = ph => ph.tasks.filter(t => !t.checkpoint).length;   // the reviews are added by the orchestrator
+    const count = list.reduce((n, ph) => n + work(ph), 0);
+    if (loadedPlan.hasPhases) {
+      found.unshift(`<li class="ok">✓ <code>tasks.md</code>: ${plural(count, "task")} in ${plural(list.length, "phase")} — ` +
+        list.map(ph => `${esc(ph.id)} (${work(ph)})`).join(", ") + `</li>`);
+      const missing = list.filter(ph => !files.includes(`phase-${ph.id}.md`)).map(ph => ph.id);
+      found.push(`<li class="ok">✓ phase files: ${phaseFiles.map(n => `<code>${esc(n)}</code>`).join(" ") || "none"}</li>`);
+      if (missing.length) found.push(`<li class="warning">! no phase file for: ${missing.map(esc).join(", ")}</li>`);
+      const extraPhases = phaseFiles.filter(n => !phases.has(n.slice(6, -3)));
+      if (extraPhases.length) found.push(`<li class="warning">! phase files without cards: ${extraPhases.map(esc).join(", ")}</li>`);
+      const odd = list.filter(ph => !/^\d+$/.test(ph.id)).map(ph => ph.id);
+      if (odd.length) found.push(`<li class="warning">! phases without a number: ${odd.map(esc).join(", ")}. ` +
+        `Is this a second plan in the same folder?</li>`);
+    } else {
+      found.unshift(`<li class="ok">✓ <code>tasks.md</code>: ${plural(count, "task")}</li>`);
+    }
+  }
+  if (statuses && loadedPlan) {
+    const count = {};
+    for (const ph of loadedPlan.phases) for (const t of ph.tasks) count[t.status] = (count[t.status] || 0) + 1;
+    found.push(`<li class="ok">✓ <code>status.json</code>: ` + Object.entries(count).map(([k, v]) => `${esc(k)} ${v}`).join(", ") + `</li>`);
+  } else if (!statuses) {
+    found.push(`<li class="hint">– no <code>status.json</code>: every task starts as "to do"</li>`);
+  }
+  if (files.includes("problems.md")) found.push(`<li class="ok">✓ <code>problems.md</code>: blocked tasks and findings of an earlier run</li>`);
+  const known = new Set(["tasks.md", "status.json", "problems.md", ...(loadedPlan && !loadedPlan.hasPhases ? [] : phaseFiles)]);
+  const other = files.filter(n => !known.has(n) && !(loadedPlan && !loadedPlan.hasPhases && /^phase-.+\.md$/.test(n)));
+  if (other.length) found.push(`<li class="hint">– not part of the plan: ${other.map(n => `<code>${esc(n)}</code>`).join(" ")}</li>`);
+  $("found").innerHTML = `<div class="hint" style="margin-top:6px">Read from the folder <b>${esc(folder)}</b>:</div>` +
+                         `<ul class="found-list">${found.join("")}</ul>`;
+  choosePhases();
+  refresh();
+}
+
+// ---- What the plan folder fills in by itself -----------------------------------
+//
+// The plan is in the folder of the project or in its docs\tasks. From it the page fills in
+// the code folder (the project), the results folder (its docs\results), the temporary
+// folder (its tmp) and the branch (the one the project is on, else main), and turns
+// "Work by phases" on when the plan has phases and off when it has none, and tests the tasks
+// at the end of each phase when it has phases. A field the person changed by hand keeps their choice.
+
+const touched = new Set();
+let planChosen = false;     // the folders are known once a plan folder was read
+const FILLED = { codeDir: "code", resultsDir: "results", tempDir: "temp", branch: "branch" };
+const setRadio = (name, value) => { document.querySelector(`input[name=${name}][value=${value}]`).checked = true; };
+
+function fillFolders(suggest) {
+  if (!suggest) return;
+  planChosen = true;
+  let changed = false;
+  for (const [id, key] of Object.entries(FILLED)) {
+    if (touched.has(id) || !suggest[key] || $(id).value === suggest[key]) continue;
+    $(id).value = suggest[key];
+    changed = true;
+  }
+  if (changed) loadReports();
+}
+
+function choosePhases() {
+  if (!loadedPlan) return;
+  // A plan with phases is tested phase by phase, at the end of each; without phases each task right after it is made.
+  if (!touched.has("testMode")) setRadio("testMode", loadedPlan.hasPhases ? "phase" : "task");
+  if (touched.has("phases")) return;
+  setRadio("phases", loadedPlan.hasPhases ? "on" : "off");
+  renderEditor();
+}
+
+const short = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+function wrap(s, n) {
+  const out = [];
+  for (const word of (s || "").split(/\s+/).filter(Boolean)) {
+    if (out.length && (out[out.length - 1] + " " + word).length <= n) out[out.length - 1] += " " + word;
+    else out.push(word);
+  }
+  return out.slice(0, 3);
+}
+
+function planHint(source) {
+  if (source === "here") return "The page writes the plan into this folder before the work starts: <code>tasks.md</code> with the task " +
+    "cards and, with phases, <code>phase-1.md</code> … <code>phase-N.md</code>. Add phases and tasks below.";
+  return "The folder where you put the plan before you start. It must hold <code>tasks.md</code>, the task cards; when the work " +
+    "is split into phases, also <code>phase-1.md</code> … <code>phase-N.md</code>, one file per phase. The orchestrator only " +
+    "reads these files and never changes them.";
+}
+
+// ---- The server next to the page ------------------------------------------
+//
+// Opened through serve.py (http://127.0.0.1:8765/) the page can ask about the
+// disk: whether a folder exists, the files of a plan, and create a folder.
+// Opened as a file it cannot, and the plan folder is chosen with "Choose folder…".
+
+const server = location.protocol.startsWith("http");
+
+async function api(url, body) {
+  const options = body ? { method: "POST", body: JSON.stringify(body),
+                           headers: { "Content-Type": "application/json", "X-Orchestrator-Page": "1" } } : {};
+  return (await fetch(url, options)).json();
+}
+
+const folderInfo = path => api(`/api/folder?path=${encodeURIComponent(path)}`);
+
+// Read the plan folder by the path in the field, as if its files had been chosen.
+// ---- The work report --------------------------------------------------------
+//
+// The three cards of the report show, in this order of choice: the real report when the results folder
+// already holds one; else the phases of the chosen plan with no numbers yet; else an example.
+
+let loadedReports = null;   // file name -> its text, from the results folder of the branch
+const REPORT_TABLES = { repTokens: ["tokens.md"], repAgents: ["agents.md"], repSummary: ["summary.md", "phases.md"] };
+const reportExample = {};   // the example tables as the page was written, to come back to
+
+// The first table of a report: the one under its first heading "## ", the short table by phases.
+function firstTable(md) {
+  const lines = md.split(/\r?\n/);
+  let i = lines.findIndex(l => l.startsWith("## "));
+  if (i < 0) return null;
+  while (i < lines.length && !lines[i].trim().startsWith("|")) i++;
+  const rows = [];
+  for (; i < lines.length && lines[i].trim().startsWith("|"); i++) {
+    if (/^\|[\s|:-]+\|$/.test(lines[i].trim())) continue;          // the line under the head: |---|---|
+    rows.push(lines[i].trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim()));
+  }
+  return rows.length ? rows : null;
+}
+
+// A cell of a Markdown table as HTML: links become their text, **bold** stays bold, `code` stays code.
+function mdCell(text) {
+  return esc(text.replace(/\[([^\]]*)\]\([^)]*\)/g, "$1"))
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
+}
+
+async function loadReports() {
+  loadedReports = null;
+  if (server) {
+    const info = await api(`/api/results?path=${encodeURIComponent(resultsRun())}`);
+    if (info.texts && Object.keys(info.texts).length) loadedReports = info.texts;
+  }
+  renderReports();
+}
+
+function renderReports() {
+  for (const id in REPORT_TABLES) if (!(id in reportExample)) reportExample[id] = $(id).innerHTML;
+  if (loadedReports) {
+    for (const [id, names] of Object.entries(REPORT_TABLES)) {
+      const name = names.find(n => loadedReports[n]);
+      const rows = name && firstTable(loadedReports[name]);
+      $(id).innerHTML = rows
+        ? rows.map((r, k) => `<tr>${r.map(c => k ? `<td>${mdCell(c)}</td>` : `<th>${mdCell(c)}</th>`).join("")}</tr>`).join("")
+        : `<tr><td>${esc(name ? `${name}: no table found` : `no ${names.join(" or ")} in this folder`)}</td></tr>`;
+    }
+    $("reportsNote").innerHTML = `From the last work: the first table of each file in <code>${esc(resultsRun())}</code>.`;
+    return;
+  }
+  const phases = radio("planSource") === "folder" && loadedPlan ? loadedPlan.phases
+               : radio("planSource") === "here" && plan.phases.some(p => p.title || p.tasks.length) ? plan.phases : null;
+  if (phases) {
+    for (const id in REPORT_TABLES) {
+      const head = reportExample[id].match(/<tr>[\s\S]*?<\/tr>/)[0];
+      const titles = [...head.matchAll(/<th>([^<]*)<\/th>/g)].map(m => m[1]);
+      $(id).innerHTML = head + phases.map((ph, p) => {
+        const name = ph.id === "none" ? "All tasks" : `Phase ${ph.id ?? p + 1}${ph.title ? " · " + ph.title : ""}`;
+        // The number of tasks is known from the plan already; the rest comes with the work.
+        const cells = titles.slice(1).map(c => c === "Number of tasks" ? ph.tasks.filter(task => !task.checkpoint).length : "—");
+        return `<tr><td>${esc(name)}</td>${cells.map(c => `<td>${c}</td>`).join("")}</tr>`;
+      }).join("");
+    }
+    $("reportsNote").textContent = "Three files. Here are the phases of your plan; the numbers appear after the work.";
+    return;
+  }
+  for (const id in REPORT_TABLES) $(id).innerHTML = reportExample[id];
+  $("reportsNote").textContent = "Three files. Here is what they show for two phases of your project (example numbers).";
+}
+
+async function loadPlanFromServer() {
+  const path = $("planDir").value.trim();
+  if (!path) return;
+  const info = await api(`/api/plan?path=${encodeURIComponent(path)}`);
+  if (info.error || !info.exists || !info.isDir) {
+    loadedPlan = null;
+    $("found").innerHTML = `<ul class="found-list"><li class="error">✗ ` +
+      (info.error ? esc(info.error) : info.exists ? `<code>${esc(path)}</code> is a file, not a folder.`
+                                                  : `The folder <code>${esc(path)}</code> does not exist.`) +
+      (info.exists || info.error ? "" :
+        (WRITE_HERE ? ` <button type="button" class="small" data-act="folder-create-write" data-path="${esc(path)}">Create it and write the plan here</button>` : "") +
+        ` <button type="button" class="small" data-act="folder-create" data-path="${esc(path)}" data-field="plan">Create it, I will put the plan there</button>`) +
+      `</li></ul>`;
+    refresh();
+    return;
+  }
+  fillFolders(info.suggest);
+  showPlan(info, path);
+}
+
+// What each folder of the form is like on the disk, with a button where it helps.
+async function checkFolders() {
+  const box = $("checks");
+  const add = (kind, html) => { const d = document.createElement("div"); d.className = kind; d.innerHTML = html; box.appendChild(d); };
+  const create = (path, field) => ` <button type="button" class="small" data-act="folder-create" data-path="${esc(path)}" data-field="${field}">Create it now</button>`;
+  const here = radio("planSource") === "here";
+  for (const [id, name] of [["planDir", "Plan folder"], ["codeDir", "Code folder"], ["resultsDir", "Results folder"], ["tempDir", "Temporary folder"]]) {
+    const path = $(id).value.trim();
+    if (!path) continue;
+    const info = await folderInfo(path);
+    const p = `<code>${esc(path)}</code>`;
+    if (info.error) { add("error", `✗ ${name}: ${esc(info.error)}`); continue; }
+    if (info.exists && !info.isDir) { add("error", `✗ ${name}: ${p} is a file, not a folder.`); continue; }
+    if (id === "planDir") {
+      if (!info.exists) add(here ? "ok" : "error", here ? `✓ ${name} will be created, and the plan written into it.`
+        : `✗ ${name} ${p} does not exist.` + create(path, "plan"));
+      else if (!here && !info.files.includes("tasks.md")) add("error", `✗ ${name} has no <code>tasks.md</code>: there is no plan in it.`);
+      else add("ok", `✓ ${name} exists.`);
+    } else if (id === "codeDir") {
+      if (!info.exists) add("warning", `! ${name} ${p} does not exist: a new product starts there.` + create(path, "code"));
+      else add("ok", info.empty ? `✓ ${name} is empty: a new product starts there.`
+                                : `✓ ${name} holds code: the agents add to it.`);
+    } else {
+      add("ok", info.exists ? `✓ ${name} exists.` : `✓ ${name} does not exist yet; it will be created.`);
+    }
+  }
+}
+
+// ---- Choosing a folder through the server -------------------------------
+
+let browseField = null, browseCurrent = "", browseParent = null;
+const browseBack = [], browseForward = [];   // the folders visited, as in a file manager
+
+function choosePlanFolder() {
+  if (server) openBrowse("planDir");
+  else $("planPick").click();
+}
+
+const browseApi = path => api(`/api/browse?path=${encodeURIComponent(path || "")}`);
+
+// Open the dialog at the folder in the field, or at the nearest folder above it that exists.
+async function openBrowse(field) {
+  browseField = field;
+  browseBack.length = browseForward.length = 0;
+  let path = $(field).value.trim();
+  for (let i = 0; i < 30 && path; i++) {
+    const res = await browseApi(path);
+    if (!res.error) return showBrowse(res, false);
+    const up = path.replace(/[\\/]+$/, "").replace(/[\\/][^\\/]*$/, "");
+    if (up === path || !up) break;
+    path = /^[A-Za-z]:$/.test(up) ? up + "\\" : up;
+  }
+  showBrowse(await browseApi(""), false);
+}
+
+// Go to a folder; "remember" keeps the folder we leave for the back button.
+async function goTo(path, remember = true) {
+  const res = await browseApi(path);
+  if (res.error) { $("browseNote").innerHTML = `<span class="error">✗ ${esc(res.error)}</span>`; return; }
+  if (remember) { browseBack.push(browseCurrent); browseForward.length = 0; }
+  showBrowse(res);
+}
+
+const PLAN_FILES = /^(tasks\.md|status\.json|problems\.md|phase-.+\.md)$/;
+
+function fileType(name) {
+  const dot = name.lastIndexOf(".");
+  return dot > 0 ? name.slice(dot + 1).toUpperCase() + " file" : "File";
+}
+function fileSize(bytes) {
+  return bytes < 1024 ? `${bytes} B` : bytes < 1048576 ? `${Math.ceil(bytes / 1024)} KB` : `${(bytes / 1048576).toFixed(1)} MB`;
+}
+function fileDate(seconds) {
+  if (!seconds) return "";
+  const d = new Date(seconds * 1000), two = n => String(n).padStart(2, "0");
+  return `${two(d.getDate())}.${two(d.getMonth() + 1)}.${d.getFullYear()} ${two(d.getHours())}:${two(d.getMinutes())}`;
+}
+
+// The path as buttons, one for each folder from the drive down.
+function crumbs(path) {
+  if (!path) return `<button type="button" data-act="folder-open" data-path="">This computer</button>`;
+  const sep = path.includes("\\") ? "\\" : "/";
+  const parts = path.split(/[\\/]/).filter(Boolean);
+  let acc = path.startsWith("/") ? "/" : "";
+  const out = [`<button type="button" data-act="folder-open" data-path="">This computer</button>`];
+  parts.forEach((part, i) => {
+    acc = i === 0 && /^[A-Za-z]:$/.test(part) ? part + "\\" : (acc.endsWith(sep) ? acc : acc + sep) + part;
+    out.push(`<span class="sep">›</span><button type="button" data-act="folder-open" data-path="${esc(acc)}">${esc(part)}</button>`);
+  });
+  return out.join("");
+}
+
+// The left side: the drives, and the folders already in the form.
+async function showSide() {
+  const drives = await browseApi("");
+  const fields = [["planDir", "Plan folder"], ["codeDir", "Code folder"], ["resultsDir", "Results folder"], ["tempDir", "Temporary folder"]];
+  $("fmSide").innerHTML = `<div class="group">This computer</div>` +
+    drives.folders.map(f => `<button type="button" data-act="folder-open" data-path="${esc(f.path)}">💽 ${esc(f.name)}</button>`).join("") +
+    `<div class="group">In the form</div>` +
+    fields.map(([id, name]) => `<button type="button" data-act="folder-open" data-path="${esc($(id).value.trim())}"
+       title="${esc($(id).value.trim())}">📁 ${name}</button>`).join("");
+}
+
+function showBrowse(res) {
+  browseCurrent = res.path;
+  browseParent = res.parent;
+  $("fmCrumbs").innerHTML = crumbs(res.path);
+  $("fmCrumbs").hidden = false;
+  $("browsePath").hidden = true;
+  $("browsePath").value = res.path;
+  $("browseNote").innerHTML = !res.path ? "Choose a drive."
+    : res.hasPlan ? 'This folder holds a plan <span class="plan-mark">plan</span>' : "";
+  const rows = res.folders.map(f =>
+      `<tr class="dir" data-act="folder-open" data-path="${esc(f.path)}"><td>📁 ${esc(f.name)}` +
+      `${f.hasPlan ? '<span class="plan-mark">plan</span>' : ""}</td><td>${fileDate(f.modified)}</td><td>Folder</td><td></td></tr>`)
+    .concat((res.files || []).map(f =>
+      `<tr class="file${PLAN_FILES.test(f.name) ? " plan-file" : ""}"><td>📄 ${esc(f.name)}</td><td>${fileDate(f.modified)}</td>` +
+      `<td>${fileType(f.name)}</td><td>${fileSize(f.size)}</td></tr>`));
+  $("browseList").innerHTML = rows.join("") || `<tr><td colspan="4" class="hint">This folder is empty.</td></tr>`;
+  $("fmBack").disabled = !browseBack.length;
+  $("fmForward").disabled = !browseForward.length;
+  $("fmUp").disabled = res.parent === null;
+  $("browseChoose").disabled = !res.path;
+  if (!$("browseDlg").open) { showSide(); $("browseDlg").showModal(); }
+}
+
+async function folderAction(d) {
+  if (d.act === "folder-change") {
+    touched.add(d.field);
+    $(d.field + "Edit").hidden = false;
+    $(d.field).focus();
+    refresh();
+    return;
+  }
+  if (d.act === "folder-browse") return openBrowse(d.field);
+  if (d.act === "folder-open") return goTo(d.path);
+  if (d.act === "folder-up") return goTo(browseParent || "");
+  if (d.act === "folder-back" && browseBack.length) {
+    browseForward.push(browseCurrent);
+    return goTo(browseBack.pop(), false);
+  }
+  if (d.act === "folder-forward" && browseForward.length) {
+    browseBack.push(browseCurrent);
+    return goTo(browseForward.pop(), false);
+  }
+  if (d.act === "folder-type") {
+    $("fmCrumbs").hidden = true;
+    $("browsePath").hidden = false;
+    $("browsePath").focus();
+    $("browsePath").select();
+    return;
+  }
+  if (d.act === "folder-choose") {
+    $(browseField).value = browseCurrent;
+    if (browseField in FILLED) touched.add(browseField);
+    $("browseDlg").close();
+    if (browseField === "planDir") await loadPlanFromServer();
+    if (browseField === "resultsDir") await loadReports();
+    refresh();
+    return;
+  }
+  if (d.act === "folder-write-here") {
+    document.querySelector("input[name=planSource][value=here]").checked = true;
+    renderEditor();
+    refresh();
+    return;
+  }
+  const res = await api("/api/folder/create", { path: d.path });
+  if (res.error) return info(`The folder was not created: ${res.error}`);
+  if (d.act === "folder-create-write") {
+    document.querySelector("input[name=planSource][value=here]").checked = true;
+    renderEditor();
+  }
+  if (d.field === "plan" || d.act === "folder-create-write") await loadPlanFromServer();
+  refresh();
+  runChecks();
+}
+
+// ---- The form -------------------------------------------------------------
+
+// The folders as lines to read; "change" opens the field of a folder, and from then on
+// it is the person's: the plan folder no longer fills it in.
+function folderLines() {
+  for (const [id, path] of [["codeDir", $("codeDir").value], ["resultsDir", resultsRun()], ["tempDir", $("tempDir").value]]) {
+    const known = planChosen || touched.has(id);
+    $(id + "Line").className = known ? "" : "none";
+    $(id + "Line").textContent = known ? path
+      : t(server ? "appears when the plan folder is chosen" : "write it with “change”");
+  }
+}
+
+function resultsRun() {
+  return `${$("resultsDir").value.replace(/[\\/]+$/, "")}\\${$("branch").value || "<branch>"}`;
+}
+
+function settings() {
+  const env = {
+    TASKS_PLAN_DIR: $("planDir").value,
+    TASKS_CODE_DIR: $("codeDir").value,
+    TASKS_DEFAULT_BRANCH: $("branch").value,
+    TASKS_TEMP_DIR: $("tempDir").value,
+    TASKS_RESULTS_DIR: $("resultsDir").value,
+    TASKS_RUN_BY_PHASES: radio("phases"),
+    TASKS_TEST_EACH_TASK: radio("phases") === "off" || radio("testMode") === "task" ? "on" : "off",
+    TASKS_ATTEMPTS_PER_TASK: $("attempts").value,
+    TASKS_BUILD_LOCAL: onOff($("buildLocal").checked),
+    TASKS_USE_JIRA: onOff($("jira").checked),
+  };
+  if ($("jira").checked) {
+    env.TASKS_JIRA_URL = $("jiraUrl").value;
+    env.TASKS_JIRA_KEY = $("jiraKey").value;
+    env.TASKS_JIRA_AUTH_FILE = $("jiraAuth").value;
+    env.TASKS_JIRA_STATUSES = [...document.querySelectorAll(".jst")].map(i => i.value).join(",");
+  }
+  return { env };
+}
+
+function refresh() {
+  renderReports();
+  const phases = radio("phases");
+  // Without phases, or with the phases switched off, there is no end of a phase to test at:
+  // each task is tested right after it is made.
+  const noPhases = phases === "off" || (radio("planSource") === "folder" && !!loadedPlan && !loadedPlan.hasPhases);
+  const atPhaseEnd = document.querySelector("input[name=testMode][value=phase]");
+  atPhaseEnd.disabled = noPhases;
+  atPhaseEnd.closest("label").style.opacity = noPhases ? ".5" : "";
+  if (noPhases && atPhaseEnd.checked) setRadio("testMode", "task");
+  // Without phases there is nothing to choose: one line says how the tasks are tested.
+  $("modeQuestion").hidden = noPhases;
+  $("modeRadios").hidden = noPhases;
+  $("modeNoPhases").hidden = !noPhases;
+  const [scheme, text] = WORK[phases === "off" ? "off" : radio("testMode")];
+  $("workText").textContent = t(text);
+  // The scheme in the page itself: the branch typed above replaces "main", and its text can be copied.
+  const attempts = Math.max(1, parseInt($("attempts").value, 10) || 2);
+  const drawn = RUN_SCHEMES[scheme].replace(/>([^<]*)</g, (all, text) => ">" + text
+    .replace(/\bmain\b/g, esc($("branch").value.trim() || "main"))
+    .replace(/\b2 attempts\b/g, attempts + (attempts === 1 ? " attempt" : " attempts")) + "<");
+  // In a shadow root of its own: the styles and the arrow marks of the scheme stay inside it.
+  const host = $("workScheme"), root = host.shadowRoot || host.attachShadow({ mode: "open" });
+  if (root.drawn !== drawn) {
+    root.innerHTML = "<style>svg{display:block;max-width:100%;height:auto;margin:0 auto}</style>" + drawn;
+    root.drawn = drawn;
+  }
+  $("resultsRun").textContent = resultsRun();
+  folderLines();
+  const source = radio("planSource");
+  $("planHint").innerHTML = planHint(source);
+  $("pickRow").hidden = server ? source === "words" : source !== "folder";
+  document.querySelectorAll(".server-only").forEach(el => { el.hidden = !server; });
+  $("found").hidden = source !== "folder";
+  $("planEditor").hidden = source !== "here";
+  const shown = source === "here" ? plan : source === "folder" ? loadedPlan : null;
+  $("planEditorBox").hidden = !shown;
+  if (shown) $("planScheme").innerHTML = planScheme(shown);
+  $("ioScheme").innerHTML = ioScheme();
+  $("jiraFields").hidden = !$("jira").checked;
+  $("preview").textContent = JSON.stringify(settings(), null, 2);
+}
+
+function problems() {
+  const out = [];
+  const need = (id, name) => { if (!$(id).value.trim()) out.push(["error", `${name} is empty.`]); };
+  need("planDir", "Plan folder"); need("codeDir", "Code folder"); need("branch", "Default branch");
+  need("tempDir", "Temporary folder"); need("resultsDir", "Results folder");
+  if (!$("buildLocal").checked) out.push(["error", "The build here is off: nothing could test a task."]);
+  if ($("jira").checked) {
+    need("jiraUrl", "Jira address"); need("jiraKey", "Jira project key"); need("jiraAuth", "Jira login file");
+    if ([...document.querySelectorAll(".jst")].some(i => !i.value.trim())) out.push(["error", "A Jira status has no name."]);
+  }
+  return out;
+}
+
+function runChecks() {
+  const list = problems();
+  const box = $("checks");
+  box.innerHTML = "";
+  if (!list.length) list.push(["ok", "The settings agree with each other."]);
+  list.push(["warning", "Not checked from this page: that the folders exist, that the plan folder has the cards, " +
+             "that the code folder has the branch and no uncommitted changes. The orchestrator checks these when it starts."]);
+  for (const [kind, text] of list) {
+    const d = document.createElement("div");
+    d.className = kind;
+    d.textContent = (kind === "ok" ? "✓ " : kind === "error" ? "✗ " : "! ") + text;
+    box.appendChild(d);
+  }
+  if (server) { box.lastChild.remove(); checkFolders(); }   // the server checks what the page alone cannot
+  return list.every(([k]) => k !== "error");
+}
+
+function info(text) { $("dlgText").textContent = text; $("dlg").showModal(); }
+
+function startRun() {
+  if (!runChecks()) return info("Fix the errors in the checks first.");
+  if (radio("planSource") === "folder" && !loadedPlan)
+    return info(server ? "No plan was read from the plan folder: check that it exists and holds tasks.md."
+                       : "Open this page through serve.py (python serve.py, then http://127.0.0.1:8765/): the page then reads the plan.");
+  const e = settings().env;
+  $("confirmText").innerHTML = `<b>${t("Build your product?")}</b><br><br>` +
+    `${t("The plan:")} <code>${esc(e.TASKS_PLAN_DIR)}</code><br>` +
+    `${t("The source code goes to:")} <code>${esc(e.TASKS_CODE_DIR)}</code><br>` +
+    `${t("The work report goes to:")} <code>${esc(resultsRun())}</code>`;
+  $("confirmDlg").showModal();
+}
+
+// The screen of the work: the plan, each task coloured by its status.
+function renderRun(pl, note) {
+  const tasks = allTasks(pl);
+  const count = st => tasks.filter(x => (x.t.status || "todo") === st).length;
+  $("runHead").innerHTML = `<div class="run-count"><b>${count("done")}</b> of ${tasks.length} tasks done · ` +
+    `in progress ${count("in_progress")} · in test ${count("test")} · blocked ${count("blocked")}</div>` +
+    `<div class="hint">${note}</div>`;
+  $("runScheme").innerHTML = planScheme(pl, true);
+}
+
+function showRun() {
+  clearInterval(demoTimer);
+  const pl = radio("planSource") === "folder" ? loadedPlan : plan;
+  renderRun(pl, `The colours follow <code>status.json</code>; on a real page they change as the agents work. ` +
+    `This mockup shows the statuses the plan folder holds now` +
+    (pl.loaded && pl.hasStatus ? "." : ": none yet, so every task is to do.") +
+    ` Press "Show how it goes" to see the work played from the start.`);
+  for (const el of $("formCol").children) el.hidden = el.id !== "runView";
+  window.scrollTo(0, 0);
+}
+
+// Play the work from the start on a copy of the plan: every tick the tasks in test
+// are done, the tasks in progress go to test, and the next task whose tasks
+// before it are done starts. Nothing is written anywhere.
+let demoTimer = null;
+function playDemo() {
+  clearInterval(demoTimer);
+  const base = radio("planSource") === "folder" ? loadedPlan : plan;
+  const pl = { ...base, phases: base.phases.map(ph => ({ ...ph, tasks: ph.tasks.map(t => ({ ...t, status: "todo" })) })) };
+  const tasks = allTasks(pl).map(x => x.t);
+  const byUid = new Map(tasks.map(t => [t.uid, t]));
+  const ready = t => t.after.every(u => !byUid.has(u) || byUid.get(u).status === "done");
+  const note = "A played example: the tasks one after another, each through in progress, in test and done.";
+  const tick = () => {
+    const before = tasks.map(t => t.status).join();
+    for (const t of tasks) if (t.status === "test") t.status = "done";
+    for (const t of tasks) if (t.status === "in_progress") t.status = "test";
+    let started = tasks.filter(t => t.status === "test").length;
+    for (const t of tasks) if (started < 1 && t.status === "todo" && ready(t)) { t.status = "in_progress"; started++; }
+    renderRun(pl, note);
+    if (tasks.every(t => t.status === "done") || tasks.map(t => t.status).join() === before) clearInterval(demoTimer);
+  };
+  renderRun(pl, note);
+  demoTimer = setInterval(tick, 500);
+}
+
+function backToSettings() {
+  clearInterval(demoTimer);
+  for (const el of $("formCol").children) el.hidden = el.id === "runView";
+}
+
+// Theme: light, dark, or hybrid (dark panels on a light page); remembered by the browser.
+function setTheme(name) {
+  document.documentElement.dataset.theme = name;
+  localStorage.setItem("orchestrator-theme", name);
+  for (const btn of $("themes").children) btn.classList.toggle("on", btn.dataset.theme === name);
+}
+$("themes").addEventListener("click", e => { if (e.target.dataset.theme) setTheme(e.target.dataset.theme); });
+setTheme(localStorage.getItem("orchestrator-theme") || "light");
+
+document.addEventListener("input", e => {
+  if (e.target.id in FILLED) touched.add(e.target.id);      // typed by the person: the plan folder no longer fills it
+  editPlan(e);
+  refresh();
+});
+document.addEventListener("change", e => {
+  if (e.target.name === "phases" || e.target.name === "testMode") touched.add(e.target.name);
+  if (e.target.name === "phases" || e.target.name === "planSource") renderEditor();   // the ids of the tasks change
+  refresh();
+});
+$("planPick").addEventListener("change", e => loadFolder(e.target.files));
+$("browsePath").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); goTo($("browsePath").value.trim()); }
+  if (e.key === "Escape") { e.preventDefault(); showBrowse({ path: browseCurrent, parent: browseParent, folders: [], files: [] }); goTo(browseCurrent, false); }
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  if (b.dataset.act.startsWith("folder-")) folderAction(b.dataset);
+  else planAction(b.dataset.act, b.dataset);
+});
+$("planDir").addEventListener("change", () => { if (server) loadPlanFromServer(); });
+$("resultsDir").addEventListener("change", loadReports);
+$("branch").addEventListener("change", loadReports);
+renderEditor();
+refresh();
+if (server) { loadPlanFromServer(); loadReports(); }
+/* ---------- The film at the top ----------
+   A played example, drawn on the page itself, so it always looks like the form below.
+   Each new play gets a number; an older play sees the number change and stops. */
+const film = { run: 0, paused: false };
+const filmEl = id => document.getElementById(id);
+
+function filmSleep(ms, run) {
+  return new Promise((done, stop) => {
+    let left = ms;
+    const tick = () => {
+      if (run !== film.run) return stop("stopped");
+      if (!film.paused) left -= 50;
+      if (left <= 0) done(); else setTimeout(tick, 50);
+    };
+    setTimeout(tick, 50);
+  });
+}
+
+async function filmType(el, text, run) {
+  for (const ch of text) { el.textContent += ch; await filmSleep(22, run); }
+}
+
+/* Moves the cursor onto an element of the film and waits until it gets there. */
+async function filmPoint(el, run) {
+  const f = filmEl("film").getBoundingClientRect(), r = el.getBoundingClientRect();
+  const c = filmEl("filmCursor");
+  c.style.left = (r.left - f.left + Math.min(r.width / 2, 30)) + "px";
+  c.style.top = (r.top - f.top + r.height / 2) + "px";
+  await filmSleep(400, run);
+}
+
+async function filmClick(el, run) {
+  await filmPoint(el, run);
+  const c = filmEl("filmCursor");
+  c.classList.add("click"); el.classList.add("pressed");
+  await filmSleep(150, run);
+  c.classList.remove("click"); el.classList.remove("pressed");
+}
+
+const FILM_STEPS = ["Write the plan", "Give the folders", "Press Start", "The agents build the product",
+                    "Take the code and read the report"];
+
+function filmStep(i, caption) {
+  const step = t("{i} of {n}").replace("{i}", i + 1).replace("{n}", FILM_STEPS.length);
+  filmEl("filmCaption").innerHTML = `<b>${step} · ${t(FILM_STEPS[i])}.</b> ${t(caption)}`;
+}
+
+async function filmPlay() {
+  // The film is hidden for now: it does not play unseen.
+  if (document.querySelector(".intro")?.style.display === "none") return;
+  const run = ++film.run;
+  filmSetPaused(false);
+  filmEl("filmCursor").hidden = false;
+  const body = filmEl("filmBody");
+  try {
+    // 1. The plan: two phases, four tasks each
+    filmStep(0, "You write the plan: what to build, split into phases and tasks. " +
+      "Each task says when it is done and which tasks it waits for.");
+    // Each phase is a list of columns; the tasks of a column wait for all the tasks of the column before it,
+    // and the first column of a phase waits for the checkpoint of the phase before.
+    const phases = [["Skeleton", [["Project and build"], ["Settings file", "Health page"], ["Logging"]]],
+                    ["First feature", [["Data model", "Sign in"], ["List page"], ["Search", "Export"]]]];
+    const names = p => phases[p][1].flat();
+    body.innerHTML = `<div class="f-title">${t("Your plan")}</div><div id="fPhases"></div>
+      <button type="button" id="fAddPhase">${t("+ Add phase")}</button> <button type="button" id="fAdd">${t("+ Add task")}</button>`;
+    await filmSleep(400, run);
+    for (let p = 0; p < phases.length; p++) {
+      await filmClick(filmEl("fAddPhase"), run);
+      filmEl("fPhases").insertAdjacentHTML("beforeend",
+        `<div class="f-card"><div class="f-ph"><b>${t("Phase {n}").replace("{n}", p + 1)}</b><span></span></div><div></div></div>`);
+      const card = filmEl("fPhases").lastElementChild;
+      await filmType(card.querySelector("span"), t(phases[p][0]), run);
+      for (let i = 0; i < names(p).length; i++) {
+        await filmClick(filmEl("fAdd"), run);
+        card.lastElementChild.insertAdjacentHTML("beforeend", `<div class="f-task"><b>${p + 1}.${i + 1}</b><span></span></div>`);
+        await filmType(card.lastElementChild.lastElementChild.lastElementChild, t(names(p)[i]), run);
+      }
+    }
+    await filmSleep(600, run);
+
+    // 2. The folders
+    filmStep(1, "You give three folders: where your plan is, where the source code should go " +
+      "and where the work report should go.");
+    const folders = [["Plan", "D:\\Projects\\your-project\\plan"],
+                     ["Source code", "D:\\Projects\\your-project\\code"],
+                     ["Work report", "D:\\Projects\\your-project\\results"]];
+    body.innerHTML = `<div class="f-title">${t("Folders")}</div>` +
+      folders.map(([label], k) => `<div class="f-field"><label>${t(label)}</label><span class="f-input" id="fIn${k}"></span></div>`).join("") +
+      `<div class="f-actions"><button type="button" class="primary" id="fStart">${t("Start")}</button></div>`;
+    for (let k = 0; k < folders.length; k++) {
+      await filmClick(filmEl("fIn" + k), run);
+      await filmType(filmEl("fIn" + k), folders[k][1], run);
+    }
+    await filmSleep(300, run);
+
+    // 3. Start
+    filmStep(2, "You press Start and confirm. That is all you do: from here on the agents work.");
+    await filmClick(filmEl("fStart"), run);
+    body.insertAdjacentHTML("beforeend", `<div class="f-shade"></div><div class="f-dialog">
+      <b>${t("Build your product?")}</b>
+      <div>${t("The plan:")} <code>your-project\\plan</code> · ${t("2 phases, 9 tasks")}</div>
+      <div>${t("The source code goes to:")} <code>your-project\\code</code></div>
+      <div>${t("The work report goes to:")} <code>your-project\\results</code></div>
+      <div class="f-actions"><button type="button" class="primary" id="fBuild">${t("Build")}</button><button type="button">${t("Cancel")}</button></div>
+    </div>`);
+    await filmSleep(450, run);
+    await filmClick(filmEl("fBuild"), run);
+
+    // 4. The work. In each phase: one task, then two side by side, then one more, then the checkpoint.
+    // The next phase starts when the checkpoint of the one before it is passed.
+    filmStep(3, "A developer agent writes each task, the tester agent checks it, and at the checkpoint " +
+      "the reviewer agent looks at the whole phase. Then the next phase starts. " +
+      "Here it is sped up: the real work takes hours.");
+    filmEl("filmCursor").hidden = true;
+    const work = [];
+    phases.forEach(([, columns], p) => {
+      const n = p + 1;
+      let before = p ? [`K${p}`] : [], k = 0;
+      columns.forEach((titles, col) => {
+        const ids = titles.map(title => {
+          const id = `${n}.${++k}`;
+          work.push({ id, title, deps: before, phase: n, col });
+          return id;
+        });
+        before = ids;
+      });
+      work.push({ id: `K${n}`, title: "Checkpoint", deps: before, phase: n, col: columns.length, check: true });
+    });
+    const box = w => `<div class="f-node${w.check ? " check" : ""}" id="f-${w.id.replace(".", "-")}">` +
+      `<b>${w.id}</b> ${t(w.title)}<small></small></div>`;
+    const arrow = `<span class="f-arrow">→</span>`;
+    body.innerHTML = `<div class="f-title">${t("The work")}<span class="f-fast">${t("sped up")}</span></div>` +
+      phases.map(([name], p) => {
+        const cols = [0, 1, 2, 3].map(c => work.filter(w => w.phase === p + 1 && w.col === c));
+        return `<div class="f-band"><i>${t("Phase {n}").replace("{n}", p + 1)} · ${t(name)}</i><div class="f-flow">` +
+          cols.map(ws => ws.length > 1 ? `<div class="f-col">${ws.map(box).join("")}</div>` : box(ws[0])).join(arrow) +
+          `</div></div>`;
+      }).join("") + `<div class="f-count" id="fCount"></div>`;
+
+    // Plays the work step by step: a task in test becomes done, a task in progress goes to test,
+    // and the next task whose dependencies are done starts, one at a time.
+    const state = Object.fromEntries(work.map(w => [w.id, "todo"]));
+    const who = (w, st) => t(st === "in_progress" ? (w.check ? "reviewer agent" : "developer agent")
+                           : st === "test" ? "tester agent" : st === "done" ? "done ✓" : "");
+    const show = () => {
+      work.forEach(w => {
+        const el = filmEl("f-" + w.id.replace(".", "-"));
+        el.className = `f-node${w.check ? " check" : ""} st-${state[w.id]}`;
+        el.querySelector("small").textContent = who(w, state[w.id]);
+      });
+      const done = work.filter(w => state[w.id] === "done").length;
+      filmEl("fCount").innerHTML = t("{done} of {n} done").replace("{done}", `<b>${done}</b>`).replace("{n}", work.length);
+    };
+    show();
+    await filmSleep(450, run);
+    while (work.some(w => state[w.id] !== "done")) {
+      work.forEach(w => { if (state[w.id] === "test") state[w.id] = "done!"; });
+      work.forEach(w => { if (state[w.id] === "in_progress") state[w.id] = "test"; });
+      work.forEach(w => { if (state[w.id] === "done!") state[w.id] = "done"; });
+      let busy = work.filter(w => state[w.id] === "test").length;
+      for (const w of work) {
+        if (busy >= 1) break;
+        if (state[w.id] === "todo" && w.deps.every(d => state[d] === "done")) { state[w.id] = "in_progress"; busy++; }
+      }
+      show();
+      await filmSleep(480, run);
+    }
+
+    // 5. The result
+    filmStep(4, "The source code is in your code folder. The work report says where the time " +
+      "and the tokens went, phase by phase.");
+    const phaseName = (n, name) => `${t("Phase {n}").replace("{n}", n)} · ${t(name)}`;
+    body.innerHTML = `<div class="f-title">${t("Done")}</div>
+      <div class="f-report"><table>
+        <tr><th>${t("Phase")}</th><th>${t("Number of tasks")}</th><th>${t("Time")}</th><th>${t("Tokens")}</th></tr>
+        <tr><td>${phaseName(1, "Skeleton")}</td><td>4</td><td>2 h 27 min</td><td>6.6 M</td></tr>
+        <tr><td>${phaseName(2, "First feature")}</td><td>5</td><td>5 h 37 min</td><td>19.1 M</td></tr>
+        <tr><td><b>${t("Total")}</b></td><td><b>9</b></td><td><b>8 h 04 min</b></td><td><b>25.7 M</b></td></tr>
+      </table></div>
+      <div class="f-ok">✓ ${t("Source code:")} D:\\Projects\\your-project\\code</div>
+      <div class="f-ok">✓ ${t("Work report:")} D:\\Projects\\your-project\\results\\main</div>
+      <div class="hint" style="margin-top:12px">${t("The numbers are an example.")}</div>`;
+    // Time to read the report, then the film starts again.
+    await filmSleep(4500, run);
+    setTimeout(() => { if (run === film.run) filmPlay(); }, 0);
+  } catch (e) {
+    if (e !== "stopped") throw e;
+  }
+}
+
+function filmSetPaused(paused) {
+  film.paused = paused;
+  filmEl("film").classList.toggle("paused", paused);
+  filmEl("filmPause").textContent = t(paused ? "▶ Go on" : "Pause");
+}
+
+function filmPauseOrPlay() {
+  filmSetPaused(!film.paused);
+}
+
+// When the person starts to fill in the form, the film stops so that it does not distract.
+// It goes on only when they click it.
+document.addEventListener("focusin", e => {
+  if (e.target.closest("#formCol, aside") && !e.target.closest(".intro")) filmSetPaused(true);
+});
+
+/* ---------- The language of the page ---------- */
+
+// Puts the texts of the chosen language into the page. Each marked element keeps its English text as the key.
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    if (!el.dataset.en) el.dataset.en = el.textContent.replace(/\s+/g, " ").trim();
+    el.textContent = t(el.dataset.en);
+  });
+  document.title = t("Orchestrator · build your product") + " (mockup)";
+  filmEl("film").title = t("Click to pause or go on");
+  filmEl("filmPause").textContent = t(film.paused ? "▶ Go on" : "Pause");
+}
+
+// The heading of the list says "language" in every language of the list, so anyone sees what the list is.
+$("lang").innerHTML = `<optgroup label="Language · Idioma · Langue · Sprache · Dil · Lingua · Język · Мова">` +
+  Object.entries(I18N.names)
+    .map(([code, name]) => `<option value="${code}"${code === lang ? " selected" : ""}>${name}</option>`).join("") +
+  `</optgroup>`;
+$("lang").addEventListener("change", e => {
+  lang = e.target.value;
+  localStorage.setItem("lang", lang);
+  applyLang();
+  renderEditor();
+  refresh();
+  filmPlay();
+});
+
+const askedTheme = new URLSearchParams(location.search).get("theme");
+if (["light", "dark", "hybrid"].includes(askedTheme)) setTheme(askedTheme);
+applyLang();
+renderEditor();
+filmPlay();
+</script>
+</body>
+</html>

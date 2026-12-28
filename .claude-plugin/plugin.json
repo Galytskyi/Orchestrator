@@ -1,0 +1,5 @@
+{
+  "name": "orchestrator",
+  "version": "0.1.0",
+  "description": "Carries out the plan of a product by agents: the skill run-tasks, the agents developer, tester, reviewer, card-checker and task-finder, the hooks of a run and the status scripts."
+}

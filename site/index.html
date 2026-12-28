@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n>Orchestrator for Claude Code</title>
+  <meta name="description" data-i18n-attr="content" content="Describe the software you want, and a team of AI agents builds it.">
+  <link rel="stylesheet" href="style.css">
+  <script src="languages/languages.js"></script>
+  <script src="languages/de.js"></script>
+  <script src="languages/es.js"></script>
+  <script src="languages/fr.js"></script>
+  <script src="languages/it.js"></script>
+  <script src="languages/pl.js"></script>
+  <script src="languages/pt.js"></script>
+  <script src="languages/tr.js"></script>
+  <script src="languages/uk.js"></script>
+  <script>
+    // The language: from the address (?lang=uk), else the last one chosen, else English.
+    function rememberedLang() { try { return localStorage.getItem("lang"); } catch (e) { return null; } }
+    const askedLang = new URLSearchParams(location.search).get("lang") || rememberedLang();
+    let lang = I18N.texts[askedLang] ? askedLang : "en";
+    // The text in the chosen language; places such as {n} are filled from `values`.
+    function t(english, values) {
+      let text = I18N.texts[lang][english] || english;
+      for (const [name, value] of Object.entries(values || {})) text = text.split("{" + name + "}").join(value);
+      return text;
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Top bar: name, section anchors, repository link -->
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span>Orchestrator</span></a>
+      <nav class="nav" aria-label="Sections" data-i18n-attr="aria-label">
+        <a href="#how-it-goes" data-i18n>How it goes</a>
+        <a href="#proof" data-i18n>Proof</a>
+        <a href="#watch-a-real-run" data-i18n>Watch a run</a>
+        <a href="#inside" data-i18n>Inside</a>
+        <a href="#get-started" data-i18n>Get started</a>
+      </nav>
+      <label class="lang-pick" title="Language">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7.5h14M5 16.5h14"/></svg>
+        <select id="lang" aria-label="Language"></select>
+      </label>
+      <!-- the address of the repository is not known yet -->
+      <a class="btn btn-outline" href="#">GitHub</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero: what you give and what you get -->
+    <section class="hero wrap" id="how-it-works">
+      <div class="hero-grid">
+        <div class="card-dark hero-card">
+          <p class="eyebrow" data-i18n>For Claude Code</p>
+          <h1 data-i18n>Describe the software you want — a team of AI agents builds it.</h1>
+          <p class="lead" data-i18n>You only write the plan and the task cards.</p>
+          <p class="lead" data-i18n>The agents write the code, test it, review it and merge it. Any software: a service, a web app, a tool.</p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="#get-started" data-i18n>Get started</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <a class="zoom" href="../assets/how-it-works-v2.svg"><img src="../assets/how-it-works-v2.svg" data-i18n-attr="alt" alt="Your idea is written as task cards, which can be grouped into phases; the cards go into the orchestrator and its team of agents; working software, passed tests, reviewed code and a report of the run come out; developer, tester, reviewer and guard rails work below it"></a>
+        </figure>
+      </div>
+
+      <div class="badges">
+        <img src="../assets/badges.svg" data-i18n-attr="alt" alt="Claude Code: skills, subagents, hooks, MCP; run: 5 phases, 32 tasks; tests: 459 passed; time: 9 h 33 min">
+      </div>
+    </section>
+
+    <!-- How it goes: three steps from a plan to working software -->
+    <section class="section wrap" id="how-it-goes">
+      <p class="eyebrow eyebrow-dark" data-i18n>How it goes</p>
+      <h2 data-i18n>From a plan to working software</h2>
+
+      <ol class="steps steps-3">
+        <li class="step">
+          <span class="step-num">01</span>
+          <h3 data-i18n>You write the plan</h3>
+          <p><span data-i18n>Think about what exactly your software should be able to do. Write it down step by step: each step is a separate task card that can be done and checked</span> (<a href="https://github.com/Galytskyi/Orchestrator/blob/main/docs/tasks-format.md" data-i18n>how to write tasks and phases</a>).</p>
+        </li>
+        <li class="step step-dark">
+          <span class="step-num">02</span>
+          <h3 data-i18n>The agents build it</h3>
+          <p data-i18n>The orchestrator takes the tasks one by one and hands them to the agents. A developer agent writes the code of each task in a branch of its own. A tester agent runs the tests and checks the work of the developer agent.</p>
+          <p data-i18n>At the end a reviewer agent reads all the code and points out the mistakes to fix.</p>
+          <p data-i18n>The real run shown below, phases 1 to 5, used the check of the whole phase.</p>
+          <p class="step-strong" data-i18n>One command starts the run, and it goes to the end without a person in the loop.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">03</span>
+          <h3 data-i18n>You get working software</h3>
+          <p data-i18n>And a report of the run: where the time and the tokens went.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Get started: two steps and the full guide -->
+    <section class="section wrap" id="get-started">
+      <p class="eyebrow eyebrow-dark" data-i18n>Get started</p>
+      <h2 data-i18n>Two steps to a run</h2>
+
+      <ol class="start">
+        <li class="start-step">
+          <span class="step-num">1</span>
+          <div>
+            <h3 data-i18n>Write the plan</h3>
+            <p><span data-i18n>Describe your plan as task cards</span> (<a href="https://github.com/Galytskyi/Orchestrator/blob/main/docs/tasks-format.md" data-i18n>how to write tasks and phases</a>). <span data-i18n>Or ask an AI assistant to write the task cards for you, following these rules</span> (<a href="https://github.com/Galytskyi/Orchestrator/blob/main/docs/tasks-format.md" data-i18n>how to write tasks and phases</a>).</p>
+            <pre class="code"><code>your-project/
+└── tasks.md          <span class="c" data-i18n>← your plan as task cards</span></code></pre>
+          </div>
+        </li>
+        <li class="start-step">
+          <span class="step-num">2</span>
+          <div>
+            <h3 data-i18n>Run</h3>
+            <p data-i18n>In the folder of your project:</p>
+            <pre class="code"><code>claude --permission-mode bypassPermissions "/orchestrator:run-tasks"</code></pre>
+            <p data-i18n>The same command goes on after a break; at the end, read the report of the run.</p>
+          </div>
+        </li>
+      </ol>
+
+      <p class="note" data-i18n>Needs Claude Code, Git and Python. The agents and the rules are written for the example product: to build another one, adapt them and the check commands.</p>
+
+      <div class="guides">
+        <a class="btn btn-dark" href="https://github.com/Galytskyi/Orchestrator/blob/main/docs/getting-started.md" data-i18n>Full guide</a>
+        <a class="btn btn-outline" href="https://github.com/Galytskyi/Orchestrator/blob/main/docs/inside.md" data-i18n>How it works inside</a>
+      </div>
+    </section>
+
+    <!-- Proof: a real project built with it -->
+    <section class="section wrap" id="proof">
+      <p class="eyebrow eyebrow-dark" data-i18n>Proof</p>
+      <h2 data-i18n>A real project built with it</h2>
+      <p class="section-lead" data-i18n-html><strong>EV Charging Lab</strong> simulates a network of electric-vehicle charging stations: a central C++ service, a program for each station, a web page with a live table, event log and map, where stations are started and stopped, and an MCP endpoint, through which an AI manages the same stations from a conversation. The orchestrator built it phase by phase, from the cards, without a person in the loop.</p>
+
+      <!-- screenshots of the product go here:
+           <div class="shots">
+             <img src="../assets/product-table.png" alt="...">
+             <img src="../assets/product-map.png" alt="...">
+           </div>
+      -->
+
+      <!-- run-stats:begin -->
+      <div class="stats">
+        <div class="stat"><span class="stat-num">5</span><span class="stat-label" data-i18n>phases</span></div>
+        <div class="stat"><span class="stat-num">32</span><span class="stat-label" data-i18n>tasks</span></div>
+        <div class="stat"><span class="stat-num">9 <span data-i18n>h</span> 33 <span data-i18n>min</span></span><span class="stat-label" data-i18n>of work</span></div>
+        <div class="stat"><span class="stat-num">459</span><span class="stat-label" data-i18n>tests in the product</span></div>
+        <div class="stat"><span class="stat-num">≈ 38.8 <span data-i18n>M</span></span><span class="stat-label" data-i18n>tokens</span></div>
+      </div>
+      <!-- run-stats:end -->
+
+      <div class="table-wrap">
+        <table class="phases">
+          <thead>
+            <tr><th data-i18n>Name</th><th data-i18n>What it gave</th><th class="num" data-i18n>Tasks</th><th class="num" data-i18n>Time</th><th class="num" data-i18n>Tokens ≈</th></tr>
+          </thead>
+          <!-- run-rows:begin -->
+          <tbody>
+            <tr class="phase-row"><td><label><input type="checkbox" class="phase-open"><span data-i18n="Phase {n}. {name}" data-arg-n="1" data-arg-name="Service skeleton">Phase 1. Service skeleton</span></label></td><td data-i18n="the service starts and answers `GET /health`">the service starts and answers <code>GET /health</code></td><td class="num" data-label="Tasks">8</td><td class="num" data-label="Time">1 <span data-i18n>h</span> 33 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">5.8 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="1.2">Task 1.2</span></td><td data-i18n="CMake project and presets">CMake project and presets</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">10 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.5 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="1.3">Task 1.3</span></td><td data-i18n="Skill build">Skill build</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">4 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.1 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="1.4">Task 1.4</span></td><td data-i18n="Mechanical checks and commit hooks">Mechanical checks and commit hooks</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">14 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.7 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="1.5">Task 1.5</span></td><td data-i18n="UTF-8 text at Windows boundaries">UTF-8 text at Windows boundaries</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">7 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.4 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="1.6">Task 1.6</span></td><td data-i18n="Settings and --check-config">Settings and --check-config</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">6 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.2 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="1.7">Task 1.7</span></td><td data-i18n="HTTP server and GET /health">HTTP server and GET /health</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">13 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.8 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="1.8">Task 1.8</span></td><td data-i18n="Empty page at /ui/">Empty page at /ui/</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">10 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.5 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="1.9">Task 1.9</span></td><td data-i18n="Skill run">Skill run</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">10 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.4 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td></td><td data-i18n="Check of the whole phase">Check of the whole phase</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">9 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈"></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="K1">Task K1</span></td><td data-i18n="Checkpoint: review, fixes, check">Checkpoint: review, fixes, check</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">19 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈"></td></tr>
+          </tbody>
+          <tbody>
+            <tr class="phase-row"><td><label><input type="checkbox" class="phase-open"><span data-i18n="Phase {n}. {name}" data-arg-n="2" data-arg-name="One station">Phase 2. One station</span></label></td><td data-i18n="a station connects over OCPP 1.6 and reports that it is alive">a station connects over OCPP 1.6 and reports that it is alive</td><td class="num" data-label="Tasks">7</td><td class="num" data-label="Time">3 <span data-i18n>h</span> 15 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">13.3 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="2.2">Task 2.2</span></td><td data-i18n="OCPP expert agent">OCPP expert agent</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">5 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.2 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="2.3">Task 2.3</span></td><td data-i18n="Station profiles">Station profiles</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">24 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">1.4 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="2.4">Task 2.4</span></td><td data-i18n="OCPP 1.6J messages">OCPP 1.6J messages</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">23 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">1.4 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="2.5">Task 2.5</span></td><td data-i18n="Station connection and states">Station connection and states</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">23 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">1.7 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="2.6">Task 2.6</span></td><td data-i18n="Station program ev-station-sim">Station program ev-station-sim</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">23 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">1.6 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="2.7">Task 2.7</span></td><td data-i18n="Process runtime and starting a station">Process runtime and starting a station</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">25 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">1.9 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="2.8">Task 2.8</span></td><td data-i18n="Container runtime and station image">Container runtime and station image</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">23 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">1.5 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td></td><td data-i18n="Check of the whole phase">Check of the whole phase</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">2 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈"></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="K2">Task K2</span></td><td data-i18n="Checkpoint: review, fixes, check">Checkpoint: review, fixes, check</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">34 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈"></td></tr>
+          </tbody>
+          <tbody>
+            <tr class="phase-row"><td><label><input type="checkbox" class="phase-open"><span data-i18n="Phase {n}. {name}" data-arg-n="3" data-arg-name="Station control">Phase 3. Station control</span></label></td><td data-i18n="stations are started and stopped from the page">stations are started and stopped from the page</td><td class="num" data-label="Tasks">6</td><td class="num" data-label="Time">2 <span data-i18n>h</span> 00 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">7.8 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="3.2">Task 3.2</span></td><td data-i18n="Start a station with location and limits">Start a station with location and limits</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">20 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">1.3 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="3.3">Task 3.3</span></td><td data-i18n="Stop a station">Stop a station</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">18 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">1.3 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="3.4">Task 3.4</span></td><td data-i18n="Page frame and developer console">Page frame and developer console</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">9 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.4 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="3.5">Task 3.5</span></td><td data-i18n="Administrator screen: table, start, stop">Administrator screen: table, start, stop</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">6 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.3 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="3.6">Task 3.6</span></td><td data-i18n="Point on the map">Point on the map</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">9 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.4 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="3.7">Task 3.7</span></td><td data-i18n="Skills station-up and station-down">Skills station-up and station-down</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">6 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.2 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td></td><td data-i18n="Check of the whole phase">Check of the whole phase</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">—</td><td class="num" data-label="Tokens ≈"></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="K3">Task K3</span></td><td data-i18n="Checkpoint: review, fixes, check">Checkpoint: review, fixes, check</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">28 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈"></td></tr>
+          </tbody>
+          <tbody>
+            <tr class="phase-row"><td><label><input type="checkbox" class="phase-open"><span data-i18n="Phase {n}. {name}" data-arg-n="4" data-arg-name="State">Phase 4. State</span></label></td><td data-i18n="table, event log and map update by themselves">table, event log and map update by themselves</td><td class="num" data-label="Tasks">7</td><td class="num" data-label="Time">1 <span data-i18n>h</span> 23 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">6.7 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="4.2">Task 4.2</span></td><td data-i18n="Frontend reviewer agent">Frontend reviewer agent</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">4 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.1 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="4.3">Task 4.3</span></td><td data-i18n="Station event log">Station event log</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">11 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.7 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="4.4">Task 4.4</span></td><td data-i18n="Live refresh on the page">Live refresh on the page</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">11 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.4 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="4.5">Task 4.5</span></td><td data-i18n="Operator screen">Operator screen</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">9 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.4 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="4.6">Task 4.6</span></td><td data-i18n="Driver map">Driver map</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">9 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.6 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="4.7">Task 4.7</span></td><td data-i18n="Languages API">Languages API</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">17 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.8 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="4.8">Task 4.8</span></td><td data-i18n="Languages on the page">Languages on the page</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">13 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.8 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td></td><td data-i18n="Check of the whole phase">Check of the whole phase</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">9 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈"></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="K4">Task K4</span></td><td data-i18n="Checkpoint: review, fixes, check">Checkpoint: review, fixes, check</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">24 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈"></td></tr>
+          </tbody>
+          <tbody>
+            <tr class="phase-row"><td><label><input type="checkbox" class="phase-open"><span data-i18n="Phase {n}. {name}" data-arg-n="5" data-arg-name="MCP server">Phase 5. MCP server</span></label></td><td data-i18n="Claude manages the stations through MCP">Claude manages the stations through MCP</td><td class="num" data-label="Tasks">4</td><td class="num" data-label="Time">1 <span data-i18n>h</span> 17 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">5.2 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="5.2">Task 5.2</span></td><td data-i18n="MCP transport at POST /mcp">MCP transport at POST /mcp</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">16 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">1.1 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="5.3">Task 5.3</span></td><td data-i18n="Read tools">Read tools</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">15 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">1.0 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="5.4">Task 5.4</span></td><td data-i18n="Start and stop tools">Start and stop tools</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">8 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.5 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="5.5">Task 5.5</span></td><td data-i18n="MCP client connected to the service">MCP client connected to the service</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">3 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈">0.1 <span data-i18n>M</span></td></tr>
+            <tr class="task-row"><td></td><td data-i18n="Check of the whole phase">Check of the whole phase</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">8 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈"></td></tr>
+            <tr class="task-row"><td><span data-i18n="Task {id}" data-arg-id="K5">Task K5</span></td><td data-i18n="Checkpoint: review, fixes, check">Checkpoint: review, fixes, check</td><td class="num" data-label="Tasks"></td><td class="num" data-label="Time">23 <span data-i18n>min</span></td><td class="num" data-label="Tokens ≈"></td></tr>
+          </tbody>
+          <!-- run-rows:end -->
+        </table>
+      </div>
+      <!-- run-note:begin -->
+      <p class="note"><span data-i18n="Tasks that came back from the check of their phase: {list}." data-arg-list="2.3, 3.2, 3.6">Tasks that came back from the check of their phase: 2.3, 3.2, 3.6.</span> <span data-i18n>No checkpoint came back from its final check.</span> <span data-i18n>How the tokens are counted, the time of each agent and the full reports:</span> <a href="https://github.com/Galytskyi/Orchestrator/blob/main/docs/inside.md#the-numbers-of-the-run" data-i18n>How it works inside</a>.</p>
+      <!-- run-note:end -->
+
+      <figure class="figure-dark" id="watch-a-real-run">
+        <a class="zoom" href="../assets/run-replay.svg"><img src="../assets/run-replay.svg" data-i18n-attr="alt" alt="Replay of a real run: task cards move across the columns, branches grow and merge"></a>
+        <figcaption data-i18n>The run that built EV Charging Lab, rebuilt from the history of its task statuses and sped up.</figcaption>
+      </figure>
+    </section>
+
+    <!-- Inside: agents, branches and guard rails, in short -->
+    <section class="section wrap" id="inside">
+      <p class="eyebrow eyebrow-dark" data-i18n>Inside</p>
+      <h2 data-i18n>For developers, in short</h2>
+      <p class="section-lead" data-i18n-html>The details are in <a href="https://github.com/Galytskyi/Orchestrator/blob/main/docs/inside.md">How it works inside</a>.</p>
+
+      <div class="roles">
+        <div class="card-dark role role-main">
+          <p class="role-kind" data-i18n>skill</p>
+          <h3 data-i18n>orchestrator</h3>
+          <p data-i18n>Does no task itself: hands out tasks, has them checked, merges them.</p>
+        </div>
+        <div class="roles-arrow" aria-hidden="true"></div>
+        <div class="roles-team">
+          <div class="card-dark role">
+            <p class="role-kind">Opus</p>
+            <h3 data-i18n>developer</h3>
+            <p data-i18n>One task in its own branch and working folder: code, commits, tests of what changed, a report.</p>
+          </div>
+          <div class="card-dark role">
+            <p class="role-kind">Sonnet</p>
+            <h3 data-i18n>tester</h3>
+            <p data-i18n>Builds, runs, checks "Done when"; only its verdict can mark a task done.</p>
+          </div>
+          <div class="card-dark role">
+            <p class="role-kind">Opus</p>
+            <h3 data-i18n>reviewer</h3>
+            <p data-i18n>Reads all the code and points out the mistakes to fix.</p>
+          </div>
+          <div class="card-dark role">
+            <p class="role-kind">Sonnet</p>
+            <h3 data-i18n>card checker</h3>
+            <p data-i18n>Reads the task cards against the code and earlier runs before the work starts.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="split" id="branches">
+        <div class="split-text">
+          <h3 class="sub" data-i18n>Branches</h3>
+          <p data-i18n>Every task gets a branch of its own. With phases, every phase gets a branch of its own too, and reaches the run branch only after its checkpoint: a review, the fixes and a full test. Every merge is built and tested before it is committed.</p>
+        </div>
+        <figure class="split-figure">
+          <a class="zoom" href="../assets/branches.svg"><img src="../assets/branches.svg" data-i18n-attr="alt" alt="Branches of a run: the run branch, a branch per phase, a branch per task, a checkpoint before each phase is merged"></a>
+        </figure>
+      </div>
+
+      <div id="guard-rails">
+        <h3 class="sub" data-i18n>Guard rails</h3>
+        <p class="section-lead" data-i18n>The rules are code, not memory.</p>
+        <div class="rails">
+          <div class="rail"><span class="hook" data-i18n>hook</span><p data-i18n>The agents cannot change a status by hand.</p></div>
+          <div class="rail"><span class="hook" data-i18n>hook</span><p data-i18n>During a run, the agents cannot edit the plan or the run's own files.</p></div>
+          <div class="rail"><span class="hook" data-i18n>hook</span><p data-i18n>The agents cannot skip the secret check of git.</p></div>
+          <div class="rail"><span class="hook" data-i18n>hook</span><p data-i18n>The orchestrator cannot end its session while a task can still be taken.</p></div>
+          <div class="rail"><span class="hook" data-i18n>hook</span><p data-i18n>The tester cannot stop before its verdict is complete.</p></div>
+          <div class="rail"><span class="hook" data-i18n>rule</span><p data-i18n>Two failed attempts block a task, and the run goes on with the tasks that do not depend on it.</p></div>
+        </div>
+      </div>
+
+      <p class="tools" data-i18n-html>Claude Code tools used: <span>skills</span> <span>subagents</span> <span>hooks</span> <span>CLAUDE.md</span> <span>MCP</span> <span>headless sessions</span></p>
+    </section>
+
+  </main>
+
+  <!-- Footer: banner, links to the README and the guides, what it is built with -->
+  <footer class="footer">
+    <div class="wrap">
+      <img class="footer-banner" src="../assets/banner.svg" data-i18n-attr="alt" alt="Orchestrator for Claude Code: a plan of tasks in, a working product out">
+      <div class="footer-row">
+        <nav class="footer-links" aria-label="README">
+          <span class="footer-title">README</span>
+          <a href="https://github.com/Galytskyi/Orchestrator#how-it-works" data-i18n>How it works</a>
+          <a href="https://github.com/Galytskyi/Orchestrator#proof" data-i18n>Proof: a real project</a>
+          <a href="https://github.com/Galytskyi/Orchestrator#watch-a-real-run" data-i18n>Watch a real run</a>
+          <a href="https://github.com/Galytskyi/Orchestrator#get-started" data-i18n>Get started</a>
+          <a href="https://github.com/Galytskyi/Orchestrator/blob/main/docs/getting-started.md" data-i18n>Full guide</a>
+          <a href="https://github.com/Galytskyi/Orchestrator/blob/main/docs/inside.md" data-i18n>How it works inside</a>
+        </nav>
+        <p class="footer-built" data-i18n-html>Built with Claude Code: <span class="accent">skills · subagents · hooks · MCP</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ---------- The language of the page ---------- */
+
+    function norm(text) { return text.replace(/\s+/g, " ").trim(); }
+    function esc(text) { return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+    // Puts the texts of the chosen language into the page. Each marked element keeps its English text as the key:
+    //   data-i18n              the text of the element;
+    //   data-i18n="key"        a text made from the key, its places ({n}, {name}) filled from data-arg-n,
+    //                          data-arg-name..., `code` shown as code: the cells written by make_table.py;
+    //   data-i18n-html         the inner HTML of the element: a text with a link or a bold word in it;
+    //   data-i18n-attr="alt"   the named attributes; the data-label of every table cell as well.
+    // The pictures come from assets/<code>/, where tools/showcase/ draws them in each language;
+    // the Markdown pages the links lead to stay English.
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        if (!("en" in el.dataset)) el.dataset.en = norm(el.innerHTML);
+        el.innerHTML = t(el.dataset.en);
+      });
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (key) {
+          const values = {};
+          for (const [name, value] of Object.entries(el.dataset)) {
+            if (name.startsWith("arg")) values[name.slice(3).toLowerCase()] = t(value);
+          }
+          el.innerHTML = esc(t(key, values)).replace(/`([^`]+)`/g, "<code>$1</code>");
+        } else {
+          if (!("en" in el.dataset)) el.dataset.en = norm(el.textContent);
+          el.textContent = t(el.dataset.en);
+        }
+      });
+      document.querySelectorAll("[data-i18n-attr], [data-label]").forEach(el => {
+        const names = (el.dataset.i18nAttr || "").split(" ").filter(Boolean);
+        if (el.hasAttribute("data-label")) names.push("data-label");
+        for (const name of names) {
+          const english = "data-en-" + name;
+          if (!el.hasAttribute(english)) el.setAttribute(english, el.getAttribute(name));
+          el.setAttribute(name, t(el.getAttribute(english)));
+        }
+      });
+      // Pictures have a copy per language: ../assets/<code>/X.svg.
+      const picture = /^\.\.\/assets\/([\w-]+\.svg)$/;
+      document.querySelectorAll("a[href], img[src]").forEach(el => {
+        const name = el.tagName === "IMG" ? "src" : "href";
+        if (!el.dataset.enLink) el.dataset.enLink = el.getAttribute(name);
+        const english = el.dataset.enLink, svg = english.match(picture);
+        el.setAttribute(name, lang !== "en" && svg ? `../assets/${lang}/${svg[1]}` : english);
+      });
+    }
+
+    // The heading of the list says "language" in every language of the list, so anyone sees what the list is.
+    const picker = document.getElementById("lang");
+    picker.innerHTML = `<optgroup label="Language · Idioma · Langue · Sprache · Dil · Lingua · Język · Мова">` +
+      Object.entries(I18N.names)
+        .map(([code, name]) => `<option value="${code}"${code === lang ? " selected" : ""}>${name}</option>`).join("") +
+      `</optgroup>`;
+    picker.addEventListener("change", e => {
+      lang = e.target.value;
+      try { localStorage.setItem("lang", lang); } catch (error) { /* a page opened from disk may keep nothing */ }
+      applyLang();
+    });
+    applyLang();
+  </script>
+
+</body>
+</html>

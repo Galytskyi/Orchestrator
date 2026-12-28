@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 314" width="820" height="314" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif">
+<style>
+  .bg { fill: #f6f8fa; stroke: #d0d7de; }
+  .band { fill: #ffffff; stroke: #d0d7de; stroke-dasharray: 4 3; }
+  .frame { fill: #f3fbf6; stroke: #1a7f5a; stroke-dasharray: 6 4; }
+  .ft { fill: #1a7f5a; font-size: 12px; font-weight: 600; }
+  .bt { fill: #1f2328; font-size: 13px; font-weight: 600; }
+  .box { fill: #ffffff; stroke: #1a7f5a; stroke-width: 1.5; }
+  .branch { fill: #dafbe9; stroke: #1a7f5a; stroke-width: 1.5; }
+  .check { fill: #ffffff; stroke: #8250df; stroke-width: 1.5; }
+  .stop { fill: #ffffff; stroke: #cf222e; stroke-width: 1.5; }
+  .t { fill: #1f2328; font-size: 13px; font-weight: 600; }
+  .s { fill: #59636e; font-size: 11.5px; }
+  .e { fill: none; stroke: #59636e; stroke-width: 1.5; }
+  .e.back { stroke: #9a6700; stroke-dasharray: 5 3; }
+  .l { fill: #59636e; font-size: 11.5px; }
+  .l.yes { fill: #1a7f5a; font-weight: 600; }
+  .l.back { fill: #9a6700; }
+  .ah { fill: #59636e; } .ah.back { fill: #9a6700; }
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker><marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah back" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="bg" x="0.5" y="0.5" width="819" height="313" rx="10"/>
+<g transform="translate(0,0)">
+<path class="e" d="M330,58 L330,128" marker-end="url(#ah)"/>
+<text class="l " x="340" y="98" text-anchor="start">phase N starts</text>
+<path class="e" d="M460.0,139.0 L610,139.0" marker-end="url(#ah)"/>
+<text class="l " x="472.0" y="131.0" text-anchor="start">a branch for each task</text>
+<path class="e" d="M610,163.0 L460.0,163.0" marker-end="url(#ah)"/>
+<text class="l " x="472.0" y="181.0" text-anchor="start">merged back</text>
+<text class="l " x="472.0" y="195.0" text-anchor="start">after its check</text>
+<path class="e" d="M330,174 L330,254" marker-end="url(#ah)"/>
+<text class="l " x="340" y="218" text-anchor="start">every task of phase N is merged</text>
+<path class="e" d="M460.0,277.0 L788,277.0 L788,35.0 L460.0,35.0" marker-end="url(#ah)"/>
+<text class="l yes" x="780" y="255.0" text-anchor="end">passed: main-phase-N is merged</text>
+<text class="l yes" x="780" y="269.0" text-anchor="end">into main, the next phase starts</text>
+<rect class="branch" x="200.0" y="12" width="260" height="46" rx="8"/>
+<text class="t" x="330.0" y="31.0" text-anchor="middle">main</text>
+<text class="s" x="330.0" y="47.0" text-anchor="middle">the branch the run starts on</text>
+<rect class="branch" x="200.0" y="128" width="260" height="46" rx="8"/>
+<text class="t" x="330.0" y="147.0" text-anchor="middle">main-phase-N</text>
+<text class="s" x="330.0" y="163.0" text-anchor="middle">the branch of phase N, from main</text>
+<rect class="branch" x="610" y="114.0" width="160" height="62" rx="8"/>
+<text class="t" x="690.0" y="133.0" text-anchor="middle">task N</text>
+<text class="s" x="690.0" y="149.0" text-anchor="middle">the branch of one task,</text>
+<text class="s" x="690.0" y="165.0" text-anchor="middle">from main-phase-N</text>
+<rect class="check" x="200.0" y="254" width="260" height="46" rx="8"/>
+<text class="t" x="330.0" y="273.0" text-anchor="middle">the checkpoint of phase N</text>
+<text class="s" x="330.0" y="289.0" text-anchor="middle">review, fixes, the full test</text>
+</g></svg>
