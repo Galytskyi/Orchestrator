@@ -25,7 +25,7 @@ things, and nothing else:
    lines at the edges do not matter.
 
 What the task says, whether it is clear, its dependencies, its files, its
-Jira key: not yours. The developer and the tester read the text of the
+key in a tracker: not yours. The developer and the tester read the text of the
 task as it is.
 
 ## What you receive

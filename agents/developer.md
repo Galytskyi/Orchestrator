@@ -83,13 +83,16 @@ If one of these is missing, do not guess: write the report with the line
    - when your branch is already merged into `<target>` (the tester
      checks a whole phase at once), bring it up with
      `git merge --ff-only <target>`: no merge commit is made.
-3. Commit by the card's table of commits when it has one; the message follows the
-   rules of the product: by default the first line is the Jira key of the
-   card when it has one, the phase, the task (its marker) and its English
-   title (`KEY-80: Phase 2 - Task 2.8: <title>`; without a key
-   `Phase 2 - Task PBI 234: <title>`), the next line after a blank one
-   is `Commit <k>: <Area> - ...`, the description is wrapped at about 72
-   characters. Never
+3. Commit by the card's table of commits when it has one. A product has
+   its own style guide (`CODING_STYLE.md` or a file of another name); its
+   rules hold for your commits, except the format of the message. A commit
+   of a run names the plan, so the history of the product shows that the
+   work goes by it: the first line is the phase, the task (its marker) and
+   its English title (`Phase 2 - Task 2.8: <title>`), the next line after
+   a blank one is `Commit <k>: <Area> - ...`, then the description,
+   wrapped at about 72 characters. When the product mirrors its tasks to a
+   tracker, the key of the card may stand first, so the tracker links the
+   commit (`EVC-80: Phase 2 - Task 2.8: <title>`). Never
    `--no-verify`. No push, no tags, no merge into another branch, no
    rewrite of commits that are not only on your branch.
 4. Do not build and do not run tests, neither while working nor at the
