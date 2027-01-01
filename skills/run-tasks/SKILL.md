@@ -78,7 +78,7 @@ run, every phase, as below.
 | marker of a task | the short code a person gave the task in `tasks.md`, in any form: `1.4`, `PBI 234`, `EVC-66`. Messages for people (commits, `problems.md`, answers to the owner) name the task by its marker as it is written |
 | `<id>` | the name of a task in everything else: commands, the fixed lines of the jobs, names of branches, logs and files. `<status> next`, `ready` and `to-test` print it, and every command of `<status>` takes it: the marker itself, or, for a marker with characters other than letters, digits, `.`, `-` and `_` (as `PBI 234`), the name `<status> slug "<marker>"` gives (`PBI-234-1f819e`) |
 | card of a task | the text of the task in `tasks.md` or in a `phase-<N>.md`: `<status> card <id>` prints its file and lines (`<path> <start>-<end>`) and then the text; this is where developers and testers read it |
-| Jira key | the key of the issue of a task, such as `EVC-12`: the one of the issue the orchestrator opened for it (`jira --apply`; a key in the text of the task is not read); `<status> key <id>` prints it, an empty line when there is none. A task without a key is not repeated in Jira, and nothing else depends on the key |
+| tracker key | only when the product mirrors its tasks to a tracker (now Jira, `TASKS_USE_JIRA=on`): the key of the issue of a task, such as `PRJ-12`, the one the orchestrator opened for it (`jira --apply`); the status file keeps it, a key in the text of the task is not read. `<status> key <id>` prints it, an empty line when there is none. Without a tracker no task has a key, and nothing of the run names a tracker: no key in commits, in `problems.md` or in the report |
 | marker | `out/run/active.json`: says that a run is going on; the hooks read it |
 | `<mode>` | when the tester checks: `task` — every task as soon as it is handed in; `phase` — all the tasks of a phase before its checkpoint. The environment variable `TASKS_TEST_EACH_TASK` of `.claude/settings.local.json`: `on` asks for `task`, `off` for `phase`; without it, `phase` when the tasks run by phases, `task` otherwise. The first `claim` of a phase writes its mode to the status file (`modes`), and the script refuses another mode in the middle of the phase. With `TASKS_RUN_BY_PHASES=off` only `task`: the script takes `off` as `on` |
 | `<target>` | the branch that the work of a task is merged into: `<status> branch <id>` names it. `<run>` itself, or the branch of the phase `<run>-phase-<N>` when phase branches are on (`TASKS_RUN_BY_PHASES`: by default on when the cards hold at least one phase) |
@@ -109,14 +109,15 @@ run, every phase, as below.
    folder has no uncommitted changes; `TASKS_USE_GITHUB` and
    `TASKS_USE_ADO` are `off` or not set
    (`echo "${TASKS_USE_GITHUB:-off} ${TASKS_USE_ADO:-off} ${TASKS_USE_JIRA:-off}"`): another
-   value is not supported in this version; `TASKS_USE_JIRA` is `off`, not set, or
-   `on` with its settings: `python <orchestrator>/tools/status.py ready > /dev/null`
-   ends with an error that names a missing `TASKS_JIRA_URL` or
-   `TASKS_JIRA_AUTH_FILE`, a wrong value of a switch, or a wrong combination
-   of `TASKS_BUILD_LOCAL`, `TASKS_BUILD_GITHUB` and `TASKS_TEST_RESULTS_FROM`. Otherwise stop and say
+   value is not supported in this version; the switches are right:
+   `python <orchestrator>/tools/status.py ready > /dev/null`
+   ends with an error that names a wrong value of a switch, a wrong combination
+   of `TASKS_BUILD_LOCAL`, `TASKS_BUILD_GITHUB` and `TASKS_TEST_RESULTS_FROM`,
+   or, with the tracker Jira on, a missing `TASKS_JIRA_URL` or
+   `TASKS_JIRA_AUTH_FILE`. Otherwise stop and say
    what is wrong: this and a failed init (step 3) are the only cases where
-   you stop before the end. With `TASKS_USE_JIRA=on` the status script moves the
-   issues in Jira by itself; a warning of it about Jira does not stop the run.
+   you stop before the end. With a tracker on, the status script copies the
+   statuses there by itself; a warning of it about the tracker does not stop the run.
 2. The clone: if `<clone>` is missing,
    `git clone -b <run> <server> <clone>`; then `git -C <clone> pull --ff-only`.
    Then, before any other command that changes the status file,
@@ -151,7 +152,7 @@ run, every phase, as below.
    first start, with no status file yet, it adds every phase, so nobody
    seeds the statuses by hand. It ends with an error: stop and say what
    is wrong, as in step 1.
-   With `TASKS_USE_JIRA=on`: `<status> jira`. "nothing to do": go on. A plan
+   Only with a tracker on (`TASKS_USE_JIRA=on`): `<status> jira`. "nothing to do": go on. A plan
    (issues to open, change or close): `<status> jira --apply` at once, with
    no question: the switch is the owner's leave, and the run goes on
    without a person. Name what it did in the answer at the end. An error of either command (no access, no
@@ -200,7 +201,7 @@ run, every phase, as below.
      session of one phase" there.
 3. For each chosen task:
    - read its card: `<status> card <id>` (do not read the whole file);
-     note its marker, the Jira key (`<status> key <id>`; there may be none), the "Files";
+     note its marker, the tracker key (`<status> key <id>`; none without a tracker), the "Files";
    - `<target>`: `<status> branch <id>`. When it is a branch of a phase
      that does not exist yet (`git branch --list <target>` is empty), the
      phase starts: `git branch <target> <run>`, then its folder. No
@@ -237,7 +238,8 @@ run, every phase, as below.
    and phase by them.
    - the agent `developer` for each task, with: `Task: <id>`, `Phase: <N>`,
      the card (its file and lines, the first line of `<status> card <id>`),
-     its marker, the slot and the branch, `<target>` (the developer hands the task in without a build and
+     its marker, its tracker key only when `<status> key <id>` printed one
+     (`Key: <key>`), the slot and the branch, `<target>` (the developer hands the task in without a build and
      without tests: the tester builds and tests), the attempt (1, or 2 with the reason
      of the first; a task that came back after a conflict in shared
      documents keeps its attempt and gets that reason, the `reason` of the
@@ -705,7 +707,7 @@ then; the tasks of other phases do not hold it.
 
 The message of a merge has the same form as every commit of the project
 (the rules of commits of the product), the form the developer uses for the commits of
-the task: the first line is the Jira key of the task (only when it has
+the task: the first line is the tracker key of the task (only when it has
 one), the phase, the task and its title;
 the body names the place of this commit in the task, then says what the
 task brought and why. `<k>` is the number of commits of the task branch
@@ -731,13 +733,13 @@ git -C <target folder> commit -F <temp>/msg/<run>-<id>.txt
 ```
 
 (the merge itself was made by "Merge with a check" and waits uncommitted;
-without a Jira key the first line starts with `Phase <N>`, as
+without a tracker key the first line starts with `Phase <N>`, as
 `Phase 1 - Task PBI 234: Mechanical checks`)
 
 Example:
 
 ```
-EVC-19: Phase 1 - Task 1.1: Rehearsal - add
+PRJ-19: Phase 1 - Task 1.1: Rehearsal - add
 
 Commit 2: Merge - task 1.1 into orchestrator_rehearsal_1
 
@@ -748,12 +750,12 @@ task that prints the results can use them.
 
 The merge of a branch of a phase into `<run>` has the same form without a
 task: its first line names no task, and its key and title are those of the
-phase: `<status> key --phase <N>` (the issue of the phase that
-`jira --apply` opened), else the line `*Jira EVC-<n>: Phase <N>: <title>*` (or,
-without a key, `*Phase <N>: <title>*`) under the heading of the phase in
-`tasks.md`, or, when there is none, the key of the first task of the phase
-that has one (`<status> key <id>`); never a key from memory;
-with no key at all the first line starts with `Phase <N>`:
+phase. The key is only the one `<status> key --phase <N>` prints (the issue
+of the phase that `jira --apply` opened), never one from `tasks.md`, from a
+task or from memory; with no key, as always without a tracker, the first
+line starts with `Phase <N>`. The title is the one of the line
+`*Phase <N>: <title>*` under the heading of the phase in `tasks.md`, else of
+the heading itself:
 
 ```
 <temp>/msg/<run>-phase-<N>.txt:
@@ -798,8 +800,8 @@ git commit -F <temp>/msg/<run>-phase-<N>.txt
 - Keep your context small: read the short answers of the agents, the last
   lines of a log, the heading and the needed fields of a card; never paste
   whole reports, logs or `tasks.md`.
-- No push, no `gh`, no Jira of your own (only the status script talks to
-  Jira), no tags, no `git reset --hard`; never delete a branch that is not
+- No push, no `gh`, no tracker of your own (only the status script talks to
+  the tracker), no tags, no `git reset --hard`; never delete a branch that is not
   merged.
 - A run goes without a person: nobody gives a permission, and no agent has
   a browser. What this machine can check is checked, as the notes of the

@@ -30,6 +30,8 @@ From the orchestrator:
   planning folder of the product (`tasks.md`, or a `phase-N.md` next to
   it). Read the card in full, and the description of its phase
   (`phase-N.md` next to it) when the card points to it;
+- only when the product mirrors its tasks to a tracker, the key of the
+  issue of the task there (`Key: <key>`);
 - your working folder (a git worktree) and your branch `task/<id>-<name>`;
 - the branch your work is merged into, `<target>`: the branch of the run,
   or the branch of the phase when the run keeps one for each phase;
@@ -90,9 +92,10 @@ If one of these is missing, do not guess: write the report with the line
    work goes by it: the first line is the phase, the task (its marker) and
    its English title (`Phase 2 - Task 2.8: <title>`), the next line after
    a blank one is `Commit <k>: <Area> - ...`, then the description,
-   wrapped at about 72 characters. When the product mirrors its tasks to a
-   tracker, the key of the card may stand first, so the tracker links the
-   commit (`EVC-80: Phase 2 - Task 2.8: <title>`). Never
+   wrapped at about 72 characters. When you received a key of a tracker
+   (`Key:`), it stands first, so the tracker links the commit
+   (`PRJ-80: Phase 2 - Task 2.8: <title>`); a key written in the card is
+   never taken, and without `Key:` no tracker is named. Never
    `--no-verify`. No push, no tags, no merge into another branch, no
    rewrite of commits that are not only on your branch.
 4. Do not build and do not run tests, neither while working nor at the
