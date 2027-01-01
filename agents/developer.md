@@ -25,7 +25,7 @@ wins on the product, and this file on the run.
 From the orchestrator:
 
 - the task: its name in the run (`Task: <id>`, for example `1.6`), its
-  marker as a person wrote it in `tasks.md` (`1.6`, `PBI 234`, `EVC-66`),
+  marker as a person wrote it in `tasks.md` (`1.6`, `PBI 234`, `PRJ-66`),
   and its card: the file and the lines of the text of the task in the
   planning folder of the product (`tasks.md`, or a `phase-N.md` next to
   it). Read the card in full, and the description of its phase

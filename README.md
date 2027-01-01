@@ -74,7 +74,7 @@ and the check commands.
 a web page with a live table, event log and map, where stations are started and stopped, and an MCP endpoint, through which Claude
 manages the same stations from a conversation. The orchestrator built it phase by phase, from the cards, without a person in the loop; the tester checked each phase as a whole
 ([two test modes](docs/inside.md#two-test-modes)).
-The product itself, its parts and how to build and run it: [the README of the development repository](../ev-charging-lab/README.md).
+The product itself, its parts and how to build and run it are described in its own repository.
 
 <!-- run-totals:begin -->
 <p align="center">

@@ -114,8 +114,8 @@ class RunGuardTest(unittest.TestCase):
         self.assertEqual(self.bash("python tools/orchestrator/status.py --repo c done 1.2 --tester-log x").returncode, 0)
 
     def test_task_documents_may_be_edited_outside_a_run(self):
-        self.assertEqual(self.edit("../plan/docs/tasks/tasks.md").returncode, 0)
-        self.assertEqual(self.edit("../plan/docs/tasks/phase-1.md").returncode, 0)
+        self.assertEqual(self.edit("../product-plan/docs/tasks/tasks.md").returncode, 0)
+        self.assertEqual(self.edit("../product-plan/docs/tasks/phase-1.md").returncode, 0)
 
     def test_other_files_pass(self):
         self.assertEqual(self.edit("src/main.cpp").returncode, 0)
@@ -125,9 +125,9 @@ class RunGuardTest(unittest.TestCase):
 
     def test_task_documents_are_not_edited_during_a_run(self):
         self.project.start_run([task("1.1", "todo")])
-        self.assertEqual(self.edit("../plan/docs/tasks/tasks.md").returncode, 2)
-        self.assertEqual(self.edit("../plan/docs/tasks/phase-orchestrator.md").returncode, 2)
-        self.assertEqual(self.bash("sed -i 's/не начата/готова/' ../plan/docs/tasks/tasks.md").returncode, 2)
+        self.assertEqual(self.edit("../product-plan/docs/tasks/tasks.md").returncode, 2)
+        self.assertEqual(self.edit("../product-plan/docs/tasks/phase-orchestrator.md").returncode, 2)
+        self.assertEqual(self.bash("sed -i 's/не начата/готова/' ../product-plan/docs/tasks/tasks.md").returncode, 2)
 
     def test_logs_named_after_a_phase_are_written_during_a_run(self):
         self.project.start_run([task("1.1", "todo")])
@@ -172,7 +172,7 @@ class RunGuardTest(unittest.TestCase):
 
     def test_commands_that_only_name_a_file_pass(self):
         self.project.start_run([task("1.1", "todo")])
-        self.assertEqual(self.bash("grep -n 'Задача 1.1' ../plan/docs/tasks/tasks.md 2>&1 | head").returncode, 0)
+        self.assertEqual(self.bash("grep -n 'Задача 1.1' ../product-plan/docs/tasks/tasks.md 2>&1 | head").returncode, 0)
         self.assertEqual(self.bash("git commit -m 'Say why status.json and tasks.md matter'").returncode, 0)
         self.assertEqual(self.bash("python -c \"import json; print(json.load(open('status.json')))\"").returncode, 0)
 
@@ -182,12 +182,12 @@ class RunGuardTest(unittest.TestCase):
 
     def test_task_documents_may_be_read_during_a_run(self):
         self.project.start_run([task("1.1", "todo")])
-        self.assertEqual(self.bash("grep -n 'Задача 1.1' ../plan/docs/tasks/tasks.md").returncode, 0)
+        self.assertEqual(self.bash("grep -n 'Задача 1.1' ../product-plan/docs/tasks/tasks.md").returncode, 0)
 
     def test_problems_file_is_written_only_by_the_status_script_during_a_run(self):
-        self.assertEqual(self.edit("../plan/docs/tasks/problems.md").returncode, 0)
+        self.assertEqual(self.edit("../product-plan/docs/tasks/problems.md").returncode, 0)
         self.project.start_run([task("1.1", "todo")])
-        self.assertEqual(self.edit("../plan/docs/tasks/problems.md").returncode, 2)
+        self.assertEqual(self.edit("../product-plan/docs/tasks/problems.md").returncode, 2)
         self.assertEqual(self.bash("echo '- x' >> E:/tmp/status/run/docs/tasks/problems.md").returncode, 2)
         self.assertEqual(self.bash("cat E:/tmp/status/run/docs/tasks/problems.md").returncode, 0)
         self.assertEqual(self.bash("python tools/orchestrator/status.py --repo c problem 1.1 --text slow").returncode, 0)
@@ -304,8 +304,8 @@ class RunGuardTest(unittest.TestCase):
 
     def test_a_new_agent_of_a_task_passes_and_the_agents_of_the_run_stay(self):
         self.project.start_run([task("2.2", "todo")])
-        self.assertEqual(self.edit("E:/tmp/wt/run/1/.claude/agents/ocpp-expert.md").returncode, 0)
-        self.assertEqual(self.bash("sed -i 's/a/b/' .claude/agents/ocpp-expert.md").returncode, 0)
+        self.assertEqual(self.edit("E:/tmp/wt/run/1/.claude/agents/domain-expert.md").returncode, 0)
+        self.assertEqual(self.bash("sed -i 's/a/b/' .claude/agents/domain-expert.md").returncode, 0)
         self.assertEqual(self.edit("E:/tmp/wt/run/1/.claude/agents/tester.md").returncode, 2)
         self.assertEqual(self.bash("sed -i 's/a/b/' .claude/agents/reviewer.md").returncode, 2)
         self.assertEqual(self.bash("rm -r .claude/agents").returncode, 2)

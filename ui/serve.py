@@ -160,7 +160,7 @@ def suggest(folder):
 # the text, and keeps what it found, the index, in the status file. When
 # that index is there and the files did not change since, the tasks are
 # read by it. Otherwise this page finds the cards by their headings, as the
-# format of the tasks writes them ("### Задача 1.4. Название", "### EVC-67:
+# format of the tasks writes them ("### Задача 1.4. Название", "### PRJ-67:
 # Title", "### Контрольная точка К1"), and the scripts of the orchestrator
 # check them and read the rest: the phase, the dependencies, the review of
 # each phase. A plan in another form is read only by the orchestrator.

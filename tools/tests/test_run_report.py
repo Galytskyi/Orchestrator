@@ -66,7 +66,7 @@ TASKS_MD = textwrap.dedent(
 
     ## Phase 2. Second phase
 
-    *Jira EVC-99: Phase 2: Second phase*
+    *Jira PRJ-99: Phase 2: Second phase*
 
     ### Task 2.1. Three
 
@@ -81,41 +81,41 @@ TASKS_MD = textwrap.dedent(
 STATUS_FILE_DATA = {
     "version": 3,
     "tasks": {},
-    "phases": {"1": {"hash": None, "checked": False, "key": "EVC-10"},
-               "2": {"hash": None, "checked": False, "key": "EVC-20"}},
+    "phases": {"1": {"hash": None, "checked": False, "key": "PRJ-10"},
+               "2": {"hash": None, "checked": False, "key": "PRJ-20"}},
 }
 
 # The status commits: (time, subject). Some times are in "+02:00": the
 # report turns every time into the local time of the machine.
 STATUS_COMMITS = [
-    ("09:58:00Z", "EVC-11: Status - tasks of phases 1, 2 added"),
-    ("10:00:00Z", "EVC-11: Status - 1.1 claimed by orchestrator"),
-    ("12:00:00+02:00", "EVC-12: Status - 1.2 claimed by orchestrator"),
-    ("10:20:00Z", "EVC-11: Status - 1.1 handed in for the test"),
-    ("12:30:00+02:00", "EVC-12: Status - 1.2 handed in for the test"),
-    ("10:35:00Z", "EVC-11: Status - 1.1 done"),
-    ("10:35:10Z", "EVC-12: Status - 1.2 rejected by the tester"),
-    ("10:36:00Z", "EVC-12: Status - 1.2 claimed by orchestrator"),
-    ("10:46:00Z", "EVC-12: Status - 1.2 handed in for the test"),
-    ("10:50:00Z", "EVC-12: Status - 1.2 done"),
-    ("10:51:00Z", "EVC-13: Status - K1 claimed by orchestrator"),
-    ("11:01:00Z", "EVC-13: Status - K1 handed in for the test"),
-    ("11:05:00Z", "EVC-13: Status - K1 done"),
-    ("13:15:00+02:00", "EVC-21: Status - 2.1 claimed by orchestrator"),
-    ("11:25:00Z", "EVC-21: Status - 2.1 handed in for the test"),
-    ("11:30:00Z", "EVC-21: Status - 2.1 done"),
+    ("09:58:00Z", "PRJ-11: Status - tasks of phases 1, 2 added"),
+    ("10:00:00Z", "PRJ-11: Status - 1.1 claimed by orchestrator"),
+    ("12:00:00+02:00", "PRJ-12: Status - 1.2 claimed by orchestrator"),
+    ("10:20:00Z", "PRJ-11: Status - 1.1 handed in for the test"),
+    ("12:30:00+02:00", "PRJ-12: Status - 1.2 handed in for the test"),
+    ("10:35:00Z", "PRJ-11: Status - 1.1 done"),
+    ("10:35:10Z", "PRJ-12: Status - 1.2 rejected by the tester"),
+    ("10:36:00Z", "PRJ-12: Status - 1.2 claimed by orchestrator"),
+    ("10:46:00Z", "PRJ-12: Status - 1.2 handed in for the test"),
+    ("10:50:00Z", "PRJ-12: Status - 1.2 done"),
+    ("10:51:00Z", "PRJ-13: Status - K1 claimed by orchestrator"),
+    ("11:01:00Z", "PRJ-13: Status - K1 handed in for the test"),
+    ("11:05:00Z", "PRJ-13: Status - K1 done"),
+    ("13:15:00+02:00", "PRJ-21: Status - 2.1 claimed by orchestrator"),
+    ("11:25:00Z", "PRJ-21: Status - 2.1 handed in for the test"),
+    ("11:30:00Z", "PRJ-21: Status - 2.1 done"),
 ]
 
 PROBLEMS_MD = textwrap.dedent(
     f"""\
     # Problems of the run
 
-    - {DAY}T10:35:10Z - 1.2 (EVC-12) - the list is not sorted
+    - {DAY}T10:35:10Z - 1.2 (PRJ-12) - the list is not sorted
 
     ## Later (minor findings)
 
-    - {DAY}T10:35:00Z - 1.1 (EVC-11) - a long line
-    - {DAY}T11:04:00Z - K1 (EVC-13) - a name could be shorter
+    - {DAY}T10:35:00Z - 1.1 (PRJ-11) - a long line
+    - {DAY}T11:04:00Z - K1 (PRJ-13) - a name could be shorter
     """
 )
 
@@ -182,7 +182,7 @@ class RunReportTest(unittest.TestCase):
     def setUpClass(cls):
         """The status server, its clone and this repository, built with git
         once for all the tests; each test copies them."""
-        cls.template = Path(tempfile.mkdtemp(prefix="evc-run-report-template-"))
+        cls.template = Path(tempfile.mkdtemp(prefix="orch-run-report-template-"))
         cls.addClassCleanup(shutil.rmtree, cls.template, ignore_errors=True)
         builder = cls.__new__(cls)
         builder.root = cls.template
@@ -193,7 +193,7 @@ class RunReportTest(unittest.TestCase):
         git(builder.clone, "remote", "set-url", "origin", "../server.git")
 
     def setUp(self):
-        self.root = Path(tempfile.mkdtemp(prefix="evc-run-report-"))
+        self.root = Path(tempfile.mkdtemp(prefix="orch-run-report-"))
         self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
         for name in ("server.git", "server-clone", "dev"):
             shutil.copytree(self.template / name, self.root / name)
@@ -225,7 +225,7 @@ class RunReportTest(unittest.TestCase):
         (reports / "problems.md").write_text(PROBLEMS_MD, encoding="utf-8")
         (self.clone / status.STATUS_FILE).write_text(json.dumps(STATUS_FILE_DATA), encoding="utf-8")
         git(self.clone, "add", "-A")
-        git(self.clone, "commit", "-q", "-m", "EVC-10: Phase 1 - cards", when=f"{DAY}T09:00:00Z")
+        git(self.clone, "commit", "-q", "-m", "PRJ-10: Phase 1 - cards", when=f"{DAY}T09:00:00Z")
         # The empty status commits in one process of git, not one each.
         stream = []
         for number, (clock, subject) in enumerate(commits):
@@ -246,7 +246,7 @@ class RunReportTest(unittest.TestCase):
         git(self.dev, "config", "user.name", "Test")
         git(self.dev, "config", "user.email", "test@example.com")
         git(self.dev, "commit", "-q", "--allow-empty", "-m", "base", when=f"{DAY}T09:00:00Z")
-        message = "EVC-10: Phase 1 - First phase\n\nCommit 1: Merge - phase 1 into run\n\nThe phase."
+        message = "PRJ-10: Phase 1 - First phase\n\nCommit 1: Merge - phase 1 into run\n\nThe phase."
         git(self.dev, "commit", "-q", "--allow-empty", "-m", message, when=f"{DAY}T11:10:00Z")
         self.logs = self.dev / "out" / "runs" / RUN
         self.logs.mkdir(parents=True)
@@ -420,8 +420,8 @@ class RunReportTest(unittest.TestCase):
         # The check of the cards of phase 2 runs at the checkpoint of phase 1,
         # so a finding on 2.1 reaches the history before anything of phase 2
         # is taken: the report after phase 1 leaves phase 2 out.
-        till_k1 = STATUS_COMMITS[:STATUS_COMMITS.index(("11:05:00Z", "EVC-13: Status - K1 done")) + 1]
-        self.make_status_server(till_k1 + [("11:06:00Z", "EVC-21: Status - 2.1 minor finding")], "early")
+        till_k1 = STATUS_COMMITS[:STATUS_COMMITS.index(("11:05:00Z", "PRJ-13: Status - K1 done")) + 1]
+        self.make_status_server(till_k1 + [("11:06:00Z", "PRJ-21: Status - 2.1 minor finding")], "early")
         phases = self.report("--phase", "1")["phases.md"]
         self.assertIn("Phase 1", phases)
         self.assertNotIn("Phase 2", phases)
@@ -469,17 +469,17 @@ class RunReportTest(unittest.TestCase):
         files = run_report.make_report(self.arguments("--phase", "1", "--commit"), now=utc("12:00:00"))
         self.assertEqual(self.clone.resolve() / "docs" / "results" / RUN, files[0].parent)
         subject = git(self.server, "log", "-1", "--format=%s", RUN).strip()
-        self.assertEqual("EVC-10: Status - run report after phase 1", subject)
+        self.assertEqual("PRJ-10: Status - run report after phase 1", subject)
         listed = git(self.server, "ls-tree", "--name-only", f"{RUN}:docs/results/{RUN}").split()
         self.assertEqual(sorted([*run_report.REPORT_FILES, "problems.md"]), listed,
                          "the report and the problems file of the run, which lives with it")
 
     def test_the_key_of_a_phase_comes_only_from_the_status_file(self):
-        # The cards write EVC-99 under the heading of phase 2: not read; the
+        # The cards write PRJ-99 under the heading of phase 2: not read; the
         # title of that line is.
         titles = run_report.read_plan(self.clone)[2]
-        self.assertEqual(("EVC-10", "First phase"), titles["1"])
-        self.assertEqual(("EVC-20", "Second phase"), titles["2"])
+        self.assertEqual(("PRJ-10", "First phase"), titles["1"])
+        self.assertEqual(("PRJ-20", "Second phase"), titles["2"])
 
     def test_a_phase_without_a_key_in_the_status_file_has_none(self):
         # A product without a tracker: no key anywhere, none in the commit.
@@ -498,18 +498,18 @@ class RunReportTest(unittest.TestCase):
 
     def test_the_commit_of_the_run_takes_the_key_of_the_last_phase(self):
         run_report.make_report(self.arguments("--commit"), now=utc("12:00:00"))
-        self.assertEqual("EVC-20: Status - run report of the run",
+        self.assertEqual("PRJ-20: Status - run report of the run",
                          git(self.server, "log", "-1", "--format=%s", RUN).strip())
 
     def test_the_commit_goes_on_from_a_server_that_moved(self):
         other = self.root / "other"
         git(self.root, "clone", "-q", str(self.server), str(other))
         git(other, "-c", "user.name=T", "-c", "user.email=t@example.com", "commit", "-q", "--allow-empty",
-            "-m", "EVC-21: Status - 2.1 minor finding", when=f"{DAY}T11:40:00Z")
+            "-m", "PRJ-21: Status - 2.1 minor finding", when=f"{DAY}T11:40:00Z")
         git(other, "push", "-q", "origin", RUN)
         run_report.make_report(self.arguments("--phase", "1", "--commit"), now=utc("12:00:00"))
         subjects = git(self.server, "log", "-2", "--format=%s", RUN).splitlines()
-        self.assertEqual(["EVC-10: Status - run report after phase 1", "EVC-21: Status - 2.1 minor finding"],
+        self.assertEqual(["PRJ-10: Status - run report after phase 1", "PRJ-21: Status - 2.1 minor finding"],
                          subjects)
 
     def test_the_command_line(self):

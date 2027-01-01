@@ -13,9 +13,9 @@ not guess the form. You read the files and find, for each task, two
 things, and nothing else:
 
 1. its **marker**: the short code the person gave the task, written as it
-   is, such as `1.4`, `PBI 234`, `EVC-66` or `7`. In
+   is, such as `1.4`, `PBI 234`, `PRJ-66` or `7`. In
    «Задача 1.4. Механические проверки» the marker is `1.4`; in
-   «EVC-67: UTF-8 text at Windows boundaries» it is `EVC-67`; in a numbered
+   «PRJ-67: UTF-8 text at Windows boundaries» it is `PRJ-67`; in a numbered
    list «1. Сложение» it is `1`;
 2. its **lines**: the first and the last line of the text of the task,
    counted from 1 as an editor counts them. The text of a task starts at

@@ -43,7 +43,7 @@ class CheckPhaseTest(unittest.TestCase):
     """A planning folder with only the status file, and a tester log."""
 
     def setUp(self):
-        self.root = Path(tempfile.mkdtemp(prefix="evc-check-phase-"))
+        self.root = Path(tempfile.mkdtemp(prefix="orch-check-phase-"))
         self.addCleanup(shutil.rmtree, self.root)
         self.log = self.root / "tester.log"
         self.log.write_text("check | passed\nVerdict: done\n", encoding="utf-8")

@@ -48,19 +48,19 @@ TASKS_MD = textwrap.dedent(
 
     ### Task 1.1. One
 
-    *Phase 1 \u00b7 Jira EVC-1: One \u00b7 depends on: none \u00b7 next: \u041a1*
+    *Phase 1 \u00b7 Jira PRJ-1: One \u00b7 depends on: none \u00b7 next: \u041a1*
 
     ### Checkpoint \u041a1
 
-    *Phase 1 \u00b7 Jira EVC-2: Checkpoint K1 \u00b7 depends on: 1.1 \u00b7 next: 2.1*
+    *Phase 1 \u00b7 Jira PRJ-2: Checkpoint K1 \u00b7 depends on: 1.1 \u00b7 next: 2.1*
 
     ### Task 2.1. Two
 
-    *Phase 2 \u00b7 Jira EVC-3: Two \u00b7 depends on: \u041a1 \u00b7 next: \u041a2*
+    *Phase 2 \u00b7 Jira PRJ-3: Two \u00b7 depends on: \u041a1 \u00b7 next: \u041a2*
 
     ### Checkpoint \u041a2
 
-    *Phase 2 \u00b7 Jira EVC-4: Checkpoint K2 \u00b7 depends on: 2.1*
+    *Phase 2 \u00b7 Jira PRJ-4: Checkpoint K2 \u00b7 depends on: 2.1*
     """
 )
 
@@ -168,7 +168,7 @@ class RunPhasesTest(unittest.TestCase):
     development folder on the run branch, and the stand-in of the assistant."""
 
     def setUp(self):
-        self.root = Path(tempfile.mkdtemp(prefix="evc-run-phases-"))
+        self.root = Path(tempfile.mkdtemp(prefix="orch-run-phases-"))
         self.addCleanup(remove_tree, self.root)
         self.server = self.root / "server.git"
         self.temp = self.root / "temp"

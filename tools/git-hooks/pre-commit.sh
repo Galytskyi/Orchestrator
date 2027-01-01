@@ -1,12 +1,8 @@
 #!/bin/sh
 
-# Stops a commit that would put a secret of EV Charging Lab into git.
+# Stops a commit that would put a secret into git.
 #
 # What counts as a secret here:
-#   - the administrator token and other EVC_* tokens, passwords and keys;
-#   - the security token of the ENTSO-E price API;
-#   - the OCPP authorization key of a station, as "AuthorizationKey=..." or
-#     as the OCPP JSON {"key": "AuthorizationKey", "value": "..."};
 #   - a password inside a URL (ws, wss, http, https, postgres);
 #   - GitHub and Jira (Atlassian) tokens, private keys;
 #   - any password, secret, token or API key written as a quoted value;
@@ -17,19 +13,18 @@
 # whole, as it will be committed. It prints the file and the line number,
 # never the value.
 #
-# A value that is only a placeholder passes: "<token>", "${EVC_ADMIN_TOKEN}",
+# A value that is only a placeholder passes: "<token>", "${ADMIN_TOKEN}",
 # or a value with "change-me", "example", "placeholder" or "your-" in it.
 # Any other line with a fake value, such as one in a test, passes when it also
-# holds the text "evc: not a secret".
+# holds the text "not a secret".
 #
 # Install once after every clone, from the repository root:
 #
 #   cp tools/git-hooks/pre-commit.sh .git/hooks/pre-commit
 #
-# In the planning repository the hook also checks the languages of the
-# showcase page, see part 3 below.
+# The hook also checks the languages of the showcase page, see part 3 below.
 
-marker='evc: not a secret'
+marker='not a secret'
 placeholder='change-?me|example|placeholder|your[-_]'
 
 # File names are taken literally (a name may hold "*", "?" or ":"), and names
@@ -78,17 +73,13 @@ EOF
 # that they do not match their own text, so this file is checked like any
 # other.
 
-rules='EVC token, password or key|-|EVC_[A-Z_]*(TOKEN|PASSWORD|KEY)[[:space:]]*[=:][[:space:]]*["'\'']?[A-Za-z0-9_+/=-]{12,}
-ENTSO-E security token|i|(securityToken|ENTSOE_[A-Z_]*TOKEN)["'\'']?[[:space:]]*[=:][[:space:]]*["'\'']?[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
-OCPP authorization key|i|AuthorizationKey["'\'']?[[:space:]]*[,:=][[:space:]]*["'\'']?[0-9a-f]{16,}
-OCPP authorization key|i|"key"[[:space:]]*:[[:space:]]*"AuthorizationKey".*"value"[[:space:]]*:[[:space:]]*"[0-9a-f]{16,}"
-password inside a URL|i|(wss?|https?|postgres(ql)?)://[^/[:space:]:@]+:[^/[:space:]@]+@
+rules='password inside a URL|i|(wss?|https?|postgres(ql)?)://[^/[:space:]:@]+:[^/[:space:]@]+@
 GitHub token|-|(gh[oprsu]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{60,})
 Jira (Atlassian) token|-|ATATT[A-Za-z0-9_=-]{20,}
 private key|-|-----BEGIN ([A-Z]+ )?PRIVATE KEY-----
 quoted password, secret, token or API key|i|(password|passwd|secret|token|api_?key)["'\'']?[[:space:]]*[:=][[:space:]]*["'\''][^"'\''[:space:]$<{][^"'\''[:space:]]{11,}["'\'']'
 
-work="${TMPDIR:-/tmp}/evc-pre-commit.$$"
+work="${TMPDIR:-/tmp}/pre-commit.$$"
 staged_list="$work.files"
 grep_output="$work.hits"
 git diff --cached --name-only -z --diff-filter=ACMR > "$staged_list"

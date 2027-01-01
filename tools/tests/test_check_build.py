@@ -57,7 +57,7 @@ def git(folder, *arguments):
 
 class CheckCommandsTest(unittest.TestCase):
     def setUp(self):
-        self.plan = Path(tempfile.mkdtemp(prefix="evc-check-build-plan-"))
+        self.plan = Path(tempfile.mkdtemp(prefix="orch-check-build-plan-"))
         self.addCleanup(shutil.rmtree, self.plan, ignore_errors=True)
         (self.plan / check_build.TASKS_DIR).mkdir(parents=True)
 
@@ -122,14 +122,14 @@ class GitRepository(unittest.TestCase):
     def setUpClass(cls):
         """The repository and the planning folder, built with git once for
         all the tests of the class; each test copies them."""
-        cls.template = Path(tempfile.mkdtemp(prefix="evc-check-build-template-"))
+        cls.template = Path(tempfile.mkdtemp(prefix="orch-check-build-template-"))
         cls.addClassCleanup(shutil.rmtree, cls.template, ignore_errors=True)
         builder = cls.__new__(cls)
         builder.root = cls.template
         builder.build()
 
     def setUp(self):
-        self.root = Path(tempfile.mkdtemp(prefix="evc-check-build-"))
+        self.root = Path(tempfile.mkdtemp(prefix="orch-check-build-"))
         self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
         shutil.copytree(self.template, self.root, dirs_exist_ok=True)
         self.plan = self.root / "plan"
@@ -178,7 +178,7 @@ class RepositoryTest(GitRepository):
             (self.repo / "value.txt").write_text(value, encoding="utf-8")
         self.commit(f"work of {task_id}")
         git(self.repo, "switch", "-q", "phase")
-        message = f"EVC-1: Phase 1 - title\n\nTask {task_id}: title\nCommit 2: Merge - task {task_id} into phase\n"
+        message = f"PRJ-1: Phase 1 - title\n\nTask {task_id}: title\nCommit 2: Merge - task {task_id} into phase\n"
         git(self.repo, "merge", "-q", "--no-ff", "-m", message, branch)
 
     def find(self):

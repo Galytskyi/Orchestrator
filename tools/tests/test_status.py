@@ -62,19 +62,19 @@ TASKS_MD = textwrap.dedent(
 
     ### Task N.M. Template: not a card, its key has no number
 
-    *Phase N \u00b7 Jira EVC-\u2026: title \u00b7 depends on: \u2026*
+    *Phase N \u00b7 Jira PRJ-\u2026: title \u00b7 depends on: \u2026*
 
     ### Checkpoint \u041a0
 
-    *Phase 0 \u00b7 Jira EVC-9: Checkpoint K0*
+    *Phase 0 \u00b7 Jira PRJ-9: Checkpoint K0*
 
     ### Task O.1. Rules
 
-    *Phase orchestrator \u00b7 Jira EVC-56: Rules \u00b7 depends on: \u041a0 \u00b7 next: O.2*
+    *Phase orchestrator \u00b7 Jira PRJ-56: Rules \u00b7 depends on: \u041a0 \u00b7 next: O.2*
 
     ### Task O.2. Status file: \u0444\u0430\u0439\u043b
 
-    *Phase orchestrator \u00b7 Jira EVC-58: Status file \u00b7 depends on: O.1 \u00b7 next: O.3, O.4*
+    *Phase orchestrator \u00b7 Jira PRJ-58: Status file \u00b7 depends on: O.1 \u00b7 next: O.3, O.4*
 
     **\u0424\u0430\u0439\u043b\u044b.** New: `tools/orchestrator/status.py`,
     `tools/orchestrator/tests/test_status.py`. Changed: `tools/README.md`.
@@ -83,23 +83,23 @@ TASKS_MD = textwrap.dedent(
 
     ### Task O.3. Phase check
 
-    *Phase orchestrator \u00b7 Jira EVC-59: Phase check \u00b7 depends on: O.2 \u00b7 next: KO*
+    *Phase orchestrator \u00b7 Jira PRJ-59: Phase check \u00b7 depends on: O.2 \u00b7 next: KO*
 
     ### Task O.4. Developer
 
-    *Phase orchestrator \u00b7 EVC-60: Developer \u00b7 depends on: O.2 \u00b7 next: KO*
+    *Phase orchestrator \u00b7 PRJ-60: Developer \u00b7 depends on: O.2 \u00b7 next: KO*
 
     ### Checkpoint \u041aO
 
-    *Phase orchestrator \u00b7 Jira EVC-65: Checkpoint KO \u00b7 depends on: O.2\u2013O.4*
+    *Phase orchestrator \u00b7 Jira PRJ-65: Checkpoint KO \u00b7 depends on: O.2\u2013O.4*
 
     ### Task 1.2. CMake
 
-    *Phase 1 \u00b7 Jira EVC-12: CMake \u00b7 depends on: \u041a0 \u00b7 next: K1*
+    *Phase 1 \u00b7 Jira PRJ-12: CMake \u00b7 depends on: \u041a0 \u00b7 next: K1*
 
     ### Checkpoint \u041a1
 
-    *Phase 1 \u00b7 Jira EVC-19: Checkpoint K1*
+    *Phase 1 \u00b7 Jira PRJ-19: Checkpoint K1*
     """
 )
 
@@ -112,19 +112,19 @@ PRACTICE_MD = textwrap.dedent(
 
     ### Task P.1. Add
 
-    *Practice phase \u00b7 Jira EVC-19: Add \u00b7 depends on: none \u00b7 next: P.3*
+    *Practice phase \u00b7 Jira PRJ-19: Add \u00b7 depends on: none \u00b7 next: P.3*
 
     **Files.** `sample/src/add.cpp`, `sample/tests/add_test.cpp`.
 
     ### Task P.2. Subtract
 
-    *Practice phase \u00b7 Jira EVC-19: Subtract \u00b7 depends on: none \u00b7 next: P.3*
+    *Practice phase \u00b7 Jira PRJ-19: Subtract \u00b7 depends on: none \u00b7 next: P.3*
 
     **Files.** `sample/src/subtract.cpp`, `sample/tests/subtract_test.cpp`.
 
     ### Task P.3. Print
 
-    *Practice phase \u00b7 Jira EVC-19: Print \u00b7 depends on: P.1, P.2 \u00b7 next: none*
+    *Practice phase \u00b7 Jira PRJ-19: Print \u00b7 depends on: P.1, P.2 \u00b7 next: none*
 
     **Files.** `sample/src/main.cpp`.
     """
@@ -135,7 +135,7 @@ def task(task_id, status="todo", deps=(), owner=None, lease_until=None, attempts
     """One task of the status file, with every field."""
     return {
         "id": task_id,
-        "key": "EVC-" + task_id.replace(".", ""),
+        "key": "PRJ-" + task_id.replace(".", ""),
         "phase": phase,
         "deps": list(deps),
         "files": list(files),
@@ -242,7 +242,7 @@ def script_environment(problems_file=None, mode=None, switches=None):
         # The tests name the modes of the status file; the switch takes on/off.
         environment["TASKS_TEST_EACH_TASK"] = {"task": "on", "phase": "off"}.get(mode or "task", mode)
     environment["PYTHONDONTWRITEBYTECODE"] = "1"
-    environment["TASKS_PROBLEMS_FILE"] = str(problems_file or Path(tempfile.gettempdir()) / "evc-test-problems.md")
+    environment["TASKS_PROBLEMS_FILE"] = str(problems_file or Path(tempfile.gettempdir()) / "orch-test-problems.md")
     return environment
 
 
@@ -281,7 +281,7 @@ class ServerTest(unittest.TestCase):
     def setUp(self):
         global MEMORY
         self.real = getattr(getattr(self, self._testMethodName), "real_git", False)
-        self.root = Path(tempfile.mkdtemp(prefix="evc-status-"))
+        self.root = Path(tempfile.mkdtemp(prefix="orch-status-"))
         self.addCleanup(remove_tree, self.root)
         self.problems = self.root / "problems.md"
         self.server = self.root / "server.git"
@@ -424,11 +424,11 @@ ONE_PHASE_TASKS_MD = textwrap.dedent(
 
     ### Task 1.1. Add
 
-    *Phase 1 \u00b7 Jira EVC-1: Add \u00b7 depends on: none \u00b7 next: 1.2*
+    *Phase 1 \u00b7 Jira PRJ-1: Add \u00b7 depends on: none \u00b7 next: 1.2*
 
     ### Task 1.2. Print
 
-    *Phase 1 \u00b7 Jira EVC-2: Print \u00b7 depends on: 1.1 \u00b7 next: none*
+    *Phase 1 \u00b7 Jira PRJ-2: Print \u00b7 depends on: 1.1 \u00b7 next: none*
     """
 )
 
@@ -517,8 +517,8 @@ class InitTest(ServerTest):
         path = self.root / "cards.md"
         path.write_text(
             "### Task 1.2. Subtract\n\n*Phase 1 \u00b7 Jira R1-2: Subtract \u00b7 depends on: none*\n\n"
-            "### Task 1.6. Settings\n\n*Phase 1 \u00b7 EVC-14: Settings \u00b7 depends on: 1.2*\n\n"
-            "### Task 1.7. Server\n\n*Phase 1 \u00b7 EVC-15 \u00b7 depends on: 1.6*\n",
+            "### Task 1.6. Settings\n\n*Phase 1 \u00b7 PRJ-14: Settings \u00b7 depends on: 1.2*\n\n"
+            "### Task 1.7. Server\n\n*Phase 1 \u00b7 PRJ-15 \u00b7 depends on: 1.6*\n",
             encoding="utf-8",
         )
         cards = status.read_cards_of_file(path)
@@ -591,35 +591,35 @@ MOVED_TASK_MD = textwrap.dedent(
 
     ### Task 0.1. Git
 
-    *Phase 0 \u00b7 Jira EVC-2: Git \u00b7 depends on: none \u00b7 next: 0.5*
+    *Phase 0 \u00b7 Jira PRJ-2: Git \u00b7 depends on: none \u00b7 next: 0.5*
 
     ### Task 0.5. Build skill
 
-    *Phase 1 \u00b7 Jira EVC-4: Build skill \u00b7 depends on: 1.2 (done in phase 1) \u00b7 next: 1.8*
+    *Phase 1 \u00b7 Jira PRJ-4: Build skill \u00b7 depends on: 1.2 (done in phase 1) \u00b7 next: 1.8*
 
     ### Checkpoint \u041a0
 
-    *Phase 0 \u00b7 Jira EVC-9: Checkpoint K0 \u00b7 depends on: 0.1 \u00b7 next: phase 1*
+    *Phase 0 \u00b7 Jira PRJ-9: Checkpoint K0 \u00b7 depends on: 0.1 \u00b7 next: phase 1*
 
     ### Task 1.2. CMake
 
-    *Phase 1 \u00b7 Jira EVC-3: CMake \u00b7 depends on: \u041a0 \u00b7 next: 0.5, 1.8*
+    *Phase 1 \u00b7 Jira PRJ-3: CMake \u00b7 depends on: \u041a0 \u00b7 next: 0.5, 1.8*
 
     ### Task 1.8. Run skill
 
-    *Phase 1 \u00b7 Jira EVC-10: Run skill \u00b7 depends on: 1.2, 0.5 \u00b7 next: \u041a1*
+    *Phase 1 \u00b7 Jira PRJ-10: Run skill \u00b7 depends on: 1.2, 0.5 \u00b7 next: \u041a1*
 
     ### Checkpoint \u041a1
 
-    *Phase 1 \u00b7 Jira EVC-11: Checkpoint K1 \u00b7 depends on: 1.2, 1.8, 0.5 \u00b7 next: phase 2*
+    *Phase 1 \u00b7 Jira PRJ-11: Checkpoint K1 \u00b7 depends on: 1.2, 1.8, 0.5 \u00b7 next: phase 2*
 
     ### Task 2.2. Agent
 
-    *Phase 2 \u00b7 Jira EVC-27: Agent \u00b7 depends on: \u041a1 \u00b7 next: \u041a2*
+    *Phase 2 \u00b7 Jira PRJ-27: Agent \u00b7 depends on: \u041a1 \u00b7 next: \u041a2*
 
     ### Checkpoint \u041a2
 
-    *Phase 2 \u00b7 Jira EVC-34: Checkpoint K2*
+    *Phase 2 \u00b7 Jira PRJ-34: Checkpoint K2*
     """
 )
 
@@ -874,7 +874,7 @@ class ClaimTest(ServerTest):
         self.assertRegex(claimed["taken"], r"Z$")
         self.assertEqual(claimed["taken"], claimed["started"])
         subject = git(self.server, "log", "-1", "--format=%s", BRANCH).strip()
-        self.assertEqual("EVC-O2: Status - O.2 claimed by developer-1", subject)
+        self.assertEqual("PRJ-O2: Status - O.2 claimed by developer-1", subject)
 
     def test_a_second_attempt_keeps_the_start_of_the_first(self):
         first = task("O.2", deps=["O.1"], attempts=1)
@@ -1009,7 +1009,7 @@ class LeaseTest(ServerTest):
 
         problems = self.problems.read_text(encoding="utf-8")
         self.assertIn("# Problems of the run", problems)
-        self.assertIn("O.2 (EVC-O2) - tests failed; failed attempts: 2", problems)
+        self.assertIn("O.2 (PRJ-O2) - tests failed; failed attempts: 2", problems)
 
     def test_expire_releases_only_tasks_whose_lease_ran_out(self):
         self.put_on_server(
@@ -1040,7 +1040,7 @@ class LeaseTest(ServerTest):
         )
         self.assert_code(EXIT_OK, self.developer1, "expire")
         self.assertEqual("blocked", self.server_tasks()["O.5"]["status"])
-        self.assertIn(f"O.5 (EVC-O5) - {HUNG_REASON}; failed attempts: 2", self.problems.read_text(encoding="utf-8"))
+        self.assertIn(f"O.5 (PRJ-O5) - {HUNG_REASON}; failed attempts: 2", self.problems.read_text(encoding="utf-8"))
 
     def test_a_break_is_not_a_failure_resume_gives_tasks_back_before_any_expiry(self):
         self.put_on_server(
@@ -1355,7 +1355,7 @@ class TestAndDoneTest(ServerTest):
         self.assert_code(EXIT_OK, self.developer1, "block", "O.3", "--reason", "needs a decision")
         blocked = self.server_tasks()["O.3"]
         self.assertEqual(("blocked", "needs a decision"), (blocked["status"], blocked["reason"]))
-        self.assertIn("O.3 (EVC-O3) - needs a decision", self.problems.read_text(encoding="utf-8"))
+        self.assertIn("O.3 (PRJ-O3) - needs a decision", self.problems.read_text(encoding="utf-8"))
         self.assert_code(EXIT_NOT_ALLOWED, self.developer1, "block", "O.1", "--reason", "too late")
         self.assert_code(EXIT_USAGE, self.developer1, "block", "O.3")
 
@@ -1598,7 +1598,7 @@ class RejectTest(ServerTest):
         self.assert_code(EXIT_OK, self.developer1, "test", "P.1", "--owner", "developer-2")
         output, _ = self.assert_code(EXIT_OK, self.developer1, "reject", "P.1", "--reason", "trap again")
         self.assertIn("rejected P.1: blocked", output)
-        self.assertIn("P.1 (EVC-P1) - trap again; failed attempts: 2", self.problems.read_text(encoding="utf-8"))
+        self.assertIn("P.1 (PRJ-P1) - trap again; failed attempts: 2", self.problems.read_text(encoding="utf-8"))
 
     def test_with_three_attempts_per_task_the_third_reject_blocks_it(self):
         self.switches = {"TASKS_ATTEMPTS_PER_TASK": "3"}
@@ -1759,7 +1759,7 @@ class ProblemsFileTest(ServerTest):
         self.assertEqual(commits + 1, self.server_commits())
         changed = git(self.server, "show", "--name-only", "--format=", BRANCH).split()
         self.assertEqual(sorted([STATUS_FILE, PROBLEMS_FILE]), sorted(changed))
-        self.assertIn("O.3 (EVC-O3) - needs a decision", self.server_problems())
+        self.assertIn("O.3 (PRJ-O3) - needs a decision", self.server_problems())
         self.assertEqual("", git(self.developer1, "status", "--porcelain").strip())
 
     def test_a_blocked_task_goes_above_the_minor_findings(self):
@@ -1769,8 +1769,8 @@ class ProblemsFileTest(ServerTest):
         )
         self.assert_code(EXIT_OK, self.developer1, "block", "O.3", "--reason", "needs a decision")
         text = self.server_problems()
-        self.assertLess(text.index("an earlier problem"), text.index("O.3 (EVC-O3)"))
-        self.assertLess(text.index("O.3 (EVC-O3)"), text.index("## Later"))
+        self.assertLess(text.index("an earlier problem"), text.index("O.3 (PRJ-O3)"))
+        self.assertLess(text.index("O.3 (PRJ-O3)"), text.index("## Later"))
         self.assertLess(text.index("## Later"), text.index("a minor finding"))
 
     def test_problem_adds_a_line_at_the_top_or_under_later(self):
@@ -1778,10 +1778,10 @@ class ProblemsFileTest(ServerTest):
         self.assert_code(EXIT_OK, self.developer1, "problem", "O.2", "--text", "slow: 25 min of 10")
         self.assert_code(EXIT_OK, self.developer2, "problem", "O.2", "--text", "comment style", "--later")
         text = self.server_problems()
-        self.assertLess(text.index("O.2 (EVC-O2) - slow: 25 min of 10"), text.index("## Later (minor findings)"))
-        self.assertLess(text.index("## Later (minor findings)"), text.index("O.2 (EVC-O2) - comment style"))
+        self.assertLess(text.index("O.2 (PRJ-O2) - slow: 25 min of 10"), text.index("## Later (minor findings)"))
+        self.assertLess(text.index("## Later (minor findings)"), text.index("O.2 (PRJ-O2) - comment style"))
         self.assertEqual(tasks, self.server_tasks())
-        self.assertEqual("EVC-O2: Status - O.2 minor finding", git(self.server, "log", "-1", "--format=%s", BRANCH).strip())
+        self.assertEqual("PRJ-O2: Status - O.2 minor finding", git(self.server, "log", "-1", "--format=%s", BRANCH).strip())
         self.assert_code(EXIT_USAGE, self.developer1, "problem", "O.42", "--text", "no such task")
 
     def test_several_lines_of_a_problem_go_in_one_commit(self):
@@ -1790,10 +1790,10 @@ class ProblemsFileTest(ServerTest):
             EXIT_OK, self.developer1, "problem", "O.2", "--text", "first finding", "--text", "second finding", "--later"
         )
         text = self.server_problems()
-        self.assertLess(text.index("## Later (minor findings)"), text.index("O.2 (EVC-O2) - first finding"))
-        self.assertLess(text.index("O.2 (EVC-O2) - first finding"), text.index("O.2 (EVC-O2) - second finding"))
+        self.assertLess(text.index("## Later (minor findings)"), text.index("O.2 (PRJ-O2) - first finding"))
+        self.assertLess(text.index("O.2 (PRJ-O2) - first finding"), text.index("O.2 (PRJ-O2) - second finding"))
         self.assertEqual(int(commits) + 1, int(git(self.server, "rev-list", "--count", BRANCH).strip()))
-        self.assertEqual("EVC-O2: Status - O.2 2 minor findings", git(self.server, "log", "-1", "--format=%s", BRANCH).strip())
+        self.assertEqual("PRJ-O2: Status - O.2 2 minor findings", git(self.server, "log", "-1", "--format=%s", BRANCH).strip())
 
     def test_lines_without_a_file_make_its_header(self):
         status = load_status_module()
@@ -1811,7 +1811,7 @@ class ProblemsPlaceTest(unittest.TestCase):
 
     def setUp(self):
         self.status = load_status_module()
-        self.repo = Path(tempfile.mkdtemp(prefix="evc-problems-"))
+        self.repo = Path(tempfile.mkdtemp(prefix="orch-problems-"))
         self.addCleanup(remove_tree, self.repo)
         git(self.repo, "init", "--quiet", "--initial-branch=calculator")
         configure(self.repo)
@@ -1840,7 +1840,7 @@ class ProblemsPlaceTest(unittest.TestCase):
 
 # Tasks in a free form, with no headings of cards: a marker of a backlog
 # with a space, a marker that is a Jira key, and a card of the planning
-# documents without a Jira key. Lines, from 1: PBI 234 is 3-6, EVC-67 is
+# documents without a Jira key. Lines, from 1: PBI 234 is 3-6, PRJ-67 is
 # 8-11, 1.4 is 13-17.
 FREE_TASKS_MD = textwrap.dedent(
     """\
@@ -1851,21 +1851,21 @@ FREE_TASKS_MD = textwrap.dedent(
     What to do: add the checks.
     Done when: the checks run.
 
-    EVC-67: UTF-8 text at Windows boundaries
+    PRJ-67: UTF-8 text at Windows boundaries
 
     What to do: keep the letters.
     Done when: no letter breaks.
 
     ### Task 1.4. Without a key
 
-    *Phase 1 \u00b7 Sum \u00b7 depends on: PBI 234, EVC-67 \u00b7 next: none*
+    *Phase 1 \u00b7 Sum \u00b7 depends on: PBI 234, PRJ-67 \u00b7 next: none*
 
     Done when: it works.
     """
 )
 FREE_INDEX = {"tasks": [
     {"file": "tasks.md", "marker": "PBI 234", "start": 3, "end": 6},
-    {"file": "tasks.md", "marker": "EVC-67", "start": 8, "end": 11},
+    {"file": "tasks.md", "marker": "PRJ-67", "start": 8, "end": 11},
     {"file": "tasks.md", "marker": "1.4", "start": 13, "end": 17},
 ]}
 
@@ -1908,15 +1908,15 @@ class TaskHashTest(unittest.TestCase):
 
     def test_a_marker_with_other_characters_gets_a_safe_name_of_its_own(self):
         self.assertEqual("1.2", self.status.slug("1.2"))
-        self.assertEqual("EVC-66", self.status.slug("EVC-66"))
+        self.assertEqual("PRJ-66", self.status.slug("PRJ-66"))
         name = self.status.slug("PBI 234")
         self.assertRegex(name, r"^PBI-234-[0-9a-f]{6}$")
         self.assertNotEqual(name, self.status.slug("PBI-234"))
         self.assertEqual(name, self.status.slug("PBI 234"))
 
     def test_dependencies_are_found_by_the_markers_of_the_cards(self):
-        known = ["PBI 234", "PBI 23", "EVC-67", "1", "1.2"]
-        self.assertEqual(["PBI 234", "EVC-67"], self.status.parse_task_ids("PBI 234, EVC-67 (done in phase 1)", known))
+        known = ["PBI 234", "PBI 23", "PRJ-67", "1", "1.2"]
+        self.assertEqual(["PBI 234", "PRJ-67"], self.status.parse_task_ids("PBI 234, PRJ-67 (done in phase 1)", known))
         self.assertEqual(["1.2"], self.status.parse_task_ids("1.2", known))
         self.assertEqual(["1.2", "1.3"], self.status.parse_task_ids("1.2-1.3", known))
 
@@ -1958,7 +1958,7 @@ class IndexTest(ServerTest):
 
     def test_tasks_without_a_key_and_with_any_marker_are_found_and_kept_by_hash(self):
         output, _ = self.index()
-        self.assertIn("3 tasks: PBI 234, EVC-67, 1.4", output)
+        self.assertIn("3 tasks: PBI 234, PRJ-67, 1.4", output)
         self.assert_code(EXIT_OK, self.developer1, "init", "--phase", "1", "--commit")
         data = self.server_file()
         self.assertEqual(3, data["version"])
@@ -1967,8 +1967,8 @@ class IndexTest(ServerTest):
                          [key for key in data["tasks"] if key not in reviews], "and the review card of phase 1")
         self.assertEqual(1, len(reviews))
         tasks = {item["id"]: item for item in file_tasks(data)}
-        self.assertEqual((None, None, None), tuple(tasks[marker]["key"] for marker in ("PBI 234", "EVC-67", "1.4")))
-        self.assertEqual(["PBI 234", "EVC-67"], tasks["1.4"]["deps"])
+        self.assertEqual((None, None, None), tuple(tasks[marker]["key"] for marker in ("PBI 234", "PRJ-67", "1.4")))
+        self.assertEqual(["PBI 234", "PRJ-67"], tasks["1.4"]["deps"])
         output, _ = self.assert_code(EXIT_OK, self.developer1, "ready")
         self.assertIn(self.load_slug("PBI 234"), output.split())
 
@@ -1980,8 +1980,8 @@ class IndexTest(ServerTest):
         self.assert_code(EXIT_OK, self.developer1, "init", "--phase", "1", "--commit")
         self.assert_code(EXIT_OK, self.developer1, "claim", self.load_slug("PBI 234"), "--owner", "developer-1")
         self.assertEqual("Status - PBI 234 claimed by developer-1", git(self.server, "log", "-1", "--format=%s", BRANCH).strip())
-        self.assert_code(EXIT_OK, self.developer1, "claim", "EVC-67", "--owner", "developer-1")
-        self.assertEqual("Status - EVC-67 claimed by developer-1",
+        self.assert_code(EXIT_OK, self.developer1, "claim", "PRJ-67", "--owner", "developer-1")
+        self.assertEqual("Status - PRJ-67 claimed by developer-1",
                          git(self.server, "log", "-1", "--format=%s", BRANCH).strip())
         self.assert_code(EXIT_OK, self.developer1, "block", "PBI 234", "--reason", "needs a person")
         problems = self.problems.read_text(encoding="utf-8")
@@ -1990,21 +1990,21 @@ class IndexTest(ServerTest):
     def test_a_restart_without_changes_keeps_every_status(self):
         self.index()
         self.assert_code(EXIT_OK, self.developer1, "init", "--all", "--commit")
-        self.accept("EVC-67")
+        self.accept("PRJ-67")
         output, _ = self.assert_code(EXIT_OK, self.developer1, "index", "--check")
         self.assertEqual("fresh", output.strip())
         commits = self.server_commits()
         self.index()
         self.assert_code(EXIT_OK, self.developer1, "init", "--all", "--commit")
         self.assertEqual(commits, self.server_commits())
-        self.assertEqual("done", self.server_tasks()["EVC-67"]["status"])
+        self.assertEqual("done", self.server_tasks()["PRJ-67"]["status"])
 
     def test_a_changed_task_is_new_and_its_old_entry_is_stale(self):
         self.index()
         self.assert_code(EXIT_OK, self.developer1, "init", "--phase", "1", "--commit")
-        self.accept("EVC-67")
+        self.accept("PRJ-67")
         self.accept(self.load_slug("PBI 234"))
-        old_hash = next(key for key, item in self.server_file()["tasks"].items() if item["id"] == "EVC-67")
+        old_hash = next(key for key, item in self.server_file()["tasks"].items() if item["id"] == "PRJ-67")
         self.edit_tasks("no letter breaks", "no letter ever breaks")
         output, _ = self.assert_code(EXIT_OK, self.developer1, "index", "--check")
         self.assertEqual("changed", output.strip())
@@ -2012,17 +2012,17 @@ class IndexTest(ServerTest):
         self.assertEqual(EXIT_USAGE, code)
         self.assertIn("changed since they were read", errors)
         output, _ = self.index()
-        self.assertIn("stale, their text changed or is gone: EVC-67", output)
+        self.assertIn("stale, their text changed or is gone: PRJ-67", output)
         self.assert_code(EXIT_OK, self.developer1, "init", "--all", "--commit")
         data = self.server_file()
-        self.assertEqual(["EVC-67"], [item["id"] for item in file_tasks(data, "stale")])
+        self.assertEqual(["PRJ-67"], [item["id"] for item in file_tasks(data, "stale")])
         self.assertEqual("done", data["stale"][old_hash]["status"])
         tasks = self.server_tasks()
-        self.assertEqual(("done", "todo", "todo"), tuple(tasks[marker]["status"] for marker in ("PBI 234", "EVC-67", "1.4")))
+        self.assertEqual(("done", "todo", "todo"), tuple(tasks[marker]["status"] for marker in ("PBI 234", "PRJ-67", "1.4")))
         self.edit_tasks("no letter ever breaks", "no letter breaks")
         output, _ = self.index()
-        self.assertIn("back with their status: EVC-67", output)
-        self.assertEqual("done", self.server_tasks()["EVC-67"]["status"])
+        self.assertIn("back with their status: PRJ-67", output)
+        self.assertEqual("done", self.server_tasks()["PRJ-67"]["status"])
 
     def test_an_end_past_the_last_line_and_a_fenced_answer_are_read(self):
         index = {"tasks": [dict(entry) for entry in FREE_INDEX["tasks"]]}
@@ -2035,13 +2035,13 @@ class IndexTest(ServerTest):
         commits = self.server_commits()
         wrong = {"tasks": [
             {"file": "tasks.md", "marker": "PBI 234", "start": 3, "end": 9},
-            {"file": "tasks.md", "marker": "EVC-67", "start": 8, "end": 11},
+            {"file": "tasks.md", "marker": "PRJ-67", "start": 8, "end": 11},
             {"file": "tasks.md", "marker": "1.5", "start": 13, "end": 17},
             {"file": "tasks.md", "marker": "1.4", "start": 13, "end": 99},
             {"file": "other.md", "marker": "2.1", "start": 1, "end": 2},
         ]}
         _, errors = self.index(wrong, EXIT_USAGE)
-        self.assertIn("tasks PBI 234 and EVC-67 overlap", errors)
+        self.assertIn("tasks PBI 234 and PRJ-67 overlap", errors)
         self.assertIn("1.5", errors)
         self.assertIn("the marker is not written", errors)
         self.assertIn("are not lines of tasks.md", errors)
@@ -2052,7 +2052,7 @@ class IndexTest(ServerTest):
         self.assertEqual(commits, self.server_commits())
 
     def test_two_tasks_with_one_marker_are_refused(self):
-        self.edit_tasks("EVC-67: UTF-8", "PBI 234: UTF-8")
+        self.edit_tasks("PRJ-67: UTF-8", "PBI 234: UTF-8")
         twice = {"tasks": [dict(FREE_INDEX["tasks"][0]), dict(FREE_INDEX["tasks"][1], marker="PBI 234")]}
         _, errors = self.index(twice, EXIT_USAGE)
         self.assertIn("tasks PBI 234, PBI 234 have one marker", errors)

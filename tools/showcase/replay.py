@@ -26,6 +26,13 @@ The same picture in each language of site/languages/ goes to
 assets/<code>/run-replay.svg: only the words of the frame are translated
 (titles, columns, banners, the names of the phases and tasks), the moves and
 times of the run stay as they were.
+
+A tool of the showcase, run by hand; no commit depends on it. It is written
+for one run, the night run of the charging network `ev-charging-lab`. For
+another run these parts change: RUN (its date, bounds, branches and cuts),
+RUN_PHASES, and the name of the product in the header of the picture
+(`render`). The subjects of the commits are read with or without the key of
+a tracker in front (KEY).
 """
 
 import argparse
@@ -38,6 +45,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import languages
+
+# The key of an issue of a tracker that may stand first in a subject, "PRJ-12: ".
+KEY = r"(?:[A-Z][A-Z0-9]+-\d+: )?"
 
 HERE = Path(__file__).resolve().parent
 ASSETS = HERE.parent.parent / "assets"
@@ -143,7 +153,7 @@ def git(repo, *args):
 
 def move_of(subject):
     """Kind of move named in a status commit, without the name of the owner."""
-    match = re.match(r"EVC-\d+: Status - (\S+) (.+)$", subject)
+    match = re.match(KEY + r"Status - (\S+) (.+)$", subject)
     if not match:
         return None, subject
     text = re.sub(r" by .*$", "", match.group(2))
@@ -192,8 +202,8 @@ def read_merges(dev_repo):
     for line in log.splitlines():
         sha, when, subject = line.split("|", 2)
         when = local(when)
-        task = re.match(r"EVC-\d+: Phase (\d) - Task (\S+?): (.+)$", subject)
-        phase = re.match(r"EVC-\d+: Phase (\d) - (.+)$", subject)
+        task = re.match(KEY + r"Phase (\d) - Task (\S+?): (.+)$", subject)
+        phase = re.match(KEY + r"Phase (\d) - (.+)$", subject)
         if task:
             titles[task.group(2)] = task.group(3)
             task_merges.append({"commit": sha, "time": when, "phase": task.group(1),

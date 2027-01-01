@@ -95,7 +95,7 @@ class FakeJira:
     ACCOUNT_ID = "account-of-the-token"
 
     def __init__(self, statuses=("To Do", "In Progress", "Test", "Done"), flag_field=True, failing=False,
-                 projects=("EVC",), rights=True):
+                 projects=("PRJ",), rights=True):
         self.statuses = list(statuses)
         self.projects = list(projects)
         self.rights = rights
@@ -254,7 +254,7 @@ class JiraMirrorTest(base.ServerTest):
     fake one on this machine; Jira never decides and never stops the run."""
 
     EMAIL = "owner@example.invalid"
-    TOKEN = "secret-token-123"  # evc: not a secret
+    TOKEN = "secret-token-123"  # not a secret
 
     def start_jira(self, **options):
         self.jira = FakeJira(**options)
@@ -276,12 +276,12 @@ class JiraMirrorTest(base.ServerTest):
         self.start_jira()
         outputs = []
         outputs += self.assert_code(EXIT_OK, self.developer1, "claim", "O.2", "--owner", "developer-1")
-        self.assertEqual("In Progress", self.jira.status_of("EVC-O2"))
+        self.assertEqual("In Progress", self.jira.status_of("PRJ-O2"))
         outputs += self.assert_code(EXIT_OK, self.developer1, "test", "O.2", "--owner", "developer-1")
-        self.assertEqual("Test", self.jira.status_of("EVC-O2"))
+        self.assertEqual("Test", self.jira.status_of("PRJ-O2"))
         log = self.write_log("Verdict: done\n")
         outputs += self.assert_code(EXIT_OK, self.developer2, "done", "O.2", "--tester-log", log)
-        self.assertEqual("Done", self.jira.status_of("EVC-O2"))
+        self.assertEqual("Done", self.jira.status_of("PRJ-O2"))
         credentials = base64.b64encode(f"{self.EMAIL}:{self.TOKEN}".encode()).decode()
         self.assertEqual({f"Basic {credentials}"}, self.jira.authorizations)
         self.assertEqual("", "".join(outputs[1::2]))
@@ -290,20 +290,20 @@ class JiraMirrorTest(base.ServerTest):
     def test_claim_assigns_the_issue_to_the_owner_of_the_account(self):
         self.start_jira()
         self.assert_code(EXIT_OK, self.developer1, "claim", "O.2", "--owner", "developer-1")
-        self.assertEqual({"EVC-O2": FakeJira.ACCOUNT_ID}, self.jira.assignees)
+        self.assertEqual({"PRJ-O2": FakeJira.ACCOUNT_ID}, self.jira.assignees)
         self.assert_code(EXIT_OK, self.developer1, "test", "O.2", "--owner", "developer-1")
         assignments = [path for method, path, _ in self.jira.requests if path.endswith("/assignee")]
         self.assertEqual(1, len(assignments))
 
     def test_an_issue_assigned_already_is_not_assigned_again(self):
         self.start_jira()
-        self.jira.assignees["EVC-O2"] = FakeJira.ACCOUNT_ID
+        self.jira.assignees["PRJ-O2"] = FakeJira.ACCOUNT_ID
         self.assert_code(EXIT_OK, self.developer1, "claim", "O.2", "--owner", "developer-1")
         self.assertEqual([], [path for method, path, _ in self.jira.requests if path.endswith("/assignee")])
 
     def test_an_issue_already_in_the_status_is_not_moved(self):
         self.start_jira()
-        self.jira.issues["EVC-O2"] = "In Progress"
+        self.jira.issues["PRJ-O2"] = "In Progress"
         self.assert_code(EXIT_OK, self.developer1, "claim", "O.2", "--owner", "developer-1")
         self.assertEqual([], self.jira.moves())
 
@@ -312,43 +312,43 @@ class JiraMirrorTest(base.ServerTest):
         handed_in = task("O.9", "test", deps=["O.1"], owner="developer-1")
         handed_in["started"] = "2026-12-22T00:00:00Z"
         self.put_on_server(START_TASKS[:3] + [handed_in])
-        self.jira.issues.update({"EVC-O1": "Done", "EVC-O9": "Test"})
+        self.jira.issues.update({"PRJ-O1": "Done", "PRJ-O9": "Test"})
         self.assert_code(EXIT_OK, self.developer1, "reject", "O.9", "--reason", "a test fails")
-        self.assertEqual("In Progress", self.jira.status_of("EVC-O9"))
+        self.assertEqual("In Progress", self.jira.status_of("PRJ-O9"))
         self.assert_code(EXIT_OK, self.developer1, "reset", "--phase", "orchestrator", "--force")
-        self.assertEqual(("To Do", "To Do"), (self.jira.status_of("EVC-O9"), self.jira.status_of("EVC-O1")))
+        self.assertEqual(("To Do", "To Do"), (self.jira.status_of("PRJ-O9"), self.jira.status_of("PRJ-O1")))
 
     def test_block_moves_the_issue_to_blocked_and_reset_brings_it_back(self):
         self.start_jira(statuses=("To Do", "In Progress", "Test", "Done", "Blocked"))
         self.assert_code(EXIT_OK, self.developer1, "claim", "O.2", "--owner", "developer-1")
         self.assert_code(EXIT_OK, self.developer1, "block", "O.2", "--reason", "needs a decision")
-        self.assertEqual("Blocked", self.jira.status_of("EVC-O2"))
-        self.assertEqual("O.2: Blocked in the run: needs a decision", self.jira.comments["EVC-O2"][-1])
+        self.assertEqual("Blocked", self.jira.status_of("PRJ-O2"))
+        self.assertEqual("O.2: Blocked in the run: needs a decision", self.jira.comments["PRJ-O2"][-1])
         self.assertEqual({}, self.jira.flags)
         self.assert_code(EXIT_OK, self.developer1, "reset", "--phase", "orchestrator", "--force")
-        self.assertEqual("To Do", self.jira.status_of("EVC-O2"))
+        self.assertEqual("To Do", self.jira.status_of("PRJ-O2"))
         self.assertEqual({}, self.jira.flags)
 
     def test_block_without_a_blocked_status_flags_the_issue_and_reset_clears_it(self):
         self.start_jira()
         self.assert_code(EXIT_OK, self.developer1, "block", "O.3", "--reason", "needs a decision")
-        self.assertEqual([{"value": "Impediment"}], self.jira.flags["EVC-O3"])
-        self.assertEqual(["O.3: Blocked in the run: needs a decision"], self.jira.comments["EVC-O3"])
-        self.assertEqual("To Do", self.jira.status_of("EVC-O3"))
+        self.assertEqual([{"value": "Impediment"}], self.jira.flags["PRJ-O3"])
+        self.assertEqual(["O.3: Blocked in the run: needs a decision"], self.jira.comments["PRJ-O3"])
+        self.assertEqual("To Do", self.jira.status_of("PRJ-O3"))
         self.assert_code(EXIT_OK, self.developer1, "reset", "--phase", "orchestrator", "--force")
-        self.assertIsNone(self.jira.flags["EVC-O3"])
+        self.assertIsNone(self.jira.flags["PRJ-O3"])
 
     def test_without_the_flag_field_a_block_only_adds_the_comment(self):
         self.start_jira(flag_field=False)
         self.assert_code(EXIT_OK, self.developer1, "block", "O.3", "--reason", "needs a decision")
         self.assertEqual({}, self.jira.flags)
-        self.assertEqual(["O.3: Blocked in the run: needs a decision"], self.jira.comments["EVC-O3"])
+        self.assertEqual(["O.3: Blocked in the run: needs a decision"], self.jira.comments["PRJ-O3"])
 
     def test_names_of_the_statuses_come_from_the_settings(self):
         self.start_jira(statuses=("Backlog", "Doing", "Checking", "Closed", "Stuck"))
         self.switches["TASKS_JIRA_STATUSES"] = "Backlog, Doing, Checking, Closed, Stuck"
         self.assert_code(EXIT_OK, self.developer1, "claim", "O.2", "--owner", "developer-1")
-        self.assertEqual("Doing", self.jira.status_of("EVC-O2"))
+        self.assertEqual("Doing", self.jira.status_of("PRJ-O2"))
 
     def test_a_task_without_a_key_is_left_alone(self):
         self.start_jira()
@@ -369,36 +369,36 @@ class JiraMirrorTest(base.ServerTest):
         self.start_jira()
         self.put_cards_on_server(TASKS_MD.replace("**Next paragraph.**", CARD_SECTIONS + "**Next paragraph.**"))
         self.assert_code(EXIT_OK, self.developer1, "claim", "O.2", "--owner", "developer-1")
-        paragraphs = self.jira.description_paragraphs("EVC-O2")
+        paragraphs = self.jira.description_paragraphs("PRJ-O2")
         self.assertEqual(["### Task O.2. Status file: \u0444\u0430\u0439\u043b"], paragraphs[0])
         self.assertIn(["**\u0417\u0430\u0447\u0435\u043c.** The run needs one place", "for the statuses."], paragraphs)
         self.assertIn(["**\u0427\u0442\u043e \u0441\u0434\u0435\u043b\u0430\u0442\u044c.** Not in the description."],
                       paragraphs, "the whole text of the task, every section")
-        self.assertEqual({"type": "doc", "version": 1}, {k: v for k, v in self.jira.descriptions["EVC-O2"].items()
+        self.assertEqual({"type": "doc", "version": 1}, {k: v for k, v in self.jira.descriptions["PRJ-O2"].items()
                                                          if k != "content"})
         # A second claim is no first claim: the description is not looked at again.
         self.assert_code(
             EXIT_OK, self.developer1, "release", "O.2", "--owner", "developer-1", "--failed", "--reason", "x"
         )
         self.assert_code(EXIT_OK, self.developer1, "claim", "O.2", "--owner", "developer-1")
-        self.assertEqual(1, len(self.jira.description_writes("EVC-O2")))
+        self.assertEqual(1, len(self.jira.description_writes("PRJ-O2")))
 
     def test_a_description_written_in_jira_stays(self):
         self.start_jira()
         self.put_cards_on_server(TASKS_MD.replace("**Next paragraph.**", CARD_SECTIONS + "**Next paragraph.**"))
         written = {"type": "doc", "version": 1,
                    "content": [{"type": "paragraph", "content": [{"type": "text", "text": "By a person"}]}]}
-        self.jira.descriptions["EVC-O2"] = written
+        self.jira.descriptions["PRJ-O2"] = written
         self.assert_code(EXIT_OK, self.developer1, "claim", "O.2", "--owner", "developer-1")
-        self.assertEqual(written, self.jira.descriptions["EVC-O2"])
-        self.assertEqual([], self.jira.description_writes("EVC-O2"))
+        self.assertEqual(written, self.jira.descriptions["PRJ-O2"])
+        self.assertEqual([], self.jira.description_writes("PRJ-O2"))
 
     def test_a_card_without_the_sections_gets_its_whole_text_as_well(self):
         self.start_jira()
         self.assert_code(EXIT_OK, self.developer1, "claim", "O.2", "--owner", "developer-1")
         self.assertEqual(["### Task O.2. Status file: \u0444\u0430\u0439\u043b"],
-                         self.jira.description_paragraphs("EVC-O2")[0])
-        self.assertEqual("In Progress", self.jira.status_of("EVC-O2"))
+                         self.jira.description_paragraphs("PRJ-O2")[0])
+        self.assertEqual("In Progress", self.jira.status_of("PRJ-O2"))
 
     def test_each_move_adds_a_short_comment(self):
         self.start_jira()
@@ -409,11 +409,11 @@ class JiraMirrorTest(base.ServerTest):
             EXIT_OK, self.developer1, "claim", "O.2", "--owner", "developer-1", "--workspace", str(workspace)
         )
         own = []
-        for subject in ("EVC-O2: Phase Orchestrator - Task 2: Status file", "EVC-O3: another task"):
+        for subject in ("PRJ-O2: Phase Orchestrator - Task 2: Status file", "PRJ-O3: another task"):
             (workspace / "file.txt").write_text(subject, encoding="utf-8")
             git(workspace, "add", ".")
             git(workspace, "commit", "--quiet", "-m", subject, "-m", "Commit 1: Tools - a change")
-            if subject.startswith("EVC-O2:"):
+            if subject.startswith("PRJ-O2:"):
                 own.append(git(workspace, "log", "-1", "--format=%h").strip())
         self.assert_code(EXIT_OK, self.developer1, "test", "O.2", "--owner", "developer-1")
         self.assert_code(EXIT_OK, self.developer2, "reject", "O.2", "--reason", "a test fails")
@@ -423,7 +423,7 @@ class JiraMirrorTest(base.ServerTest):
         self.assert_code(EXIT_OK, self.developer1, "test", "O.2", "--owner", "developer-1")
         log = self.write_log("Verdict: done\n")
         self.assert_code(EXIT_OK, self.developer2, "done", "O.2", "--tester-log", log)
-        comments = self.jira.comments["EVC-O2"]
+        comments = self.jira.comments["PRJ-O2"]
         self.assertEqual(
             [
                 "O.2: Taken into work by developer-1, attempt 1.",
@@ -463,10 +463,10 @@ class JiraMirrorTest(base.ServerTest):
         self.start_jira(failing=True)
         output, errors = self.assert_code(EXIT_OK, self.developer1, "claim", "O.2", "--owner", "developer-1")
         self.assertEqual("in_progress", self.server_tasks()["O.2"]["status"])
-        self.assertIn("warning: O.2 (EVC-O2): Jira issue not updated", errors)
+        self.assertIn("warning: O.2 (PRJ-O2): Jira issue not updated", errors)
         self.assertIn("HTTP 503: Jira is down", errors)
         problems = self.problems.read_text(encoding="utf-8")
-        self.assertLess(problems.index("## Later"), problems.index("O.2 (EVC-O2) - Jira issue not updated"))
+        self.assertLess(problems.index("## Later"), problems.index("O.2 (PRJ-O2) - Jira issue not updated"))
         self.assert_no_token(output, errors, problems)
 
 
@@ -476,11 +476,11 @@ class JiraTicketsTest(base.PhaseReopenTest):
     later changes of the plan change or close them, never delete them."""
 
     EMAIL = "owner@example.invalid"
-    TOKEN = "secret-token-123"  # evc: not a secret
+    TOKEN = "secret-token-123"  # not a secret
     # The test of the class it builds on runs there, not here.
     test_a_phase_changed_after_its_check_is_checked_again = None
 
-    def start_jira(self, project="EVC", **options):
+    def start_jira(self, project="PRJ", **options):
         self.jira = FakeJira(**options)
         self.addCleanup(self.jira.stop)
         account = self.root / "jira-account.txt"
@@ -564,20 +564,20 @@ class JiraTicketsTest(base.PhaseReopenTest):
             jira_request=refuse,
             move_issue=lambda jira, key, target: calls.append(("move", key, target)),
             add_comment=lambda jira, key, text: calls.append(("comment", key)),
-            open_issue=lambda jira, summary, kind, lines, parent=None: calls.append(("open", parent)) or "EVC-200",
+            open_issue=lambda jira, summary, kind, lines, parent=None: calls.append(("open", parent)) or "PRJ-200",
             put_in_status=lambda jira, key, task, marker: calls.append(("status", key)),
         ))
         jira = type("Jira", (), {"statuses": {"done": "Done"}})()
-        task = {"id": "A", "hash": "new", "key": "EVC-7", "ticket_hash": "old", "phase": "1"}
-        data = {"tasks": [task], "stale": [], "phases": {"1": {"key": "EVC-1"}}}
-        action = {"do": "update-task", "task": "new", "marker": "A", "key": "EVC-7", "lines": ["A. Text"]}
+        task = {"id": "A", "hash": "new", "key": "PRJ-7", "ticket_hash": "old", "phase": "1"}
+        data = {"tasks": [task], "stale": [], "phases": {"1": {"key": "PRJ-1"}}}
+        action = {"do": "update-task", "task": "new", "marker": "A", "key": "PRJ-7", "lines": ["A. Text"]}
         remembered = []
         done, failed = mirror.carry_out(jira, data, [action], remembered.append)
         self.assertEqual([], failed)
-        self.assertEqual([("move", "EVC-7", "Done"), ("comment", "EVC-7"), ("open", "EVC-1"), ("status", "EVC-200")],
+        self.assertEqual([("move", "PRJ-7", "Done"), ("comment", "PRJ-7"), ("open", "PRJ-1"), ("status", "PRJ-200")],
                          calls)
         mirror.keep_tickets(data, done)
-        self.assertEqual(("EVC-200", "new"), (task["key"], task["ticket_hash"]))
+        self.assertEqual(("PRJ-200", "new"), (task["key"], task["ticket_hash"]))
         self.assertTrue(remembered, "what Jira did is remembered after the action")
 
     def test_issues_opened_before_a_failed_push_are_not_opened_again(self):
@@ -586,12 +586,12 @@ class JiraTicketsTest(base.PhaseReopenTest):
         self.start_jira()
         tasks = self.server_tasks()
         pending = self.developer1 / ".git" / "orchestrator-jira-done.json"
-        pending.write_text(json.dumps([[{"do": "create-task", "task": tasks["1.1"]["hash"], "marker": "1.1"}, "EVC-77"]]),
+        pending.write_text(json.dumps([[{"do": "create-task", "task": tasks["1.1"]["hash"], "marker": "1.1"}, "PRJ-77"]]),
                            encoding="utf-8")
         output, _ = self.assert_code(EXIT_OK, self.developer1, "jira")
         self.assertNotIn("open task 1.1", output)
         self.assert_code(EXIT_OK, self.developer1, "jira", "--apply")
-        self.assertEqual("EVC-77", self.server_tasks()["1.1"]["key"])
+        self.assertEqual("PRJ-77", self.server_tasks()["1.1"]["key"])
         self.assertNotIn("1.1 Add", [fields["summary"] for fields in self.jira.created.values()])
         self.assertFalse(pending.exists())
 

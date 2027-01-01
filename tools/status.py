@@ -460,7 +460,7 @@ def parse_time(text):
 
 # ---------------------------------------------------------------------------
 # Markers. A person gives each task a marker: a short code in any form,
-# such as `1.2`, `PBI 234` or `EVC-66`. Inside a run the marker is the
+# such as `1.2`, `PBI 234` or `PRJ-66`. Inside a run the marker is the
 # name of the task: in the commands, the commits and the report. Markers
 # of the form of the planning documents also tell a phase: `1.2` is phase
 # 1, task 2, `O.2` the orchestrator phase, `P.2` the practice phase, and a
@@ -530,7 +530,7 @@ def slug(marker):
     """The name of a task in the names of branches, logs and files, and in
     the fixed lines of the jobs of the agents: the marker itself when it has
     only letters, digits, dots, dashes and underscores, as `1.2` or
-    `EVC-66`; else the marker with a dash for every other character and a
+    `PRJ-66`; else the marker with a dash for every other character and a
     short hash of the marker, as `PBI-234-3f2a1c`. It depends on the marker
     alone, so that every script gives the same name."""
     if SAFE_NAME_PATTERN.fullmatch(marker) and ".." not in marker and not marker.startswith((".", "-")) \
@@ -561,7 +561,7 @@ def find_markers(text, known):
 
 def parse_task_ids(text, known=()):
     """The tasks a list of dependencies names, such as "1.2-1.8, 0.5",
-    "K0" or "PBI 234, EVC-66": the known markers, and every identifier of
+    "K0" or "PBI 234, PRJ-66": the known markers, and every identifier of
     the form of the planning documents, known or not, so that a
     dependency on a task without a card is seen. A range of tasks of one
     phase becomes every task in it. Words in brackets are only a remark,

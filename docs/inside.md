@@ -50,7 +50,7 @@ A person writes the tasks as they like: cards with headings, a numbered list, it
 not guess the form by code. At the start, the agent `task-finder` reads `tasks.md` and the phase descriptions and
 finds only two things for each task:
 
-- its **marker**: the short code a person gives it, in any form, such as `1.4`, `PBI 234` or `EVC-66`. Markers are
+- its **marker**: the short code a person gives it, in any form, such as `1.4`, `PBI 234` or `PRJ-66`. Markers are
   unique; inside a run the marker is the name of the task in commands, commits, logs and the report;
 - the **lines** where the task starts and ends.
 
@@ -242,5 +242,4 @@ The column adds up the time of all the developers of the phase.
 cache ×1.25, new input ×1, read from the cache ×0.05 (≈ 330 M tokens before the conversion).
 <!-- run-agents:end -->
 
-The full reports of the run are in the development repository of the product, in [`docs/results/night/`](../../ev-charging-lab/docs/results/night/): `phases.md`,
-`agents.md` and `tokens.md`.
+The full reports of the run, `phases.md`, `agents.md` and `tokens.md`, are kept in the repository of the product.

@@ -35,7 +35,7 @@ def remove_tree(path):
 
 class SetupRunTest(unittest.TestCase):
     def setUp(self):
-        self.root = Path(tempfile.mkdtemp(prefix="evc-setup-"))
+        self.root = Path(tempfile.mkdtemp(prefix="orch-setup-"))
         self.addCleanup(remove_tree, self.root)
         self.home = self.root / "home"
         self.home.mkdir()

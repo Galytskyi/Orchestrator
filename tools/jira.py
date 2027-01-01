@@ -73,7 +73,7 @@ JIRA_URL_VARIABLE = "TASKS_JIRA_URL"
 JIRA_AUTH_FILE_VARIABLE = "TASKS_JIRA_AUTH_FILE"
 JIRA_STATUSES_VARIABLE = "TASKS_JIRA_STATUSES"
 # The key of the Jira project the orchestrator opens issues in, such as
-# "EVC", for the tasks and phases that have no issue yet (command `jira`).
+# "PRJ", for the tasks and phases that have no issue yet (command `jira`).
 JIRA_PROJECT_VARIABLE = "TASKS_JIRA_KEY"
 # The types of the issues it opens: a phase is an epic, a task a task of it.
 JIRA_TASK_TYPE = "Task"
