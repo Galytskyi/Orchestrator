@@ -39,6 +39,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import run_report  # noqa: E402
+import status  # noqa: E402
 
 RUN = "run"
 DAY = "2026-12-25"
@@ -49,29 +50,40 @@ TASKS_MD = textwrap.dedent(
 
     ## Phase 1. First phase
 
-    *Jira EVC-10: Phase 1: First phase*
+    *Phase 1: First phase*
 
     ### Task 1.1. One
 
-    *Phase 1 \u00b7 Jira EVC-11: One \u00b7 depends on: none*
+    *Phase 1 \u00b7 One \u00b7 depends on: none*
 
     ### Task 1.2. Two
 
-    *Phase 1 \u00b7 Jira EVC-12: Two \u00b7 depends on: none*
+    *Phase 1 \u00b7 Two \u00b7 depends on: none*
 
     ### Checkpoint K1
 
-    *Phase 1 \u00b7 Jira EVC-13: Checkpoint K1 \u00b7 depends on: 1.1, 1.2*
+    *Phase 1 \u00b7 Checkpoint K1 \u00b7 depends on: 1.1, 1.2*
 
     ## Phase 2. Second phase
 
-    *Jira EVC-20: Phase 2: Second phase*
+    *Jira EVC-99: Phase 2: Second phase*
 
     ### Task 2.1. Three
 
-    *Phase 2 \u00b7 Jira EVC-21: Three \u00b7 depends on: K1*
+    *Phase 2 \u00b7 Three \u00b7 depends on: K1*
     """
 )
+
+# The status file of the clone. The key of the issue of a phase lives only
+# here, where the orchestrator wrote it when it opened the issue in the
+# tracker; the other key that an older file wrote under the heading of
+# phase 2 in the cards is not read.
+STATUS_FILE_DATA = {
+    "version": 3,
+    "tasks": {},
+    "phases": {"1": {"hash": None, "checked": False, "key": "EVC-10"},
+               "2": {"hash": None, "checked": False, "key": "EVC-20"}},
+}
 
 # The status commits: (time, subject). Some times are in "+02:00": the
 # report turns every time into the local time of the machine.
@@ -211,6 +223,7 @@ class RunReportTest(unittest.TestCase):
         reports = self.clone / "docs" / "results" / RUN
         reports.mkdir(parents=True)
         (reports / "problems.md").write_text(PROBLEMS_MD, encoding="utf-8")
+        (self.clone / status.STATUS_FILE).write_text(json.dumps(STATUS_FILE_DATA), encoding="utf-8")
         git(self.clone, "add", "-A")
         git(self.clone, "commit", "-q", "-m", "EVC-10: Phase 1 - cards", when=f"{DAY}T09:00:00Z")
         # The empty status commits in one process of git, not one each.
@@ -460,6 +473,20 @@ class RunReportTest(unittest.TestCase):
         listed = git(self.server, "ls-tree", "--name-only", f"{RUN}:docs/results/{RUN}").split()
         self.assertEqual(sorted([*run_report.REPORT_FILES, "problems.md"]), listed,
                          "the report and the problems file of the run, which lives with it")
+
+    def test_the_key_of_a_phase_comes_only_from_the_status_file(self):
+        # The cards write EVC-99 under the heading of phase 2: not read; the
+        # title of that line is.
+        titles = run_report.read_plan(self.clone)[2]
+        self.assertEqual(("EVC-10", "First phase"), titles["1"])
+        self.assertEqual(("EVC-20", "Second phase"), titles["2"])
+
+    def test_a_phase_without_a_key_in_the_status_file_has_none(self):
+        # A product without a tracker: no key anywhere, none in the commit.
+        data = json.loads(json.dumps(STATUS_FILE_DATA))
+        data["phases"]["2"]["key"] = None
+        (self.clone / status.STATUS_FILE).write_text(json.dumps(data), encoding="utf-8")
+        self.assertEqual(("", "Second phase"), run_report.read_plan(self.clone)[2]["2"])
 
     def test_the_commit_is_dated_in_utc_in_any_time_zone(self):
         # The status script dates its commits so; the report goes into the

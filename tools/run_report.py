@@ -22,7 +22,9 @@ It only reads, and changes nothing but these files:
 - the problems file of the run, `docs/results/<run>/problems.md` of the clone;
 - the cards, through `read_cards` of the status script: the phase of each
   task and the order of the phases; the line under the heading of a phase,
-  `*Jira <key>: Phase <N>: <title>*`, gives its title and its key;
+  `*Phase <N>: <title>*`, gives its title;
+- the status file of the clone: the key of the issue of each phase, when
+  the product mirrors its tasks to a tracker;
 - the events of the run, `out/runs/<run>/events.jsonl`: the hooks write
   the start and the end of every agent with the task of its job, and the
   build check writes the start and the end of each check;
@@ -51,7 +53,7 @@ repository of the product, without the bytecode cache:
 
 With `--commit` the three files go into one commit of the clone,
 "<key>: Status - run report after phase <N>" (or "... of the run" without
-`--phase`; without "<key>: " when the phase has no Jira key), pushed to the status server; a refused push is tried again on
+`--phase`; without "<key>: " when the phase has no key of a tracker), pushed to the status server; a refused push is tried again on
 the fresh history, as the status script does.
 
 Exit codes: 0 the report is written, 1 it failed, 2 a wrong call.
@@ -144,10 +146,11 @@ TIME_HEADER = (
 TOKEN_HEADER = "Tokens, ≈ | Total | Written by the model | New input | Written to the cache | Read from the cache"
 
 # The status commits, "<key>: Status - <id> <what happened>", the key only
-# for a task with a Jira key; a line of the problems file, "- <time> - <id>
+# for a task with a key of a tracker; a line of the problems file, "- <time> - <id>
 # (<key>) - <text>", the key in brackets likewise; the merge of a phase on
 # the run branch, "Commit 1: Merge - phase <N> into <run>" in its body; the
-# line under the heading of a phase; the time of the tests in a merge log.
+# line under the heading of a phase, whose text before "Phase" (a key an
+# older file wrote there) is not read; the time of the tests in a merge log.
 STATUS_EVENT = re.compile(r"^(?:[A-Z][A-Z0-9]+-\d+(?:, [A-Z][A-Z0-9]+-\d+)*: )?Status - (?P<rest>.+)$")
 STATUS_REST = re.compile(r"^(?P<id>\S+) (?P<what>.+)$")
 PROBLEM_LINE = re.compile(
@@ -155,7 +158,7 @@ PROBLEM_LINE = re.compile(
 )
 PHASE_MERGE = re.compile(r"^Commit \d+: Merge - phase (?P<phase>\S+) into ", re.M)
 PHASE_LINE = re.compile(
-    r"^\*(?:Jira (?P<key>[A-Z][A-Z0-9]+-\d+): )?Phase (?P<phase>[^:*]+): (?P<title>[^*]+)\*\s*$"
+    r"^\*(?:[^*:]+: )?Phase (?P<phase>[^:*]+): (?P<title>[^*]+)\*\s*$"
 )
 TEST_TIME = re.compile(r"Total Test time \(real\) =\s*([0-9.]+) sec")
 # The log of the check after the merge of a task: `<id>-<take>-merge.log`.
@@ -610,8 +613,13 @@ def phase_name(text):
 
 
 def read_plan(clone):
-    """What the cards say: the phase of every task, the order of the phases,
-    and the title and the key of each phase ({phase: (key, title)})."""
+    """What the plan says: the phase of every task and the order of the
+    phases from the cards, and the title and the key of each phase
+    ({phase: (key, title)}). The title comes from the line under the heading
+    of the phase; the key, only when the product mirrors its tasks to a
+    tracker, from the status file: the orchestrator opened that issue and
+    wrote its key there. The cards name a task by its marker only, so no
+    key is read from them."""
     tasks_file = Path(clone) / status.in_tasks_folder(clone, status.TASKS_FILE)
     if not tasks_file.is_file():
         return {}, [], {}
@@ -621,21 +629,17 @@ def read_plan(clone):
     for card in cards:
         if phase_of_card[card["id"]] not in order:
             order.append(phase_of_card[card["id"]])
+    phase_keys = {phase: record.get("key") or ""
+                  for phase, record in status.phase_records(status.load(Path(clone))).items()}
     titles = {}
     for path in status.card_files(tasks_file):
         for line in path.read_text(encoding="utf-8").splitlines():
             match = PHASE_LINE.match(line)
             if match:
-                titles.setdefault(phase_name(match["phase"]), (match["key"] or "", match["title"].strip()))
-    keys = {}
-    for card in cards:
-        if card.get("key"):
-            keys.setdefault(phase_of_card[card["id"]], card["key"])
+                phase = phase_name(match["phase"])
+                titles.setdefault(phase, (phase_keys.get(phase, ""), match["title"].strip()))
     for phase in order:
-        titles.setdefault(phase, (keys.get(phase) or "", ""))
-    for phase, (key, title) in list(titles.items()):
-        if not key and keys.get(phase):
-            titles[phase] = (keys[phase], title)
+        titles.setdefault(phase, (phase_keys.get(phase, ""), ""))
     return phase_of_card, order, titles
 
 
