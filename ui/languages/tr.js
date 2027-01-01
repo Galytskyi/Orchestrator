@@ -39,7 +39,7 @@ i18nAdd("tr", "Türkçe", {
   "3. Build and tests": "3. Derleme ve testler",
   "Build here": "Burada derle",
   "the tester agent builds the code and runs the tests on this machine": "test ajanı kodu bu makinede derler ve testleri çalıştırır",
-  "4. Jira": "4. Jira",
+  "4. Tracker": "4. İş takip aracı",
   "Use Jira": "Jira kullan",
   "show every status change of a task in a Jira project as well": "bir görevin her durum değişikliğini bir Jira projesinde de göster",
   "Jira address": "Jira adresi",

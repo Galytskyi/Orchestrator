@@ -39,7 +39,7 @@ i18nAdd("pl", "Polski", {
   "3. Build and tests": "3. Budowanie i testy",
   "Build here": "Buduj tutaj",
   "the tester agent builds the code and runs the tests on this machine": "agent tester buduje kod i uruchamia testy na tej maszynie",
-  "4. Jira": "4. Jira",
+  "4. Tracker": "4. Tracker zadań",
   "Use Jira": "Używaj Jiry",
   "show every status change of a task in a Jira project as well": "pokazuj każdą zmianę statusu zadania także w projekcie Jira",
   "Jira address": "Adres Jiry",
