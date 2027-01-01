@@ -158,8 +158,8 @@ tests passed
 build, tests, acceptance
 run reports
 time, tokens, agents
-Jira statuses
-a mirror of status.json
+Tracker (optional)
+a copy of the statuses
 AGENTS AND TOOLS
 writes the code of one task
 checks a task, marks it done

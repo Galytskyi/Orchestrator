@@ -245,7 +245,7 @@ def how_it_works():
     outputs = [("merge", T("merged branch"), T("phase by phase into the run")),
                ("check", T("tests passed"), T("build, tests, acceptance")),
                ("chart", T("run reports"), T("time, tokens, agents")),
-               ("ticket", T("Jira statuses"), T("a mirror of status.json"))]
+               ("ticket", T("Tracker (optional)"), T("a copy of the statuses"))]
 
     # glow and curves first, boxes on top
     c.add(f'<circle cx="{cx}" cy="{cy}" r="200" fill="url(#glow)"/>')
