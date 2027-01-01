@@ -23,5 +23,6 @@
 - No expected time or estimates anywhere: cards, tasks.md format, agents, docs.
 
 ## Tracker
-- The tracker (Jira) is only a mirror of a run. Numbers come from the orchestrator.
-  Do not bring it up unless the owner does.
+- A tracker (Jira now, ADO or another later) is an option of a product, one
+  switch per tracker; it only mirrors a run, and a run works fully without it.
+- A task is known by its marker (docs/tasks-format.md), never by a key of a tracker.

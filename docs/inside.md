@@ -55,8 +55,9 @@ finds only two things for each task:
 - the **lines** where the task starts and ends.
 
 If it cannot find them, or two tasks have one marker, the run does not start. Everything else stays text: the developer
-and the tester read the task as written. A Jira key is only text of the task as well: with `TASKS_USE_JIRA=on` a task with a
-key is repeated in Jira, a task without one is not, and nothing else depends on it.
+and the tester read the task as written. A key of a tracker written in the task is only text as well and is never read:
+when the product mirrors its tasks to a tracker (now Jira, `TASKS_USE_JIRA=on`), the orchestrator opens the issues itself
+and keeps their keys in the status file. Without a tracker no task has a key, and nothing else depends on it.
 
 `status.py index` takes the result of the agent and checks it once more without reading the meaning: the lines exist,
 tasks do not overlap, markers differ. Then it computes the **hash** of each task: SHA-256 of its lines in one form,
@@ -64,7 +65,7 @@ the same on Windows and Linux: UTF-8 without a byte order mark, line ends `LF`, 
 lines at the edges of the task. The status file keeps two maps:
 
 - **hash → task**: the tasks of the status file, each under the hash of its text, with its marker, status, attempts and
-  the Jira key when there is one;
+  its key in the tracker when there is one;
 - **marker → hash**: built when the file is read; people and dependencies name a task by its marker, the code finds it
   through this map.
 

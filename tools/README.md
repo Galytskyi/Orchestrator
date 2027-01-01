@@ -88,8 +88,8 @@ under the hash of the text of the task: at the start of a run the agent
 `task-finder` finds the marker and the lines of each task in `tasks.md`,
 and `status.py index` checks them and keeps them with the hashes; a task
 whose text did not change keeps its status after a restart, a changed one
-is a new task, and the old entry stays as stale. The Jira key of a task
-is optional. The commands that change it work on their own clone of that
+is a new task, and the old entry stays as stale. A key of a tracker is
+never read from `tasks.md`. The commands that change it work on their own clone of that
 repository:
 
 ```sh
@@ -206,6 +206,14 @@ as a plain list of tasks: no review after each phase, one review card
 it the cards decide: `on` when they hold at least one phase. `branch <id>` prints the branch the
 work of a task is merged into, for example `main-phase-1` or `main`.
 
+A tracker is optional: it only mirrors the run, and the run works fully
+without it. One switch turns on each tracker; now there is only Jira, whose
+code lives in `jira.py`, loaded only when its switch is on. With every
+tracker off, no task has a key and no tracker is named anywhere: not in the
+commits, not in `problems.md`, not in the report. With a tracker on, the
+keys of its issues live only in the status file, and a commit of a run
+starts with the key of its task.
+
 The switch `TASKS_USE_JIRA` turns on the Jira mirror. The status file stays the
 one source of truth; Jira only repeats it. With `TASKS_USE_JIRA=on`, after each
 pushed change the script moves the issue of every moved task, the one that
@@ -229,7 +237,7 @@ output and a minor finding to the problems file. The tests,
 `tools/tests/test_jira.py`, use a fake Jira on this machine.
 
 Every comment starts with the marker of its task. With `TASKS_JIRA_KEY`, the
-key of a project such as `EVC`, the command `jira` shows what Jira lacks to
+key of a project such as `PRJ`, the command `jira` shows what Jira lacks to
 repeat the plan and changes nothing: the issues to open for the tasks and
 phases that have none, in which status, and the issues to change or close.
 It first checks the access: the account, the project and the rights to

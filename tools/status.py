@@ -158,12 +158,14 @@ Commands:
                                       branch of its phase ("main-phase-1")
     reset --phase P [--force]         start a phase again; a phase other
                                       than "practice" needs --force
-    jira [--apply]                    show what Jira lacks to repeat the
-                                      plan, changing nothing; --apply opens,
-                                      changes and closes the issues and
-                                      keeps their keys (see the section on
-                                      the issues opened by the orchestrator)
-    key ID                            the Jira key of a task, or an empty line
+    jira [--apply]                    show what the tracker (Jira) lacks to
+                                      repeat the plan, changing nothing;
+                                      --apply opens, changes and closes the
+                                      issues and keeps their keys (see the
+                                      section on the issues opened by the
+                                      orchestrator)
+    key ID                            the key of a task in the tracker, or an
+                                      empty line
 
 `init`, `index`, `ready`, `phases`, `times`, `shared`, `card` and `branch` only read the planning
 repository, or write the file without a commit; by default they use the
@@ -176,7 +178,8 @@ TASKS_PROBLEMS_FILE; by default it is `<results>/<run>/problems.md` of the
 clone (`docs/results/<branch>/problems.md`, with the reports of the run),
 and for a command that only reads, of that planning folder.
 
-The Jira mirror, a side copy of the statuses, lives in `jira.py` next to
+A tracker is optional: it only mirrors the statuses, and without it the
+script does all the same. The mirror in Jira lives in `jira.py` next to
 this script and is loaded only with TASKS_USE_JIRA=on; see there.
 TASKS_USE_GITHUB and ly "off" in this version.
 
@@ -674,14 +677,14 @@ def phase_hash(folder, phase, task_hashes):
 #
 #     ### <Task> O.2. <Title>
 #
-#     *<Phase> · Jira EVC-58: <title> · <depends on>: O.1 · <next>: O.3*
+#     *<Phase> · <title> · <depends on>: O.1 · <next>: O.3*
 #
 # Inside a card the same lines are read in both cases. The line in
 # italics, when the card has one, names the phase in its first field
 # ("Phase 1" or "Фаза 1"), the title in its second field, and the
 # dependencies in its third field. The fields are separated by a middle dot.
-# A key of an issue that the line may hold is not read: only the
-# orchestrator opens issues, and their keys live in the status file. A card without a phase takes the
+# A key of a tracker that the line of an older file may hold is not read:
+# only the orchestrator opens issues, and their keys live in the status file. A card without a phase takes the
 # phase of its marker, else the one of its file (`phase-2.md`); else it
 # stays without a phase (NO_PHASE).
 #
@@ -1333,8 +1336,8 @@ def find_task(data, task_id):
 # checkpoint of the phase goes back to `todo`, so that the whole phase is
 # checked once more, against what it says now; the tasks that did not
 # change keep their status. A phase without a checkpoint has no check of
-# its own to repeat: only its changed tasks run again. `key` is the Jira
-# issue of the phase, when Jira is on.
+# its own to repeat: only its changed tasks run again. `key` is the key of
+# the issue of the phase in the tracker, when a tracker is on.
 
 PHASES_KEY = "phases"
 PHASE_CHANGED_REASON = "the phase changed after it was checked: it is checked again"
@@ -1437,15 +1440,16 @@ def print_opened(opened):
 
 
 def key_prefix(*tasks):
-    """The start of the subject of a status commit: the Jira keys of the
-    tasks that have one, as `EVC-12: `; empty when none has a key."""
+    """The start of the subject of a status commit: the keys in the tracker
+    of the tasks that have one, as `PRJ-12: `; empty when none has a key,
+    as always without a tracker."""
     keys = list(dict.fromkeys(task["key"] for task in tasks if task.get("key")))
     return f"{', '.join(keys)}: " if keys else ""
 
 
 def task_label(task):
-    """A task as a line of the problems file names it: the marker, and the
-    Jira key in brackets when there is one."""
+    """A task as a line of the problems file names it: the marker, and its
+    key in the tracker in brackets when there is one."""
     return f"{task['id']} ({task['key']})" if task.get("key") else task["id"]
 
 
@@ -2238,10 +2242,11 @@ def sync_tasks(data, cards):
     their text, and return the tasks that became stale and those that came
     back: (gone, back).
 
-    A task whose hash a card has stays with its status; its marker, Jira
-    key, phase, dependencies and files are taken from the card again. A
-    task whose hash no card has, as the text of its task changed or the task
-    was removed, moves to the stale tasks of the file: it is not deleted. A
+    A task whose hash a card has stays with its status; its marker, phase,
+    dependencies and files are taken from the card again, its key in the
+    tracker stays. A task whose hash no card has, as the text of its task
+    changed or the task was removed, moves to the stale tasks of the file:
+    it is not deleted. A
     stale task whose text is there again, as after an edit was undone,
     comes back with its status. A task of a file of version 2 has no hash
     yet: it gets the one of the card with its marker."""
@@ -2492,9 +2497,9 @@ def command_card(repo, arguments):
 
 
 def command_key(repo, arguments):
-    """Print the Jira key of a task: the one of the issue the orchestrator
-    opened for it; with --phase, the key of the issue
-    of that phase; an empty line when there is none."""
+    """Print the key of a task in the tracker: the one of the issue the
+    orchestrator opened for it; with --phase, the key of the issue of that
+    phase; an empty line when there is none, as always without a tracker."""
     data = load(repo)
     if arguments.phase is not None:
         print((phase_records(data).get(arguments.phase) or {}).get("key") or "")
@@ -3291,12 +3296,12 @@ def parse_arguments(argv):
     branch.add_argument("id")
     branch.set_defaults(handler=command_branch, changes=False)
 
-    jira_command = commands.add_parser("jira", help="show what Jira lacks to repeat the plan; --apply does it")
+    jira_command = commands.add_parser("jira", help="show what the tracker (Jira) lacks to repeat the plan; --apply does it")
     jira_command.add_argument("--apply", dest="commit", action="store_true",
                               help="open, change and close the issues, and keep their keys through the server")
     jira_command.set_defaults(handler=command_jira, changes=False)
 
-    key_command = commands.add_parser("key", help="the Jira key of a task or of a phase, empty when it has none")
+    key_command = commands.add_parser("key", help="the key of a task or of a phase in the tracker, empty when it has none")
     key_command.add_argument("id", nargs="?")
     key_command.add_argument("--phase", help="the marker of a phase: print the key of its issue")
     key_command.set_defaults(handler=command_key, changes=False)
@@ -3325,7 +3330,7 @@ def repository(arguments):
 
 def check_connection_switches(environment=None):
     """Check the switches before the script reads or changes anything and
-    return the settings of the Jira mirror, None when it is off. TASKS_USE_GITHUB
+    return the settings of the mirror in the tracker (Jira), None when it is off. TASKS_USE_GITHUB
     and TASKS_USE_ADO work only "off", or without the variable, in this version;
     TASKS_RUN_BY_PHASES and TASKS_TEST_EACH_TASK are "on", "off" or not set;
     TASKS_USE_JIRA "on" needs its address and its account file."""

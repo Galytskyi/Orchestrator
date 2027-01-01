@@ -101,6 +101,10 @@ In `.claude/settings.local.json` of the project, section `env` (not in git):
 `TASKS_USE_GITHUB`, `TASKS_BUILD_GITHUB` and `TASKS_USE_ADO` exist, but only `off` works now; the other values of the build switches come
 with GitHub.
 
+A tracker is optional. When it is on (now only Jira, `TASKS_USE_JIRA`), the statuses of the tasks are copied there and
+the commits of the run start with the keys of its issues; the tasks in `tasks.md` still need only their markers. When it
+is off, the run works just the same and no tracker is named anywhere: not in commits, not in the reports.
+
 </details>
 
 <details>
