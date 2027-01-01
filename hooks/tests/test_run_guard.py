@@ -599,6 +599,7 @@ class PhaseSessionStopTest(unittest.TestCase):
         self.assertEqual("block", decision["decision"])
         self.assertIn("in progress or in the test: 1.1, 1.2", decision["reason"])
         self.assertIn("do not end your turn", decision["reason"])
+        self.assertIn("wait with tools/wait_agent.py and renew", decision["reason"])
 
     def test_a_phase_handed_in_in_phase_mode_holds_its_session_for_its_check(self):
         self.project.start_run([])
@@ -606,7 +607,7 @@ class PhaseSessionStopTest(unittest.TestCase):
                                    of_phase("2.1", "test", "2")], mode="phase")
         decision = self.stop("1")
         self.assertIn("all the tasks of phase 1 are handed in: start the check of phase 1", decision["reason"])
-        self.assertNotIn("sleep 270", decision["reason"])
+        self.assertNotIn("wait_agent.py", decision["reason"])
         self.assertNotIn("phase 2", decision["reason"].split("Go on")[0])
 
     def test_a_finished_phase_with_its_branch_not_merged_holds_the_session(self):

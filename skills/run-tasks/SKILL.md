@@ -83,6 +83,7 @@ run, every phase, as below.
 | `<mode>` | when the tester checks: `task` — every task as soon as it is handed in; `phase` — all the tasks of a phase before its checkpoint. The environment variable `TASKS_TEST_EACH_TASK` of `.claude/settings.local.json`: `on` asks for `task`, `off` for `phase`; without it, `phase` when the tasks run by phases, `task` otherwise. The first `claim` of a phase writes its mode to the status file (`modes`), and the script refuses another mode in the middle of the phase. With `TASKS_RUN_BY_PHASES=off` only `task`: the script takes `off` as `on` |
 | `<target>` | the branch that the work of a task is merged into: `<status> branch <id>` names it. `<run>` itself, or the branch of the phase `<run>-phase-<N>` when phase branches are on (`TASKS_RUN_BY_PHASES`: by default on when the cards hold at least one phase) |
 | `<target folder>` | where merges into `<target>` are made: this folder for `<run>`; for a branch of a phase the working folder that has it checked out (`git worktree list`): the merge folder `<temp>/wt/<run>/merge`, one for all the phases of the run, so that it keeps its build and the first merge of a phase builds only what changed; a folder of its own, `<temp>/wt/<run>/phase-<N>`, only when the merge folder still holds a phase that is not closed |
+| `<wait>` | `python <orchestrator>/tools/wait_agent.py`: the wait for the agents that are out (see the rules, "Waiting for an agent"); it takes their agent ids and, with `--file`, a report or a verdict they write at the end, looks every 10 seconds and returns at once with `ended <agent id>` or `file <path>`, or after 4 minutes 30 seconds with `working ...` |
 | `<check>` | `python <orchestrator>/tools/check_build.py --plan <clone>`: builds and tests a folder with the check commands of a phase (`run`), and finds the task whose merge broke them (`find`) |
 | `<search folder>` | `<temp>/wt/<run>/search`: the working folder of `<check> find`; it keeps its build between searches |
 | `<checked>` | `<logs>checked-trees.txt`, an absolute path: the trees of files that passed the check commands, one line each; `<check> run --checked` reads it and adds to it, nobody edits it |
@@ -264,9 +265,10 @@ run, every phase, as below.
    When a developer starts, its answer of the launch names its agent id;
    note it and find its journal once:
    `ls ~/.claude/projects/*/*/subagents/agent-<agent id>.jsonl 2>/dev/null || true`
-   (nothing found: watch without `--journal`). Then at every wake while
-   the developer is out, and at least every 4 minutes 30 seconds (a wait call
-   such as `sleep 270`, which also keeps the cache of the conversation):
+   (nothing found: watch without `--journal`). Wait with
+   `<wait> <agent ids of all the agents out now> --file <logs><id>-<take>-developer.md`,
+   never with `sleep` (see the rules, "Waiting for an agent"). Then at every
+   wake while the developer is out, so at least every 4 minutes 30 seconds:
    `<status> renew <id> --owner orchestrator --journal <journal>`. The
    script looks at the signs of movement — the files and the commits of
    the slot, the new steps of the journal — and its limits are at the top
@@ -788,15 +790,28 @@ git commit -F <temp>/msg/<run>-phase-<N>.txt
 - A long command of yours (`<check> run` or `<check> find` on a large
   build) goes the way the agents run theirs: in the background, its output
   to a log and its exit code to a file with a name new for this command
-  (`<id>-<take>-<what>`), removed before the start, then a check every 30 seconds in
-  calls of at most 4 minutes 30 seconds, repeated until the file is there:
-  the cache of the conversation lives 5 minutes, and a call that ends
-  before it runs out reads the context from the cache instead of writing it
-  again. Never end your
+  (`<id>-<take>-<what>`), removed before the start, then
+  `<wait> <agent ids of the agents out now> --file <that exit file>`,
+  repeated until the file is there. Never end your
   turn while a command of yours or an agent is still working: the session
   ends with it, and so does everything it started. A session without a
   window (`claude -p`) waits for its agents after its last turn only up
   to a limit, then stops them and drops their work.
+- Waiting for an agent. Every wait while an agent is out (a developer, a
+  tester, the reviewer, the card-checker, Explore) is one call of `<wait>`
+  with the agent ids of all the agents out now, as their answers of the
+  launch name them, and the file one of them writes at its end when there
+  is one (the report of a developer; for a tester its verdict file
+  `<log without .md>.verdict.json`, which the hook writes when it stops,
+  never its log, which is there before the end), never `sleep`:
+  the notice that an agent finished reaches you only after your current
+  call ends, so one long `sleep` wastes the rest of it, minutes after an
+  agent that ended early. `<wait>` returns at once when one of them ends,
+  or after 4 minutes 30 seconds: the cache of the conversation lives 5
+  minutes, and a call that ends before it runs out reads the context from
+  the cache instead of writing it again. After it, renew the developers
+  that are still out, take the answer of an agent that ended, and wait
+  again while any is out.
 - Keep your context small: read the short answers of the agents, the last
   lines of a log, the heading and the needed fields of a card; never paste
   whole reports, logs or `tasks.md`.

@@ -79,6 +79,7 @@ so that no `__pycache__` folder appears in the repository.
 | `jira.py` | The Jira mirror of `status.py`: repeats the moves of the tasks in Jira and opens, changes and closes the issues of the plan (`status.py jira`); `status.py` loads it only with `TASKS_USE_JIRA=on` |
 | `check_phase.py` | Passes only when every task of a phase is done and checked by the tester |
 | `check_build.py` | Builds and tests a folder with the check commands of a phase (`run`), for the merge of a task in mode `task` and of the fixes of a checkpoint, and builds no tree of files a second time: the tree of a branch checked already (`--same-as`), a tree in the file of checked trees (`--checked`), or one that differs from a checked tree only in documents and page files; builds the base, then the branch with its tasks one by one in the order they were merged, and names the first task after which the check fails (`find`) |
+| `wait_agent.py` | The wait of the orchestrator for its agents: looks every 10 seconds at the journals of the agents it is given (and at a report or verdict file) and returns as soon as one of them ended, at most after 4 minutes 30 seconds; only looks, changes nothing |
 | `run_tasks.py` | A run without a window: a new session of the orchestrator (`claude -p "/run-tasks"`) for each phase, one after another, while the status file shows the phases moving |
 | `run_report.py` | The report of a run: where the time and the tokens of each phase, task and agent went, in `phases.md`, `agents.md` and `tokens.md` of the planning repository; made from the status history, the events of the run and the journals of the agents, after every phase and at the end |
 
@@ -186,6 +187,17 @@ limits are at the top of `status.py`:
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python <orchestrator>/tools/status.py --repo <clone> renew 1.2 --owner orchestrator --journal <journal of the agent>
+```
+
+Between two renews the orchestrator waits with `wait_agent.py`, not with
+`sleep`: the notice that an agent finished reaches the orchestrator only
+after its current call ends, so a long `sleep` wastes the rest of it. The
+script returns as soon as an agent ends (the last turn of its journal is a
+final answer) or the given file is there, and at most after 4 minutes 30
+seconds, so the cache of the conversation (5 minutes) is kept:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python <orchestrator>/tools/wait_agent.py <agent id> [<agent id> ...] --file <logs>1.2-1-developer.md
 ```
 
 The switch `TASKS_TEST_EACH_TASK` says when the tester checks the work (without the switch, `off`

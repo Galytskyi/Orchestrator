@@ -885,7 +885,7 @@ def reason_to_hold_a_phase(folder, run, phase, tasks, ready, busy, checks=()):
     if busy:
         parts.append("in progress or in the test: " + ", ".join(busy) + " (do not end your turn while their "
                      "agents work: a session without a window ends with its turn and stops them; wait with "
-                     "sleep 270 and renew, and check the tasks handed in)")
+                     "tools/wait_agent.py and renew, and check the tasks handed in)")
     if unmerged:
         parts.append(f"the phase is finished, but {unmerged} is not merged into {run}: close the phase {phase}")
     if not parts:

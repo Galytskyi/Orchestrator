@@ -207,7 +207,8 @@ stops a commit whose message breaks the format, checked by `tools/check-commit-m
 | **Hooks** | `<orchestrator>/hooks/run_guard.py`, `.claude/hooks/format-cpp.sh` | the guard rails; clang-format after every C++ edit |
 | **CLAUDE.md** | `CLAUDE.md` → `AGENTS.md`, `.claude/rules/` | build, tests and code rules; rules loaded by the kind of file |
 | **MCP** | `POST /mcp` of the product, `mcp/README.md` | built by the run in phase 5: Claude lists, starts and stops stations |
-| **Headless** | `<orchestrator>/tools/run_tasks.py` | `claude -p` session for each phase |
+| **Headless** | `<orchestrator>/tools/wait_agent.py` | the wait for the agents: returns as soon as one of them ends, at most after 4 minutes 30 seconds |
+| `<orchestrator>/tools/run_tasks.py` | `claude -p` session for each phase |
 
 The run also gave the product Claude Code tools of its own, on `main`: skills `build`, `run`, `station-up`, `station-down` and
 agents `ocpp-expert`, `frontend-reviewer`.
