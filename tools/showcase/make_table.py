@@ -16,22 +16,28 @@ English.
 
 Each place is a block between two marks, <!-- run-NAME:begin --> and
 <!-- run-NAME:end -->; only the text between them is written, the rest of
-the file stays as it is. Run from anywhere:
+the file stays as it is.
 
-    python tools/showcase/make_table.py          write the blocks
-    python tools/showcase/make_table.py --check  exit 1 if a block is out of date
+A tool to run by hand when the showcase gets the numbers of a run; no commit
+and no check depends on it. It needs the folder of the product whose run the
+showcase tells about, given every time:
+
+    python tools/showcase/make_table.py --product <folder>          write the blocks
+    python tools/showcase/make_table.py --product <folder> --check  exit 1 if a block is out of date
 
 The words of the showcase (the English names of the phases, what each phase
 gave) live here, in PHASES; every number comes from the report.
 
-The folder of the product is the environment variable SHOWCASE_PRODUCT, by
-default the folder `ev-charging-lab` next to this repository: the charging
-network, the product of the run the showcase tells about.
+Written for one product, the charging network `ev-charging-lab` and its night
+run. For another product these parts change: PHASES (its phases), TESTS (the
+count of its tests), the folder of the report (REPORT_NAME) and the pattern
+of its cards in `task_titles` (headings "### Задача 1.2." with a line
+"*Фаза 1 · <title> · ...*").
 """
 
+import argparse
 import html
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -39,10 +45,21 @@ from pathlib import Path
 import languages
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-PRODUCT = Path(os.environ.get("SHOWCASE_PRODUCT") or ROOT.parent / "ev-charging-lab")
-REPORT = PRODUCT / "docs" / "results" / "night"
-STATUS = PRODUCT / "docs" / "results" / "status.json"
-CARDS = PRODUCT / "docs" / "tasks" / "tasks.md"
+# The name of the run whose report is read, `docs/results/<name>/` of the product.
+REPORT_NAME = "night"
+# The files of the product, set by use_product() from --product.
+REPORT = STATUS = CARDS = None
+
+
+def use_product(folder):
+    """Read the report, the status file and the cards of this product."""
+    global REPORT, STATUS, CARDS
+    product = Path(folder).resolve()
+    REPORT = product / "docs" / "results" / REPORT_NAME
+    STATUS = product / "docs" / "results" / "status.json"
+    CARDS = product / "docs" / "tasks" / "tasks.md"
+    if not REPORT.is_dir():
+        raise SystemExit(f"{product} has no report of the run {REPORT_NAME}: {REPORT}")
 
 # The words of each phase on the showcase, shorter than in the report.
 PHASES = {
@@ -325,7 +342,12 @@ def fill(text, name, body, path):
 
 
 def main():
-    check = "--check" in sys.argv[1:]
+    parser = argparse.ArgumentParser(description="Write the numbers of a run into the showcase.")
+    parser.add_argument("--product", required=True, help="the folder of the product whose run the showcase shows")
+    parser.add_argument("--check", action="store_true", help="only say whether a block is out of date")
+    arguments = parser.parse_args()
+    check = arguments.check
+    use_product(arguments.product)
     run = collect()
     stale = []
     for path, parts in blocks(run).items():
@@ -338,8 +360,8 @@ def main():
             if not check:
                 path.write_text(after, encoding="utf-8", newline="\n")
     if check and stale:
-        print("Out of date with docs/results/night:", ", ".join(stale))
-        print("Run: python tools/showcase/make_table.py")
+        print(f"Out of date with {REPORT}:", ", ".join(stale))
+        print("Run: python tools/showcase/make_table.py --product <folder>")
         return 1
     print(("Out of date: " if check else "Written: ") + (", ".join(stale) if stale else "nothing to change"))
     return 0

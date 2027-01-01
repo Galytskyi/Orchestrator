@@ -9,16 +9,16 @@ Python, standard library only.
 |---|---|
 | `make_svgs.py` | The banner, the badges, the two pictures of how the orchestrator works and the picture of the branches; stops with a list when a text leaves its box |
 | `replay.py` | The animated replay of the run that built the product, `run-replay.svg`, from the history of the run kept in `run-replay-data.json` |
-| `make_table.py` | The numbers of the run — totals, the table of the phases with the time of each task, the time of the agents — in `README.md`, `site/index.html` and `docs/inside.md`, from the report of the run `docs/results/main/` and the titles of the cards; `--check` exits 1 when they are out of date |
+| `make_table.py` | The numbers of the run — totals, the table of the phases with the time of each task, the time of the agents — in `README.md`, `site/index.html` and `docs/inside.md`, from the report of the run `docs/results/night/` of a product and the titles of its cards. A tool run by hand with `--product <folder>`; no commit depends on it. Written for `ev-charging-lab`: for another product its phases (`PHASES`), the count of tests (`TESTS`), the name of the report (`REPORT_NAME`) and the pattern of the cards change; `--check` exits 1 when the numbers are out of date |
 | `languages.py` | Reads the dictionaries `site/languages/<code>.js` for the other scripts; `keys` writes `language-keys.txt`, the list of every English text of the page and the pictures |
-| `check_languages.py` | Exits 1 with a list when a language is behind English: a new or changed English text, a text missing from a dictionary or no longer used, a generated part out of date |
+| `check_languages.py` | Exits 1 with a list when a language is behind English: a new or changed English text, a text missing from a dictionary or no longer used, a picture out of date; the numbers of the run are not checked |
 
-From the root of the orchestrator; the report of the run is read from the folder of the product (`SHOWCASE_PRODUCT`, by default `../ev-charging-lab`):
+From the root of the orchestrator:
 
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python tools/showcase/make_svgs.py
 PYTHONDONTWRITEBYTECODE=1 python tools/showcase/replay.py
-PYTHONDONTWRITEBYTECODE=1 python tools/showcase/make_table.py
+PYTHONDONTWRITEBYTECODE=1 python tools/showcase/make_table.py --product <folder of the product>
 PYTHONDONTWRITEBYTECODE=1 python tools/showcase/languages.py keys
 PYTHONDONTWRITEBYTECODE=1 python tools/showcase/check_languages.py
 ```

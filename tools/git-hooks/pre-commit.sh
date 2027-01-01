@@ -147,10 +147,11 @@ if [ "$found" -ne 0 ]; then
 fi
 
 # 3. The languages of the showcase page and its pictures. When the commit
-#    touches the showcase (site/, assets/, its scripts, README.md, the other
-#    pages its numbers are written into or the report of the run they come
-#    from), tools/showcase/check_languages.py must pass: no language behind
-#    English, no generated part out of date.
+#    touches the showcase (site/, assets/, its scripts, README.md and the
+#    other pages of its texts), tools/showcase/check_languages.py must pass:
+#    no language behind English, no picture out of date. The numbers of the
+#    run on these pages are not checked (tools/showcase/make_table.py writes
+#    them by hand).
 #    The check reads the files of the working folder, as the scripts that
 #    write them do.
 

@@ -15,9 +15,13 @@ What is checked:
     A dictionary with no texts at all is a language not started yet: it is
     named, not counted as an error, and it shows English;
   - each dictionary is loaded by site/index.html;
-  - the generated parts are current: the blocks of make_table.py and the
-    pictures of make_svgs.py and replay.py in assets/ and assets/<code>/,
-    and no translated text of a picture leaves its box.
+  - the pictures are current: those of make_svgs.py and replay.py in
+    assets/ and assets/<code>/, and no translated text of a picture leaves
+    its box.
+
+The numbers of the run in README.md, on the page and in docs/inside.md are
+not checked: make_table.py writes them by hand from the folder of a
+product, and no commit depends on that folder.
 
 Nothing is written: the pictures are drawn in memory and compared.
 """
@@ -26,7 +30,6 @@ import sys
 
 import languages
 import make_svgs
-import make_table
 import replay
 
 ROOT = languages.ROOT
@@ -85,18 +88,7 @@ def check_texts(report):
                'add <script src="languages/<code>.js"></script> to the head of site/index.html')
 
 
-def check_generated(report):
-    run = make_table.collect()
-    stale = []
-    for path, parts in make_table.blocks(run).items():
-        before = languages.read(path)
-        after = before
-        for name, body in parts.items():
-            after = make_table.fill(after, name, body, path)
-        if after != before:
-            stale.append(f"{rel(path)}: the numbers of the run are out of date")
-    report.add(stale, "run: python tools/showcase/make_table.py")
-
+def check_pictures(report):
     pictures, wide = [], []
     the_run = replay.prepare()
     for code in ["en"] + [code for code, _ in languages.languages()]:
@@ -120,7 +112,7 @@ def main():
         raise SystemExit(__doc__)
     report = Report()
     check_texts(report)
-    check_generated(report)
+    check_pictures(report)
     if report.groups:
         print("The languages of the showcase are behind English:")
         print()
