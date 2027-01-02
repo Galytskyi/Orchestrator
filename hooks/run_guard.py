@@ -33,10 +33,11 @@ One script, five hooks, chosen by the first argument:
                    commit with a secret; `git push --force` (also shortened,
                    as `--forc`, or `-f`, also in `-uf`, or a refspec with
                    `+`, as in `origin +main`) and
-                   `git reset --hard` are asked, and denied during a run,
-                   when nobody is there to answer. One hook does both
-                   checks, so that a shell command waits for one program
-                   before it runs, not two.
+                   `git reset --hard` are denied during a run, when nobody
+                   is there to answer; out of a run they pass without a
+                   question: there they come from the owner's own work.
+                   One hook does both checks, so that a shell command
+                   waits for one program before it runs, not two.
     stop           Stop. During a run, in the session of the orchestrator,
                    the session may not end while a task can be taken: one
                    ready to start, or one in progress whose lease has run
@@ -104,7 +105,7 @@ and `Phase: <phase>`.
 
 Each hook reads the call of the coding assistant as JSON on standard input.
 A refused tool call exits with code 2 and the reason on standard error; a
-git command that is denied or asked prints the decision as the JSON of a
+git command that is denied prints the decision as the JSON of a
 PreToolUse hook and exits with code 0; a refused stop prints
 {"decision": "block", "reason": ...}. Outside a run every hook does nothing,
 except the guard of `status.json` and of git, and the check of the log of
@@ -486,8 +487,8 @@ COMMIT_WITHOUT_HOOK_REASON = (
     "git without its hooks (--no-verify or -n, a setting given for one command, core.hooksPath) is not "
     "allowed: the pre-commit hook stops a commit with a secret."
 )
-FORCE_PUSH_REASON = "git push with force rewrites the remote history. Confirm only if the owner asked for it."
-HARD_RESET_REASON = "git reset --hard throws away uncommitted changes. Confirm only if the owner asked for it."
+FORCE_PUSH_REASON = "git push with force rewrites the remote history."
+HARD_RESET_REASON = "git reset --hard throws away uncommitted changes."
 IN_RUN_REASON = (
     " A run of the task orchestrator goes on and nobody can confirm it: "
     "undo changes with git checkout -- . and git clean -fd instead."
@@ -496,21 +497,22 @@ IN_RUN_REASON = (
 
 def git_decision(command, in_run):
     """The decision on a git command that loses work or skips a check:
-    ("deny", reason) or ("ask", reason); None when the command passes.
+    ("deny", reason), or None when the command passes.
 
     A commit without the pre-commit hook is always denied. A force push and
-    a hard reset are asked: the owner confirms them in a dialog. During a
-    run nobody is there to answer, and a question would stop the run, so
-    they are denied instead, with a safe way to do the same."""
+    a hard reset are denied only during a run, with a safe way to do the
+    same: nobody is there to answer. Out of a run they pass without a
+    question: there they come from the owner's own work, and a dialog only
+    stops it."""
     if skips_a_hook(command):
         return "deny", COMMIT_WITHOUT_HOOK_REASON
-    asked = "deny" if in_run else "ask"
-    in_run_reason = IN_RUN_REASON if in_run else ""
+    if not in_run:
+        return None
     simple_commands = SIMPLE_COMMAND_BREAK.split(command)
     if any(FORCE_PUSH.search(part) or FORCE_REFSPEC.search(part) for part in simple_commands):
-        return asked, FORCE_PUSH_REASON + in_run_reason
+        return "deny", FORCE_PUSH_REASON + IN_RUN_REASON
     if HARD_RESET.search(command):
-        return asked, HARD_RESET_REASON + in_run_reason
+        return "deny", HARD_RESET_REASON + IN_RUN_REASON
     return None
 
 

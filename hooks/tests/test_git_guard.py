@@ -2,8 +2,8 @@
 that checks the git commands of a shell command.
 
 Each test gives the hook a shell command as the coding assistant sends it
-and looks at the decision the hook prints: "deny", "ask", or nothing when
-the command passes. The project folder of the hook is a new empty folder,
+and looks at the decision the hook prints: "deny", or nothing when the
+command passes. The project folder of the hook is a new empty folder,
 so no run goes on unless a test makes one. The hook runs in the process of
 the test; one test runs it as a process, with the call as JSON on standard
 input, the way the coding assistant does.
@@ -176,63 +176,78 @@ class GitGuardTest(unittest.TestCase):
         self.assertIsNone(decision("git merge --no-verify-signatures side"))
 
     def test_short_forms_of_force_and_joined_options_are_a_force_push(self):
-        for command in (
-            "git push --forc origin main",
-            "git push --for origin main",
-            "git push --force-w origin main",
-            "git push -uf origin main",
-            "git push -fu origin main",
-            "git push -qf origin main",
-            "git --no-pager push -f",
-        ):
-            self.assertEqual(decision(command), "ask", command)
         with tempfile.TemporaryDirectory() as project:
             project_in_a_run(project)
-            for command in ("git push --forc origin main", "git push -uf origin main", "git push -fu origin main"):
+            for command in (
+                "git push --forc origin main",
+                "git push --for origin main",
+                "git push --force-w origin main",
+                "git push -uf origin main",
+                "git push -fu origin main",
+                "git push -qf origin main",
+                "git --no-pager push -f",
+            ):
                 self.assertEqual(decision(command, project), "deny", command)
             reason = hook_output("git push -uf origin main", project)["permissionDecisionReason"]
         self.assertIn("nobody can confirm it", reason)
 
     def test_a_push_without_force_passes(self):
-        self.assertIsNone(decision("git push -u origin x"))
-        self.assertIsNone(decision("git push origin feature-f"))
-        self.assertIsNone(decision("git push -o ci.skip origin x"))
-        self.assertIsNone(decision("git push origin x && git log --format=%h"))
-        self.assertIsNone(decision("git push --follow-tags origin x"))
-
-    def test_force_push_and_hard_reset_are_asked(self):
-        self.assertEqual(decision("git push --force origin main"), "ask")
-        self.assertEqual(decision("git reset --hard HEAD"), "ask")
-
-    def test_every_force_push_is_asked(self):
-        self.assertEqual(decision("git push -f origin main"), "ask")
-        self.assertEqual(decision("git push origin main -f"), "ask")
-        self.assertEqual(decision("git push --force-with-lease origin main"), "ask")
-        self.assertEqual(decision("git -C slot push -f"), "ask")
-        self.assertEqual(decision("cd slot; git reset --hard origin/main"), "ask")
-
-    def test_a_refspec_with_plus_is_a_force_push(self):
-        for command in (
-            "git push origin +main",
-            "git push origin +HEAD:main",
-            "git push origin +refs/heads/x",
-            "git -C slot push origin main +refs/heads/x",
-            "git push origin '+main'",
-            "cd slot && git push origin +main",
-        ):
-            self.assertEqual(decision(command), "ask", command)
+        # During a run, where a force push is denied.
         with tempfile.TemporaryDirectory() as project:
             project_in_a_run(project)
-            for command in ("git push origin +main", "git push origin +HEAD:main", "git push origin +refs/heads/x"):
+            for command in (
+                "git push -u origin x",
+                "git push origin feature-f",
+                "git push -o ci.skip origin x",
+                "git push origin x && git log --format=%h",
+                "git push --follow-tags origin x",
+            ):
+                self.assertIsNone(decision(command, project), command)
+
+    def test_force_push_and_hard_reset_pass_out_of_a_run(self):
+        # Out of a run they come from the owner's own work: no question.
+        self.assertIsNone(decision("git push --force origin main"))
+        self.assertIsNone(decision("git reset --hard HEAD"))
+        self.assertIsNone(hook_output("git push --force origin main"))
+
+    def test_every_force_push_is_denied_during_a_run(self):
+        with tempfile.TemporaryDirectory() as project:
+            project_in_a_run(project)
+            for command in (
+                "git push -f origin main",
+                "git push origin main -f",
+                "git push --force-with-lease origin main",
+                "git -C slot push -f",
+                "cd slot; git reset --hard origin/main",
+            ):
+                self.assertEqual(decision(command, project), "deny", command)
+
+    def test_a_refspec_with_plus_is_a_force_push(self):
+        with tempfile.TemporaryDirectory() as project:
+            project_in_a_run(project)
+            for command in (
+                "git push origin +main",
+                "git push origin +HEAD:main",
+                "git push origin +refs/heads/x",
+                "git -C slot push origin main +refs/heads/x",
+                "git push origin '+main'",
+                "cd slot && git push origin +main",
+            ):
                 self.assertEqual(decision(command, project), "deny", command)
             reason = hook_output("git push origin +main", project)["permissionDecisionReason"]
         self.assertIn("nobody can confirm it", reason)
 
     def test_a_plus_outside_the_refspec_of_a_push_passes(self):
-        self.assertIsNone(decision("git push origin main:main"))
-        self.assertIsNone(decision("git push origin main && echo $((1 +2))"))
-        self.assertIsNone(decision("git log --format=+%h"))
-        self.assertIsNone(decision("git diff --stat | grep +"))
+        # During a run, where a force push is denied.
+        with tempfile.TemporaryDirectory() as project:
+            project_in_a_run(project)
+            for command in (
+                "git push origin main:main",
+                "git push origin main && echo $((1 +2))",
+                "git log --format=+%h",
+                "git diff --stat | grep +",
+            ):
+                self.assertIsNone(decision(command, project), command)
 
     def test_force_push_and_hard_reset_are_denied_during_a_run(self):
         with tempfile.TemporaryDirectory() as project:
@@ -249,7 +264,6 @@ class GitGuardTest(unittest.TestCase):
             reason = hook_output("git reset --hard HEAD", project)["permissionDecisionReason"]
         self.assertIn("nobody can confirm it", reason)
         self.assertIn("git checkout -- .", reason)
-        self.assertNotIn("nobody can confirm it", hook_output("git reset --hard HEAD")["permissionDecisionReason"])
 
     def test_the_commands_of_a_run_pass(self):
         status = "python tools/orchestrator/status.py --repo E:/tmp/status/main"

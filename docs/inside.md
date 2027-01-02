@@ -182,7 +182,7 @@ Hooks in `<orchestrator>/hooks/hooks.json`, one script `<orchestrator>/hooks/run
 | During a run, `tasks.md`, `phase-*.md` and `problems.md` are not edited: a phase is not declared finished in a document | PreToolUse |
 | During a run, the files of the run itself (the skill, the agents, the hooks, the settings, `<orchestrator>`) are not changed in any worktree | PreToolUse |
 | `git commit --no-verify` (also `-n`), `--no-verify` of merge and push, `git -c … commit` and `core.hooksPath` are denied: they skip the secret check | PreToolUse |
-| `git push --force` and `git reset --hard` are asked, and denied during a run, when nobody is there to answer | PreToolUse |
+| `git push --force` and `git reset --hard` are denied during a run, when nobody is there to answer; out of a run they pass without a question | PreToolUse |
 | The orchestrator cannot end its session while a task can still be taken; after three refusals with no change of the status file it gives way | Stop |
 | After a compaction of the context the orchestrator gets its rules back | SessionStart |
 | The tester cannot stop before its log holds a complete verdict; the hook writes the verdict next to the log | SubagentStop |
